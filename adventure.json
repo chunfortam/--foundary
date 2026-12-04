@@ -9277,6 +9277,38 @@
      "effects": []
     },
     {
+     "_id": "BFktClbcPIPFBh9v",
+     "name": "Fighting (Sword)",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/fighting_sword.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": 20,
+      "properties": {
+       "fighting": true,
+       "special": true
+      },
+      "skillName": "Sword",
+      "specialization": "Fighting",
+      "adjustments": {
+       "base": 20,
+       "personal": 45
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.fighting-sword",
+        "lang": "en",
+        "priority": 0
+       }
+      }
+     },
+     "effects": []
+    },
+    {
      "_id": "rnFDts3Dcf65igWy",
      "name": "刀 Sabre",
      "type": "weapon",
@@ -9288,7 +9320,7 @@
       "skill": {
        "main": {
         "name": "i.skill.fighting-sword",
-        "id": "weOdKHUSHnkQ0Dmz"
+        "id": "BFktClbcPIPFBh9v"
        }
       },
       "range": {
@@ -9332,38 +9364,6 @@
       }
      },
      "flags": {},
-     "effects": []
-    },
-    {
-     "_id": "weOdKHUSHnkQ0Dmz",
-     "name": "Fighting (Sword)",
-     "type": "skill",
-     "img": "systems/CoC7/assets/icons/skills/fighting_sword.svg",
-     "system": {
-      "description": {
-       "value": ""
-      },
-      "base": 20,
-      "properties": {
-       "fighting": true,
-       "special": true
-      },
-      "skillName": "Sword",
-      "specialization": "Fighting",
-      "adjustments": {
-       "base": 20,
-       "personal": 0
-      }
-     },
-     "flags": {
-      "CoC7": {
-       "cocidFlag": {
-        "id": "i.skill.fighting-sword",
-        "lang": "en",
-        "priority": 0
-       }
-      }
-     },
      "effects": []
     }
    ],
