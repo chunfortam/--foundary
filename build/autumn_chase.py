@@ -15,6 +15,9 @@ REVEAL_WINDOWS = {
     9: (455, 625, 700, 810),
 }
 REVEAL_MACRO = 'Reveal Next Chase Stop'
+WHOLE_ROUTE_MACRO = 'Reveal Whole Chase Route'
+SHORTCUT_ART = 'autumn_chase_shortcut.webp'
+SHORTCUT_WINDOW = (760, 425, 1100, 720)
 
 # Name, additional context, and roll/outcome as displayed on the map.
 TRACK = (
@@ -47,9 +50,13 @@ def pixels(point):
     return ((point[0] - CROP[0]) * SCALE, (point[1] - CROP[1]) * SCALE)
 
 
-def reveal_bounds(stop):
-    left, top, right, bottom = REVEAL_WINDOWS[stop]
+def pixel_bounds(window):
+    left, top, right, bottom = window
     return (*pixels((left, top)), *pixels((right, bottom)))
+
+
+def reveal_bounds(stop):
+    return pixel_bounds(REVEAL_WINDOWS[stop])
 
 
 def reveal_art(stop):
@@ -95,6 +102,11 @@ def keeper_notes():
         f'Drag <strong>{REVEAL_MACRO}</strong> from the Macros directory to your hotbar. '
         'With this scene open, run it when anyone — Autumn or a pursuer — first reaches each hidden stop (6–9), '
         'to reveal that stop and its incoming path.</p>'
+        '<p><strong>Street shortcut (GM invention, not a CoC7 rulebook rule):</strong> When Autumn reaches stop 5, a player may roll '
+        '<strong>Navigate, Idea or Spot Hidden</strong> to guess where she is heading. On a success, run '
+        f'<strong>{WHOLE_ROUTE_MACRO}</strong> from the Macros directory to reveal stops 6–9, their paths and the shortcut all at once. '
+        'Any pursuer still at stop 1 or 2 can then leave by the theatre gate and reach stop 7 for <strong>2 moves, no roll</strong>. '
+        'Pursuers already on the roofs must follow the main route stop by stop. A pursuer who reaches 7 before Autumn can wait to cut her off.</p>'
         '<p><strong>Speed check:</strong> Each runner rolls CON once. Failure: MOV −1; '
         'Regular or Hard success: no change; Extreme or Critical success: MOV +1. '
         'Use adjusted MOV for this chase only. Keep the fixed opening positions rather than dropping runners by speed.</p>'
@@ -120,6 +132,12 @@ def scenery():
     ImageDraw.Draw(blend).rounded_rectangle((20, 20, 604, 396), radius=52, fill=255)
     image.paste(theatre, pixels((955, 375)), blend.filter(ImageFilter.GaussianBlur(17)))
     return image
+
+
+def save_overlay(layer, box, destination):
+    left, top, right, bottom = layer.getbbox()
+    assert box[0] <= left < right <= box[2] and box[1] <= top < bottom <= box[3], (destination, box, layer.getbbox())
+    layer.crop(box).save(destination, lossless=True)
 
 
 def render(output):
@@ -222,13 +240,39 @@ def render(output):
             if len(rolls) > 1:
                 label((x, y + 81), ' '.join(rolls[1:]), 'detail', '#ffd6a0')
 
+    shortcut = Image.new('RGBA', image.size)
+    draw = ImageDraw.Draw(shortcut)
+    route = (STOPS[1][0], (1045, 453), (1044, 478), (1048, 493), (1075, 521),
+             (1072, 548), (1030, 562), (965, 581), (843, 589), STOPS[6][0])
+    points = [pixels(point) for point in route]
+    direction = '#356b60'
+    for leg, (a, b) in enumerate(zip(points, points[1:])):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        length = hypot(dx, dy)
+        begin = 33 if leg == 0 else 0
+        finish = int(length) - (31 if b == points[-1] else 0)
+        for offset in range(begin, finish, 28):
+            dash = [(a[0] + dx * t / length, a[1] + dy * t / length) for t in (offset, min(offset + 17, finish))]
+            draw.line(dash, fill=cream, width=15)
+            draw.line(dash, fill=direction, width=9)
+        if leg in (4, 7):
+            angle = atan2(dy, dx)
+            tip = (a[0] + dx * .6, a[1] + dy * .6)
+            draw.polygon([tip, *[(tip[0] - 34 * cos(angle + side), tip[1] - 34 * sin(angle + side))
+                                 for side in (-.58, .58)]], fill=direction, outline=cream, width=3)
+    x, y = pixels((900, 649))
+    tie = (pixels((923, 584)), (x, y - 25))
+    draw.line(tie, fill=cream, width=7)
+    draw.line(tie, fill=direction, width=4)
+    label((x, y), 'Street shortcut', 'name', '#d6eed5')
+    label((x, y + 45), 'From 1 or 2', 'detail')
+    label((x, y + 85), '2 moves, no roll', 'cost', '#d6eed5')
+    save_overlay(shortcut, pixel_bounds(SHORTCUT_WINDOW), output.with_name(SHORTCUT_ART))
+
     image = image.convert('RGBA')
     for stop, layer in enumerate(layers, 1):
         if stop in REVEAL_WINDOWS:
-            box = reveal_bounds(stop)
-            left, top, right, bottom = layer.getbbox()
-            assert box[0] <= left < right <= box[2] and box[1] <= top < bottom <= box[3], (stop, box, layer.getbbox())
-            layer.crop(box).save(output.with_name(reveal_art(stop)), lossless=True)
+            save_overlay(layer, reveal_bounds(stop), output.with_name(reveal_art(stop)))
         else:
             image.alpha_composite(layer)
     image.convert('RGB').save(output, quality=92, method=6)

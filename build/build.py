@@ -680,14 +680,16 @@ CHASE['padding'] = 0
 CHASE['grid']['type'] = 0
 for token in CHASE['tokens']:
     token['displayName'] = 30  # HOVER
-for stop in AC.REVEAL_WINDOWS:
-    left, top, right, bottom = AC.reveal_bounds(stop)
+CHASE_OVERLAYS = [(str(stop), AC.reveal_art(stop), AC.reveal_bounds(stop), {'chaseStop': stop})
+                  for stop in AC.REVEAL_WINDOWS]
+CHASE_OVERLAYS.append(('shortcut', AC.SHORTCUT_ART, AC.pixel_bounds(AC.SHORTCUT_WINDOW), {'chaseShortcut': True}))
+for order, (key, art, (left, top, right, bottom), flags) in enumerate(CHASE_OVERLAYS, 6):
     CHASE['tiles'].append({
-        '_id': rid(f'tile:front:autumn-chase:{stop}'),
-        'texture': {'src': f'modules/{MOD}/assets/maps/{AC.reveal_art(stop)}'},
+        '_id': rid(f'tile:front:autumn-chase:{key}'),
+        'texture': {'src': f'modules/{MOD}/assets/maps/{art}'},
         'x': left, 'y': top, 'width': right - left, 'height': bottom - top,
-        'hidden': True, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': stop, 'rotation': 0, 'alpha': 1,
-        'flags': {MOD: {'chaseStop': stop}},
+        'hidden': True, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': order, 'rotation': 0, 'alpha': 1,
+        'flags': {MOD: flags},
     })
 SC.append(CHASE)
 # Title page for the table TV: the scenario's cover re-lettered in English.
@@ -723,17 +725,25 @@ PLACES_MACRO = {'_id': rid('macro:town-places'), 'name': '城图 Town map: place
                 'command': 'game.gongruo.places();', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {}}
 NOTES_MACRO = {'_id': rid('macro:scene-journal'), 'name': "本场景笔记 Open this scene's journal", 'type': 'script', 'author': None, 'img': 'icons/svg/book.svg', 'scope': 'global',
                'command': 'game.gongruo.sceneJournal();', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {}}
+CHASE_MACRO_GUARD = ('if (!game.user.isGM) return;\n'
+                     'const scene = canvas.scene;\n'
+                     f'if (scene?.id !== "{CHASE["_id"]}") return ui.notifications.warn("Open the Autumn Chase scene first.");\n')
 CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:reveal'), 'name': AC.REVEAL_MACRO, 'type': 'script', 'author': None,
                'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
-               'command': (
-                   'if (!game.user.isGM) return;\n'
-                   'const scene = canvas.scene;\n'
-                   f'if (scene?.id !== "{CHASE["_id"]}") return ui.notifications.warn("Open the Autumn Chase scene first.");\n'
+               'command': CHASE_MACRO_GUARD + (
                    f'const stop = tile => tile.flags["{MOD}"]?.chaseStop;\n'
                    'const next = scene.tiles.filter(tile => tile.hidden && stop(tile)).sort((a, b) => stop(a) - stop(b))[0];\n'
                    'if (!next) return ui.notifications.info("All chase stops are visible.");\n'
                    'await next.update({hidden: false});\n'
                    'ui.notifications.info(`Revealed chase stop ${stop(next)}.`);')}
+WHOLE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:whole-route'), 'name': AC.WHOLE_ROUTE_MACRO, 'type': 'script', 'author': None,
+                    'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
+                    'command': CHASE_MACRO_GUARD + (
+                        f'const isRoute = tile => {{ const flags = tile.flags["{MOD}"]; return flags?.chaseStop || flags?.chaseShortcut; }};\n'
+                        'const updates = scene.tiles.filter(tile => tile.hidden && isRoute(tile)).map(tile => ({_id: tile.id, hidden: false}));\n'
+                        'if (!updates.length) return ui.notifications.info("The whole chase route is already visible.");\n'
+                        'await scene.updateEmbeddedDocuments("Tile", updates);\n'
+                        'ui.notifications.info("Revealed the remaining chase stops and the street shortcut.");')}
 MACROS = [portrait_macro('pc1', 'pc_wanderer.webp', '肖像 陆青崖 Lu Bluecliff · HO1 The Wanderer'),
           portrait_macro('pc2', 'pc_merchant.webp', '肖像 沈怀珠 Shen Pearl · HO2 The Merchant Heir'),
           portrait_macro('pc3', 'pc_official.webp', '肖像 谢云骧 Xie Cloudmane · HO3 The Commissioner')]
@@ -783,7 +793,7 @@ for key, a in ACT.items():
     link_weapon_skills(a, add_missing=key != 'pc1')
 adv = {'_id': rid('adventure:session0'), 'name': '公若渡河 · 第零次聚会 / Session 0: Crossing the Han', 'img': f'modules/{MOD}/assets/cover.webp',
        'caption': '南宋末年武侠 CoC7 · bilingual session-0 kit', 'description': '<p>三位预设调查员、三段个人导入与“夜渡汉水”的场景、主持人流程、双语手册与规则速查。导入后请为每位玩家单独设置对应HO日志的权限。</p><p>Three pre-built investigators, the five session-0 scenes, a GM runbook, bilingual handouts and a cheat sheet. After importing, give each player Observer permission on their own HO journal only.</p><p>Scenario by 江涔 (Dicecho / 魔都). Conversion for private table use only.</p>',
-       'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, NOTES_MACRO, CHASE_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
+       'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, NOTES_MACRO, CHASE_MACRO, WHOLE_CHASE_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
 adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)

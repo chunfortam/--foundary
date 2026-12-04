@@ -18,14 +18,17 @@ assert scene['grid']['type'] == 0 and scene['padding'] == 0
 assert scene['navigation'] and not scene['tokenVision']
 
 tiles = scene['tiles']
-assert [tile['flags'][module]['chaseStop'] for tile in tiles] == [6, 7, 8, 9]
-assert len({tile['_id'] for tile in tiles}) == 4
-for tile, stop in zip(tiles, (6, 7, 8, 9)):
+assert len(tiles) == len({tile['_id'] for tile in tiles}) == 5
+assert [tile['flags'][module]['chaseStop'] for tile in tiles if 'chaseStop' in tile['flags'][module]] == [6, 7, 8, 9]
+shortcut, = (tile for tile in tiles if tile['flags'][module].get('chaseShortcut'))
+assert 'chaseStop' not in shortcut['flags'][module]
+for tile in tiles:
     assert tile['hidden'] and tile['locked']
     assert tile['level'] == scene['initialLevel']
     assert 0 <= tile['x'] < tile['x'] + tile['width'] <= scene['width']
     assert 0 <= tile['y'] < tile['y'] + tile['height'] <= scene['height']
-    overlay_path = f'assets/maps/autumn_chase_stop_{stop}.webp'
+    stop = tile['flags'][module].get('chaseStop')
+    overlay_path = f'assets/maps/autumn_chase_stop_{stop}.webp' if stop else 'assets/maps/autumn_chase_shortcut.webp'
     assert tile['texture']['src'] == f'modules/{module}/{overlay_path}'
     with Image.open(root / overlay_path) as overlay:
         assert overlay.size == (tile['width'], tile['height'])
@@ -60,6 +63,15 @@ macro, = (m for m in adventure['macros'] if m['name'] == 'Reveal Next Chase Stop
 assert macro['type'] == 'script' and macro['ownership']['default'] == 0
 assert macro['name'] in html and 'Stops 6–9 and the routes to them start hidden' in html
 assert scene['_id'] in macro['command'] and 'chaseStop' in macro['command']
+assert 'first reaches each hidden stop (6–9)' in html
+whole, = (m for m in adventure['macros'] if m['name'] == 'Reveal Whole Chase Route')
+assert whole['type'] == 'script' and whole['ownership']['default'] == 0
+assert scene['_id'] in whole['command'] and 'chaseShortcut' in whole['command']
+assert 'chaseShortcut' not in macro['command']
+assert whole['name'] in html and 'GM invention, not a CoC7 rulebook rule' in html
+assert 'reaches stop 5' in html and 'Navigate, Idea or Spot Hidden' in html
+assert 'still at stop 1 or 2' in html and 'reach stop 7' in html and '2 moves, no roll' in html
+assert 'Pursuers already on the roofs must follow the main route stop by stop' in html
 expected = (
     ('Tea room', '1 move, no roll.'),
     ('Courtyard (Dry pool)', '1 move, no roll.'),
@@ -79,4 +91,4 @@ assert sound['path'] == f'modules/{module}/assets/music/Asian_Drums.ogg'
 assert (root / 'assets/music/Asian_Drums.ogg').is_file()
 print('PASS: Autumn chase art and gridless scene, five reused actors at 1 and 3, and Asian Drums.')
 print('PASS: Linked GM-only notes match all nine chase locations in order.')
-print('PASS: Four transparent stop overlays start hidden and have a GM reveal macro.')
+print('PASS: Four stop overlays and the street shortcut start hidden and have separate Keeper reveal controls.')
