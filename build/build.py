@@ -3,6 +3,7 @@ import json, os, glob, random, string, re, shutil, copy, hashlib
 from PIL import Image, ImageDraw, ImageFont
 import content as C
 import campaign as CP
+import autumn_chase as AC
 random.seed(20260111)
 MOD = C.MOD
 import os
@@ -348,6 +349,8 @@ for k in ('spine', 'servant', 'glaaki'): ACT[k]['folder'] = FOLD['f_mon']['_id']
 for k in ('boat', 'wagon'): ACT[k]['folder'] = FOLD['f_prop']['_id']
 for k in ACT:
     if ACT[k]['folder'] is None: ACT[k]['folder'] = FOLD['f_npc']['_id']
+CHASE_JOURNAL = 'GM: The Autumn Chase 秋筠'
+CHASE_HEADING = 'From the theatre to the reeds'
 JR = [
  journal('玩家入门 · Player Primer', [('故事 The story so far', C.player(C.story_html())), ('人物 Who\'s who', C.player(C.cast_html(False))), ('开场 Opening', C.player(C.opening_html())), ('入门 Primer', C.player(C.primer_html())), ('规则速查 Cheat Sheet', C.player(C.cheat_html())), ('名词对照 Glossary', C.glossary_html())], 2, FOLD['f_player']['_id']),
  journal('HO1 游侠 · The Wanderer（仅HO1玩家）', [('HO1', C.player(C.ho_html(1)))], 0, FOLD['f_player']['_id']),
@@ -356,6 +359,7 @@ JR = [
  journal('规则卡与文书 · Rules cards & handouts', [('规则卡 Set-piece rules', CP.rules_cards_html())] + [(n, h) for n, h in CP.HANDOUTS], 0, FOLD['f_player']['_id']),
  journal('主持人 · GM: Campaign (Days 1–6)', [('阅读顺序 Reading order & prep', CP.prep_html()), ('沙盒 How the sandbox runs', CP.sandbox_html()), ('前街 Front Street', CP.front_html()), ('后街 Back Street', CP.back_html()), ('街口 Street Crossing', CP.crossing_html()), ('寺庙 Temple', CP.temple_html()), ('衙署 Magistracy quarter', CP.magistracy_html()), ('汉江沿岸 Riverbank', CP.riverbank_html()), ('塔楼 Finale: the Watchtower', CP.finale_html()), ('可选与个人 Optional & personal events', CP.optional_html()), ('结局 Endings', CP.endings_html()), ('人物 Campaign NPCs', CP.npcs_html()), ('人物档案 NPC dossier', CP.dossier_html())], 0, FOLD['f_gm']['_id']),
  journal('主持人 · GM: Session 0 Runbook', [('流程 Runbook', C.runbook_html()), ('加时：第一日 Extended: Day One', C.extended_html()), ('人物速查 NPC reference', C.npc_ref_html()), ('人物 Who\'s who (GM)', C.cast_html(True)), ('故事全貌 The whole story & timeline', C.timeline_html()), ('伤势与治疗 Wounds & Healing', C.healing_html())], 0, FOLD['f_gm']['_id']),
+ journal(CHASE_JOURNAL, [(CHASE_HEADING, CP.H(CHASE_HEADING, '李家瓦子至芦苇荡') + AC.keeper_notes())], 0, FOLD['f_gm']['_id']),
 ]
 # One page per person, so a name anywhere in the GM journals can link straight to who they are.
 PEOPLE = journal('主持人 · GM: People 人物卡', [(row[1], CP.dossier_block(row)) for _, rows in CP.DOSSIER for row in rows], 0, FOLD['f_gm']['_id'])
@@ -427,7 +431,7 @@ SC = [
 TRACKS = [('Eastern Thought', 'Eastern_Thought.ogg', ('0', '0a', '1'), '标题·庆功宴 Title, idle screen, Banquet'),
           ('River Flute', 'River_Flute.ogg', ('0c', 'R1'), '汉江两岸·渔民棚屋 Regional map, fishermen\'s huts'),
           ('Teller of the Tales', 'Teller_of_the_Tales.ogg', ('2',), '北门 North Gate'),
-          ('Asian Drums', 'Asian_Drums.ogg', ('3',), '衙署 Magistracy raid'),
+          ('Asian Drums', 'Asian_Drums.ogg', ('3', 'F5'), '衙署 Magistracy raid'),
           ('Temple of the Manes', 'Temple_of_the_Manes.ogg', ('4',), '汉江夜渡 Night Crossing'),
           ('Decline', 'Decline.ogg', ('5',), '棺材铺 Coffin Shop'),
           ('Dark Times', 'Dark_Times.ogg', ('6',), '街口 Street Crossing, the Hermit\'s body'),
@@ -666,6 +670,28 @@ SC.append(scene(NIU_RESCUE, 'street_niu.webp', 64,
           '<p>Use the galleries and movable painted gate-tower per the rules card. Reveal the reinforcement group marker after five rounds; it stands for the arriving force, not a single combatant. The hidden bow beside Fang is for the handover after the rescue.</p>'
           '<p>GM convenience: the cleared crossing art, prop footprints, precise positions, and the number of bystander markers are staging choices. Adjust them to the party’s plan.</p>',
     w=1536, h=1024))
+AUTUMN_CHASE = 'F5 · The Autumn Chase 秋筠'
+IDNAME[AUTUMN_CHASE] = 'front:autumn-chase'
+CHASE = scene(AUTUMN_CHASE, 'autumn_chase.webp', AC.TOKEN_SIZE,
+              [T(A[key], x / AC.TOKEN_SIZE, y / AC.TOKEN_SIZE) for key, x, y in AC.starting_tokens()],
+              notes='<p>Foot chase from the Li Family Theatre 李家瓦子. Bluecliff, Captain Liu, Shen and Xie begin at 1; Autumn begins at 3. Open the linked GM notes to run the chase.</p>',
+              w=AC.WIDTH, h=AC.HEIGHT)
+CHASE['padding'] = 0
+CHASE['grid']['type'] = 0
+for token in CHASE['tokens']:
+    token['displayName'] = 30  # HOVER
+CHASE_OVERLAYS = [(str(stop), AC.reveal_art(stop), AC.reveal_bounds(stop), {'chaseStop': stop})
+                  for stop in AC.REVEAL_WINDOWS]
+CHASE_OVERLAYS.append(('shortcut', AC.SHORTCUT_ART, AC.pixel_bounds(AC.SHORTCUT_WINDOW), {'chaseShortcut': True}))
+for order, (key, art, (left, top, right, bottom), flags) in enumerate(CHASE_OVERLAYS, 6):
+    CHASE['tiles'].append({
+        '_id': rid(f'tile:front:autumn-chase:{key}'),
+        'texture': {'src': f'modules/{MOD}/assets/maps/{art}'},
+        'x': left, 'y': top, 'width': right - left, 'height': bottom - top,
+        'hidden': True, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': order, 'rotation': 0, 'alpha': 1,
+        'flags': {MOD: flags},
+    })
+SC.append(CHASE)
 # Title page for the table TV: the scenario's cover re-lettered in English.
 TITLE = scene('0 · 公若渡河 Crossing the Han (title screen)', '../cover.webp', 128, [], w=1536, h=1024,
               notes='<p>开场画面 / Title page. Activate while players sit down; the title track (Eastern Thought) plays.</p>')
@@ -699,6 +725,25 @@ PLACES_MACRO = {'_id': rid('macro:town-places'), 'name': '城图 Town map: place
                 'command': 'game.gongruo.places();', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {}}
 NOTES_MACRO = {'_id': rid('macro:scene-journal'), 'name': "本场景笔记 Open this scene's journal", 'type': 'script', 'author': None, 'img': 'icons/svg/book.svg', 'scope': 'global',
                'command': 'game.gongruo.sceneJournal();', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {}}
+CHASE_MACRO_GUARD = ('if (!game.user.isGM) return;\n'
+                     'const scene = canvas.scene;\n'
+                     f'if (scene?.id !== "{CHASE["_id"]}") return ui.notifications.warn("Open the Autumn Chase scene first.");\n')
+CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:reveal'), 'name': AC.REVEAL_MACRO, 'type': 'script', 'author': None,
+               'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
+               'command': CHASE_MACRO_GUARD + (
+                   f'const stop = tile => tile.flags["{MOD}"]?.chaseStop;\n'
+                   'const next = scene.tiles.filter(tile => tile.hidden && stop(tile)).sort((a, b) => stop(a) - stop(b))[0];\n'
+                   'if (!next) return ui.notifications.info("All chase stops are visible.");\n'
+                   'await next.update({hidden: false});\n'
+                   'ui.notifications.info(`Revealed chase stop ${stop(next)}.`);')}
+WHOLE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:whole-route'), 'name': AC.WHOLE_ROUTE_MACRO, 'type': 'script', 'author': None,
+                    'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
+                    'command': CHASE_MACRO_GUARD + (
+                        f'const isRoute = tile => {{ const flags = tile.flags["{MOD}"]; return flags?.chaseStop || flags?.chaseShortcut; }};\n'
+                        'const updates = scene.tiles.filter(tile => tile.hidden && isRoute(tile)).map(tile => ({_id: tile.id, hidden: false}));\n'
+                        'if (!updates.length) return ui.notifications.info("The whole chase route is already visible.");\n'
+                        'await scene.updateEmbeddedDocuments("Tile", updates);\n'
+                        'ui.notifications.info("Revealed the remaining chase stops and the street shortcut.");')}
 MACROS = [portrait_macro('pc1', 'pc_wanderer.webp', '肖像 陆青崖 Lu Bluecliff · HO1 The Wanderer'),
           portrait_macro('pc2', 'pc_merchant.webp', '肖像 沈怀珠 Shen Pearl · HO2 The Merchant Heir'),
           portrait_macro('pc3', 'pc_official.webp', '肖像 谢云骧 Xie Cloudmane · HO3 The Commissioner')]
@@ -732,6 +777,7 @@ SCENE_PAGE = {
     'F2': (CAMP_, '前街 Front Street', "Wang Wu's Restaurant"),
     'F3': (CAMP_, '前街 Front Street', 'The pharmacy'),
     'F4': (CAMP_, '前街 Front Street', 'The Wineshop (hidden; no round)'),
+    'F5': (CHASE_JOURNAL, CHASE_HEADING, CHASE_HEADING),
     'R1': (CAMP_, '汉江沿岸 Riverbank', "East dock: the fishermen's huts"), 'R2': (CAMP_, '汉江沿岸 Riverbank', 'The reeds: forcing the crossing'),
     'M1': (CAMP_, '衙署 Magistracy quarter', "Prefect Xu's mansion"),
     'M2': (CAMP_, '衙署 Magistracy quarter', 'The School and the Library'),
@@ -747,12 +793,12 @@ for key, a in ACT.items():
     link_weapon_skills(a, add_missing=key != 'pc1')
 adv = {'_id': rid('adventure:session0'), 'name': '公若渡河 · 第零次聚会 / Session 0: Crossing the Han', 'img': f'modules/{MOD}/assets/cover.webp',
        'caption': '南宋末年武侠 CoC7 · bilingual session-0 kit', 'description': '<p>三位预设调查员、三段个人导入与“夜渡汉水”的场景、主持人流程、双语手册与规则速查。导入后请为每位玩家单独设置对应HO日志的权限。</p><p>Three pre-built investigators, the five session-0 scenes, a GM runbook, bilingual handouts and a cheat sheet. After importing, give each player Observer permission on their own HO journal only.</p><p>Scenario by 江涔 (Dicecho / 魔都). Conversion for private table use only.</p>',
-       'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, NOTES_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
+       'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, NOTES_MACRO, CHASE_MACRO, WHOLE_CHASE_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
 adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.23', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.24', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
