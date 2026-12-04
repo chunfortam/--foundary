@@ -17628,6 +17628,35 @@
    "sort": 0
   },
   {
+   "_id": "i2XSA1ZyGaGENqeb",
+   "name": "GM: The Autumn Chase 秋筠",
+   "folder": "rFfDIOSD8bXFxuNh",
+   "ownership": {
+    "default": 0
+   },
+   "pages": [
+    {
+     "_id": "yyTY3sdwm2SGdUQX",
+     "name": "From the theatre to the reeds",
+     "type": "text",
+     "title": {
+      "show": false,
+      "level": 1
+     },
+     "text": {
+      "format": 1,
+      "content": "<h2>From the theatre to the reeds <span class=\"zh-tag\">李家瓦子至芦苇荡</span></h2><p>When <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> bolts from the Li Family Theatre 李家瓦子, switch to this strip. <strong>Start:</strong> Bluecliff, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Captain Liu</a>, Shen and Xie at <strong>1</strong>; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn 秋筠</a> at <strong>3</strong>. Use these fixed positions; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> is already on the gallery roof and does not roll for starting there.</p><p><strong>Speed check:</strong> Each runner rolls CON once. Failure: MOV −1; Regular or Hard success: no change; Extreme or Critical success: MOV +1. Use adjusted MOV for this chase only. Keep the fixed opening positions rather than dropping runners by speed.</p><p><strong>Rounds:</strong> Take turns in descending DEX order. Each runner gets <strong>1 + (their adjusted MOV − the slowest runner’s adjusted MOV)</strong> movement actions per round. Spend one to move one location. Spend one or two extra actions for one or two bonus dice on a cautious hazard check. At the same location, spend an action to try to grab or stop <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a>; sharing a box does not itself catch her.</p><p><strong>Hazards:</strong> Check the roll as each runner enters a marked location. On failure, they get through but lose 1D3 movement actions (carry any deficit into later rounds) and suffer the listed fall damage where applicable. At 6, a failed jump puts them at street level; the route continues at 7.</p><ol><li><strong>Tea room:</strong> No roll.</li><li><strong>Courtyard (Dry pool):</strong> No roll.</li><li><strong>Gallery roof:</strong> Climb or Jump.</li><li><strong>Stage roof (Rotten tiles):</strong> DEX; on failure, fall for 1D6 damage.</li><li><strong>Festival arch (彩楼):</strong> Climb or Jump; on failure, fall for 1D6 damage.</li><li><strong>Gap over the alley:</strong> Jump; on failure, fall for 1D6 damage to street level.</li><li><strong>Front Street (Crowd with a Mongol patrol):</strong> DEX or Stealth.</li><li><strong>Riverside alley:</strong> No roll.</li><li><strong>The reeds:</strong> <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> escapes.</li></ol><p><strong>End:</strong> If <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> reaches 9 before she is stopped, she disappears into the reeds 芦苇荡. If they stop her first, return to the theatre notes for the confrontation.</p>"
+     },
+     "ownership": {
+      "default": -1
+     },
+     "sort": 0
+    }
+   ],
+   "flags": {},
+   "sort": 0
+  },
+  {
    "_id": "EXjALCe12pcGQx5D",
    "name": "主持人 · GM: People 人物卡",
    "folder": "rFfDIOSD8bXFxuNh",
@@ -29554,6 +29583,221 @@
    "navOrder": 3400000,
    "journal": "n6hVi1oDQh4No8h9",
    "journalEntryPage": "9mGjf1a5yZ7MiAGL"
+  },
+  {
+   "_id": "bWHI2dkvPP4CdxrF",
+   "name": "F5 · The Autumn Chase 秋筠",
+   "folder": "A5vdDtxm7pu1YoMV",
+   "background": {
+    "src": "modules/gongruo-session0/assets/maps/autumn_chase.webp"
+   },
+   "levels": [
+    {
+     "_id": "defaultLevel0000",
+     "name": "F5 · The Autumn Chase 秋筠",
+     "background": {
+      "src": "modules/gongruo-session0/assets/maps/autumn_chase.webp"
+     },
+     "elevation": {
+      "bottom": 0,
+      "top": null
+     },
+     "sort": 0,
+     "flags": {}
+    }
+   ],
+   "initialLevel": "defaultLevel0000",
+   "width": 3240,
+   "height": 1000,
+   "padding": 0,
+   "navigation": true,
+   "active": false,
+   "grid": {
+    "type": 0,
+    "size": 120,
+    "style": "solidLines",
+    "thickness": 1,
+    "color": "#000000",
+    "alpha": 0.08,
+    "distance": 1.5,
+    "units": "m"
+   },
+   "tokenVision": false,
+   "fog": {
+    "exploration": false
+   },
+   "weather": "",
+   "environment": {
+    "darknessLevel": 0.0,
+    "globalLight": {
+     "enabled": true
+    }
+   },
+   "tokens": [
+    {
+     "_id": "fjcb35xSxa3R3lmE",
+     "name": "陆青崖 Lu Bluecliff",
+     "actorId": "P3bXoyW19h7TmI25",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/pc_wanderer.webp"
+     },
+     "x": 78,
+     "y": 604,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "WkxSdSrpc7M9mf7Q",
+     "name": "刘卿堂 Captain Liu",
+     "actorId": "eEm8g9KvTGvXOaTY",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/liu.webp"
+     },
+     "x": 210,
+     "y": 604,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "ocvzgqR47hwnhNIM",
+     "name": "沈怀珠 Shen Pearl",
+     "actorId": "oRmSv0KvVnzXP8kV",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/pc_merchant.webp"
+     },
+     "x": 78,
+     "y": 738,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "xwMYzpgcfvhBCKNh",
+     "name": "谢云骧 Xie Cloudmane",
+     "actorId": "VmvhocFAZXbtTNxc",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
+     },
+     "x": 210,
+     "y": 738,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "Np4oE3gPiicJSctO",
+     "name": "秋筠 Autumn",
+     "actorId": "WYfDDDUITwTonn3b",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/autumn.webp"
+     },
+     "x": 786,
+     "y": 604,
+     "width": 1,
+     "height": 1,
+     "disposition": 0,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    }
+   ],
+   "walls": [],
+   "lights": [],
+   "notes": [],
+   "drawings": [],
+   "sounds": [],
+   "templates": [],
+   "tiles": [],
+   "regions": [],
+   "flags": {
+    "gongruo-session0": {
+     "journal": "i2XSA1ZyGaGENqeb",
+     "page": "yyTY3sdwm2SGdUQX",
+     "heading": "From the theatre to the reeds"
+    }
+   },
+   "sort": 3500000,
+   "initial": null,
+   "description": "<p>Foot chase from the Li Family Theatre 李家瓦子. Bluecliff, Captain Liu, Shen and Xie begin at 1; Autumn begins at 3. Open the linked GM notes to run the chase.</p>",
+   "playlist": "YpCxBKaF2V5yJedP",
+   "playlistSound": "S5cmyS0FAMp63COP",
+   "navOrder": 3500000,
+   "journal": "i2XSA1ZyGaGENqeb",
+   "journalEntryPage": "yyTY3sdwm2SGdUQX"
   }
  ],
  "folders": [
