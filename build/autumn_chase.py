@@ -1,48 +1,77 @@
+from math import atan2, cos, hypot, sin
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-WIDTH, HEIGHT = 3240, 1000
-LEFT, STEP, CARD = 36, 354, 336
-TOKEN_SIZE = 120
+MAPS = Path(__file__).resolve().parents[1] / 'assets/maps'
+CROP = (400, 295, 1380, 880)
+SCALE = 3
+WIDTH, HEIGHT = (CROP[2] - CROP[0]) * SCALE, (CROP[3] - CROP[1]) * SCALE
+TOKEN_SIZE = 66
 
 # Name, additional context, and roll/outcome as displayed on the strip.
 TRACK = (
-    ('Tea room', (), ('No roll',)),
-    ('Courtyard', ('Dry pool',), ('No roll',)),
+    ('Tea room', (), ()),
+    ('Courtyard', ('Dry pool',), ()),
     ('Gallery roof', (), ('Climb or Jump',)),
     ('Stage roof', ('Rotten tiles',), ('DEX', 'Fall: 1D6')),
     ('Festival arch', ('彩楼',), ('Climb or Jump', 'Fall: 1D6')),
-    ('Gap over|the alley', (), ('Jump', 'Fall: 1D6', 'to street level')),
-    ('Front Street', ('Crowd with a', 'Mongol patrol'), ('DEX or Stealth',)),
-    ('Riverside|alley', (), ('No roll',)),
-    ('The reeds', (), ('Autumn escapes',)),
+    ('Gap over the alley', (), ('Jump', 'Fall: 1D6', 'to street level')),
+    ('Front Street', ('Crowd with a Mongol patrol',), ('DEX or Stealth',)),
+    ('Riverside alley', (), ()),
+    ('The reeds', (), ()),
+)
+
+# Coordinates in the painted map: route pin, callout, and token clearing.
+STOPS = (
+    ((1141, 487), (1253, 476), (1178, 499)),
+    ((1065, 442), (1118, 558), (1080, 473)),
+    ((1112, 421), (1210, 354), (1140, 419)),
+    ((1030, 405), (988, 337), (1005, 427)),
+    ((1019, 520), (1016, 608), (1048, 530)),
+    ((931, 509), (857, 405), (906, 477)),
+    ((800, 596), (794, 510), (824, 622)),
+    ((692, 709), (713, 782), (732, 713)),
+    ((534, 727), (528, 648), (506, 755)),
 )
 
 
+def pixels(point):
+    return ((point[0] - CROP[0]) * SCALE, (point[1] - CROP[1]) * SCALE)
+
+
+def slots(stop):
+    x, y = pixels(STOPS[stop - 1][2])
+    return tuple((x + dx, y + dy) for dy in (-72, 4) for dx in (-72, 4))
+
+
+def move_cost(rolls):
+    return '1 move plus roll' if rolls else '1 move, no roll'
+
+
 def starting_tokens():
-    return (
-        ('pc1', LEFT + 42, 604),
-        ('liu', LEFT + 174, 604),
-        ('pc2', LEFT + 42, 738),
-        ('pc3', LEFT + 174, 738),
-        ('autumn', LEFT + 2 * STEP + 42, 604),
-    )
+    party = tuple((key, x, y) for key, (x, y) in zip(('pc1', 'liu', 'pc2', 'pc3'), slots(1)))
+    return (*party, ('autumn', *slots(3)[0]))
 
 
 def keeper_notes():
     locations = []
-    for name, details, rolls in TRACK:
-        title = name.replace('|', ' ')
+    for stop, (name, details, rolls) in enumerate(TRACK, 1):
+        title = name
         if details:
             title += ' (' + ' '.join(details) + ')'
-        outcome = rolls[0]
-        if len(rolls) > 1:
-            outcome += '; on failure, fall for 1D6 damage' + (' to street level' if len(rolls) > 2 else '')
+        outcome = move_cost(rolls)
+        if rolls:
+            outcome += ' — ' + rolls[0]
+            if len(rolls) > 1:
+                landing = ' to street level' if len(rolls) > 2 else ''
+                outcome += f'; on failure, fall{landing} for 1D6 damage'
+        if stop == 9:
+            outcome += ' — Autumn escapes'
         locations.append(f'<li><strong>{title}:</strong> {outcome}.</li>')
 
     return (
-        '<p>When Autumn bolts from the Li Family Theatre 李家瓦子, switch to this strip. '
+        '<p>When Autumn bolts from the Li Family Theatre 李家瓦子, switch to this chase map. '
         '<strong>Start:</strong> Bluecliff, Captain Liu, Shen and Xie at <strong>1</strong>; Autumn 秋筠 at <strong>3</strong>. '
         'Use these fixed positions; Autumn is already on the gallery roof and does not roll for starting there.</p>'
         '<p><strong>Speed check:</strong> Each runner rolls CON once. Failure: MOV −1; '
@@ -50,7 +79,8 @@ def keeper_notes():
         'Use adjusted MOV for this chase only. Keep the fixed opening positions rather than dropping runners by speed.</p>'
         '<p><strong>Rounds:</strong> Take turns in descending DEX order. Each runner gets '
         '<strong>1 + (their adjusted MOV − the slowest runner’s adjusted MOV)</strong> movement actions per round. '
-        'Spend one to move one location. Spend one or two extra actions for one or two bonus dice on a cautious hazard check. '
+        'Every location costs 1 move to enter; the map marks which entries also require a roll. '
+        'Spend one or two extra actions for one or two bonus dice on a cautious hazard check. '
         'At the same location, spend an action to try to grab or stop Autumn; sharing a box does not itself catch her.</p>'
         '<p><strong>Hazards:</strong> Check the roll as each runner enters a marked location. On failure, '
         'they get through but lose 1D3 movement actions (carry any deficit into later rounds) and suffer the listed '
@@ -61,124 +91,114 @@ def keeper_notes():
     )
 
 
+def scenery():
+    town = Image.open(MAPS / 'town_base.webp').resize((1400, 933), Image.Resampling.LANCZOS)
+    image = town.crop(CROP).resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
+    theatre = Image.open(MAPS / 'theatre.webp').resize((624, 416), Image.Resampling.LANCZOS)
+    blend = Image.new('L', theatre.size)
+    ImageDraw.Draw(blend).rounded_rectangle((20, 20, 604, 396), radius=52, fill=255)
+    image.paste(theatre, pixels((955, 375)), blend.filter(ImageFilter.GaussianBlur(17)))
+    return image
+
+
 def render(output):
-    ink, red, jade = '#2a342f', '#863a31', '#41645e'
-    paper, light, gold = '#e7d6b1', '#f5e8c9', '#bea16c'
-    image = Image.new('RGB', (WIDTH, HEIGHT), paper)
-    draw = ImageDraw.Draw(image)
+    gold, red, jade = '#e1bf87', '#9c382a', '#3c6157'
+    cream, shadow = '#fff0cc', '#362e27'
+    image = scenery()
+    draw = ImageDraw.Draw(image, 'RGBA')
     serif = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
     sans = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
     cjk = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
     fonts = {name: ImageFont.truetype(path, size) for name, path, size in (
-        ('title', serif, 84), ('subtitle', sans, 40), ('chinese', cjk, 40),
-        ('name', serif, 39), ('roll', sans, 39), ('detail', sans, 38),
-        ('badge', serif, 38), ('foot', sans, 36),
+        ('title', serif, 74), ('subtitle', sans, 35), ('chinese', cjk, 34),
+        ('name', serif, 42), ('cost', sans, 40), ('detail', sans, 34), ('badge', serif, 32),
     )}
 
-    def label(x, y, value, style, color=ink, anchor='mm'):
-        draw.text((x, y), value, font=fonts[style], fill=color, anchor=anchor)
+    def label(point, value, style, color=cream, anchor='mm', outline=5):
+        draw.text(point, value, font=fonts[style], fill=color, anchor=anchor,
+                  stroke_width=outline, stroke_fill=shadow)
 
-    draw.rectangle((0, 0, WIDTH, 169), fill=ink)
-    draw.line((0, 168, WIDTH, 168), fill=gold, width=6)
-    label(62, 54, 'The Autumn Chase', 'title', light, 'lm')
-    label(65, 126, 'LI FAMILY THEATRE', 'subtitle', light, 'lm')
-    label(483, 126, '李家瓦子', 'chinese', light, 'lm')
-    label(WIDTH - 62, 68, 'CALL OF CTHULHU  /  7TH EDITION', 'subtitle', light, 'rm')
-    label(WIDTH - 62, 123, 'THEATRE TO THE HAN RIVER', 'foot', '#dac397', 'rm')
+    for inset, width in ((12, 5), (24, 2)):
+        draw.rectangle((inset, inset, WIDTH - inset, HEIGHT - inset), outline=gold, width=width)
+    label((65, 74), 'The Autumn Chase', 'title', anchor='lm', outline=7)
+    label((68, 130), 'LI FAMILY THEATRE', 'subtitle', anchor='lm')
+    label((443, 130), '李家瓦子', 'chinese', anchor='lm')
+    label((68, 179), 'PARTY ON 1  ·  AUTUMN ON 3', 'subtitle', anchor='lm')
+    label((WIDTH - 62, HEIGHT - 63), 'EVERY LOCATION COSTS 1 MOVE', 'subtitle', anchor='rm')
+    label(pixels((947, 827)), 'H A N   R I V E R   汉 江', 'chinese', outline=4)
 
-    def vignette(i, x, color):
-        def line(*points):
-            draw.line([(x + a, 235 + b) for a, b in points], fill=color, width=5, joint='curve')
+    # Painted patrol silhouettes and onlookers in the open market street.
+    for x, y in ((764, 594), (785, 606), (758, 610)):
+        px, py = pixels((x, y))
+        draw.ellipse((px - 15, py + 5, px + 21, py + 15), fill='#56473d')
+        draw.polygon([(px - 17, py + 8), (px - 13, py - 7), (px + 5, py - 6),
+                      (px + 10, py - 15), (px + 17, py - 16), (px + 18, py - 6),
+                      (px + 12, py - 2), (px + 10, py + 12), (px + 6, py + 12),
+                      (px + 7, py + 4), (px - 9, py + 4), (px - 10, py + 12),
+                      (px - 14, py + 12)], fill='#443934', outline='#9e8469', width=2)
+        draw.line((px - 4, py - 8, px - 6, py - 24, px + 2, py - 30), fill='#773c32', width=5)
+        draw.ellipse((px - 10, py - 31, px - 3, py - 23), fill='#3b322c')
+    for x, y in ((742, 592), (747, 616), (771, 622), (796, 611), (809, 610), (781, 585)):
+        px, py = pixels((x, y))
+        draw.ellipse((px - 6, py + 3, px + 9, py + 9), fill='#695747')
+        draw.polygon([(px - 4, py - 2), (px - 7, py + 7), (px + 5, py + 6), (px + 4, py - 3)],
+                     fill='#8c7160', outline='#4d4038')
+        draw.ellipse((px - 4, py - 8, px + 3, py - 2), fill='#493c31')
 
-        def roof(a, b, width, height):
-            line((a, b), (a + width // 8, b - 3), (a + width // 2, b - height),
-                 (a + 7 * width // 8, b - 3), (a + width, b))
-            line((a + 6, b + 6), (a + width - 6, b + 6))
+    positions = [pixels(pin) for pin, _, _ in STOPS]
+    for stop, (start, end) in enumerate(zip(positions, positions[1:]), 1):
+        bends = (pixels((698, 640)), pixels((698, 678))) if stop == 7 else ()
+        points = (start, *bends, end)
+        for leg, (a, b) in enumerate(zip(points, points[1:])):
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            length = hypot(dx, dy)
+            vx, vy = dx / length, dy / length
+            begin = 34 if leg == 0 else 0
+            finish = int(length) - (30 if b == end else 0)
+            for offset in range(begin, finish, 31):
+                segment = tuple((a[0] + vx * t, a[1] + vy * t) for t in (offset, min(offset + 20, finish)))
+                draw.line(segment, fill=cream, width=15)
+                draw.line(segment, fill=red, width=9)
+            if leg == 0:
+                angle = atan2(dy, dx)
+                tip = (a[0] + dx * .60, a[1] + dy * .60)
+                draw.polygon([tip, *[(tip[0] - 35 * cos(angle + side), tip[1] - 35 * sin(angle + side))
+                                     for side in (-.58, .58)]], fill=red, outline=cream, width=3)
 
-        def oval(a, b, c, d):
-            draw.ellipse((x + a, 235 + b, x + c, 235 + d), outline=color, width=5)
+    # Delicate ties point from each numbered pin to its nearby cartographic annotation.
+    for (pin, callout, _), (_, details, rolls) in zip(STOPS, TRACK):
+        a, b = pixels(pin), pixels(callout)
+        rows = 2 + bool(details) + bool(rolls) + (len(rolls) > 1 or pin == STOPS[-1][0])
+        aim_y = b[1] + (rows - 1) * 39 / 2 if b[1] < a[1] else b[1]
+        end = (b[0] + 0.2 * (a[0] - b[0]), aim_y)
+        draw.line((a, end), fill=cream, width=7)
+        draw.line((a, end), fill='#675244', width=3)
 
-        if i == 1:
-            oval(77, 19, 99, 48)
-            line((14, 23), (22, 50), (67, 50), (79, 23), (14, 23))
-            line((9, 58), (88, 58))
-            line((38, 14), (44, 7), (42, 0))
-            line((53, 14), (59, 7), (57, 0))
-        elif i == 2:
-            oval(4, 19, 102, 61)
-            line((20, 37), (36, 39), (49, 31), (64, 38), (83, 31))
-            line((36, 39), (44, 49), (42, 55))
-            line((64, 38), (69, 49), (80, 50))
-        elif i == 3:
-            roof(3, 26, 102, 22)
-            line((18, 34), (18, 58), (89, 58), (89, 34))
-            for a in (34, 53, 72):
-                line((a, 37), (a, 56))
-        elif i == 4:
-            roof(3, 29, 102, 25)
-            line((16, 38), (16, 60), (42, 60))
-            line((88, 38), (88, 60), (69, 60))
-            line((48, 32), (61, 41), (51, 51), (60, 64))
-        elif i == 5:
-            roof(2, 23, 104, 21)
-            roof(8, 38, 92, 14)
-            line((18, 45), (18, 63))
-            line((90, 45), (90, 63))
-            line((30, 45), (30, 62))
-            line((78, 45), (78, 62))
-            line((30, 58), (78, 58))
-        elif i == 6:
-            roof(0, 44, 39, 13)
-            roof(71, 44, 37, 13)
-            line((31, 52), (31, 64))
-            line((77, 52), (77, 64))
-            line((24, 25), (38, 10), (54, 4), (70, 10), (85, 25))
-            line((70, 24), (85, 25), (84, 12))
-        elif i == 7:
-            for a, b in ((17, 32), (46, 27), (74, 21)):
-                oval(a, b, a + 15, b + 15)
-                line((a - 7, 63), (a - 3, b + 22), (a + 17, b + 22), (a + 22, 63))
-            line((97, 61), (102, 4), (106, 17))
-        elif i == 8:
-            line((3, 56), (24, 11), (45, 21), (33, 51), (3, 56))
-            line((62, 20), (80, 11), (103, 41))
-            line((76, 59), (88, 53), (97, 55), (107, 50))
-            line((46, 61), (53, 31), (57, 24))
-        else:
-            line((0, 59), (17, 55), (39, 59), (62, 55), (84, 59), (108, 55))
-            for a, b, c in ((16, 12, 25), (40, 3, 44), (70, 9, 65), (92, 19, 81)):
-                line((a, b), (c, 53))
-                line((a, b + 9), (a - 9, b + 4))
+    for number, ((name, details, rolls), (pin, callout, _)) in enumerate(zip(TRACK, STOPS), 1):
+        x, y = pixels(pin)
+        color = red if rolls else jade
+        draw.ellipse((x - 30, y - 30, x + 30, y + 30), fill=color, outline=cream, width=5)
+        label((x, y - 1), str(number), 'badge', outline=0)
+        for sx, sy in slots(number):
+            radius = TOKEN_SIZE // 2
+            draw.ellipse((sx + 3, sy + 3, sx + 2 * radius - 3, sy + 2 * radius - 3),
+                         fill='#44362788', outline='#f4d29bc9', width=3)
+        x, y = pixels(callout)
+        label((x, y), name, 'name')
+        y += 47
+        if details:
+            label((x, y), details[0], 'chinese' if details == ('彩楼',) else 'detail', '#f5d9ad')
+            y += 41
+        label((x, y), move_cost(rolls), 'cost', '#ffd6a0' if rolls else '#d6eed5')
+        if rolls:
+            label((x, y + 42), rolls[0], 'detail')
+            if len(rolls) > 1:
+                label((x, y + 81), ' '.join(rolls[1:]), 'detail', '#ffd6a0')
+        elif number == 9:
+            label((x, y + 42), 'Autumn escapes', 'detail')
 
-    for i, (name, details, rolls) in enumerate(TRACK, start=1):
-        x = LEFT + (i - 1) * STEP
-        color = jade if i in (1, 2, 8, 9) else red
-        draw.rounded_rectangle((x + 3, 201, x + CARD + 3, 903), 15, fill='#c9b384')
-        draw.rounded_rectangle((x, 196, x + CARD, 897), 15, fill=light, outline=gold, width=3)
-        draw.rounded_rectangle((x + 14, 210, x + CARD - 14, 316), 8, fill='#ecdbb6')
-        draw.rounded_rectangle((x + 26, 227, x + 97, 299), 7, fill=color)
-        label(x + 61, 263, str(i), 'badge', light)
-        vignette(i, x + 199, color)
-        if i < len(TRACK):
-            draw.polygon([(x + CARD + 3, 256), (x + STEP - 2, 263), (x + CARD + 3, 270)], fill=red)
-        label_parts = name.split('|')
-        for row, part in enumerate(label_parts):
-            label(x + CARD / 2, 351 + row * 46, part, 'name')
-        for row, detail in enumerate(details):
-            label(x + CARD / 2, 403 + row * 38, detail, 'chinese' if detail == '彩楼' else 'detail', color)
-        draw.line((x + 20, 469, x + CARD - 20, 469), fill=gold, width=2)
-        for row, roll in enumerate(rolls):
-            label(x + CARD / 2, 499 + row * 37, roll, 'roll' if row == 0 else 'detail', color)
-        draw.rounded_rectangle((x + 25, 596, x + CARD - 25, 873), 9, fill='#eadbb8', outline='#d6bf92', width=2)
-        for yy in (664, 798):
-            for xx in (102, 234):
-                draw.ellipse((x + xx - 50, yy - 50, x + xx + 50, yy + 50), outline='#decca5', width=2)
-
-    draw.line((LEFT, 923, WIDTH - LEFT, 923), fill=gold, width=2)
-    label(LEFT, 962, 'START   /   PARTY ON 1  ·  AUTUMN ON 3', 'foot', ink, 'lm')
-    label(WIDTH - LEFT, 962, 'FOLLOW THE TRACK  →', 'foot', red, 'rm')
-    image.save(output, quality=91, method=6)
+    image.save(output, quality=92, method=6)
 
 
 if __name__ == '__main__':
-    render(Path(__file__).resolve().parents[1] / 'assets/maps/autumn_chase.webp')
+    render(MAPS / 'autumn_chase.webp')

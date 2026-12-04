@@ -29,9 +29,10 @@ for name, box in zip((*party, 'Autumn'), (1, 1, 1, 1, 3)):
     actor = actors[token['actorId']]
     assert name in actor['name'] and token['actorLink'] == actor['prototypeToken']['actorLink']
     assert not token['hidden'] and token['texture'] == actor['prototypeToken']['texture']
-    card_left = 36 + (box - 1) * 354
-    assert card_left <= token['x'] <= token['x'] + token['width'] * size <= card_left + 336
-    assert 596 <= token['y'] <= token['y'] + token['height'] * size <= 873
+    left, top = {1: (2262, 540), 3: (2148, 300)}[box]
+    assert left <= token['x'] <= token['x'] + token['width'] * size <= left + 142
+    assert top <= token['y'] <= token['y'] + token['height'] * size <= top + 142
+assert len({(token['x'], token['y']) for token in tokens}) == 5
 
 flags = scene['flags'][module]
 journal, = (j for j in adventure['journal'] if j['_id'] == scene['journal'] == flags['journal'])
@@ -40,16 +41,17 @@ page, = (p for p in journal['pages'] if p['_id'] == scene['journalEntryPage'] ==
 html = page['text']['content']
 assert f"<h2>{flags['heading']}" in html
 assert 'CON once' in html and 'descending DEX' in html and 'slowest runner' in html
+assert 'Every location costs 1 move to enter' in html
 expected = (
-    ('Tea room', 'No roll.'),
-    ('Courtyard (Dry pool)', 'No roll.'),
-    ('Gallery roof', 'Climb or Jump.'),
-    ('Stage roof (Rotten tiles)', 'DEX; on failure, fall for 1D6 damage.'),
-    ('Festival arch (彩楼)', 'Climb or Jump; on failure, fall for 1D6 damage.'),
-    ('Gap over the alley', 'Jump; on failure, fall for 1D6 damage to street level.'),
-    ('Front Street (Crowd with a Mongol patrol)', 'DEX or Stealth.'),
-    ('Riverside alley', 'No roll.'),
-    ('The reeds', 'Autumn escapes.'),
+    ('Tea room', '1 move, no roll.'),
+    ('Courtyard (Dry pool)', '1 move, no roll.'),
+    ('Gallery roof', '1 move plus roll — Climb or Jump.'),
+    ('Stage roof (Rotten tiles)', '1 move plus roll — DEX; on failure, fall for 1D6 damage.'),
+    ('Festival arch (彩楼)', '1 move plus roll — Climb or Jump; on failure, fall for 1D6 damage.'),
+    ('Gap over the alley', '1 move plus roll — Jump; on failure, fall to street level for 1D6 damage.'),
+    ('Front Street (Crowd with a Mongol patrol)', '1 move plus roll — DEX or Stealth.'),
+    ('Riverside alley', '1 move, no roll.'),
+    ('The reeds', '1 move, no roll — Autumn escapes.'),
 )
 track_html = '<ol>' + ''.join(f'<li><strong>{name}:</strong> {result}</li>' for name, result in expected) + '</ol>'
 assert track_html in re.sub(r'</?a\b[^>]*>', '', html)
