@@ -18,6 +18,7 @@ expected = {
 mod = 'gongruo-session0'
 adventure = json.loads((root / 'adventure.json').read_text())
 town = next(scene for scene in adventure['scenes'] if scene['name'].startswith('7 · '))
+grid_size = town['grid']['size']
 tiles = {tile['flags'][mod]['place']: tile for tile in town['tiles']}
 assert len(tiles) == len(town['tiles']) == len(PLACES)
 for key, zh, en, cx, cy, red, shown, group, when in PLACES:
@@ -33,4 +34,13 @@ for key, zh, en, cx, cy, red, shown, group, when in PLACES:
         else:
             assert all(color != GREEN for _, color in asset.getcolors(asset.width * asset.height)), key
 assert tiles['wineshop']['hidden'], 'Wineshop must stay hidden until revealed'
+for token in town['tokens']:
+    for tile in tiles.values():
+        assert (
+            token['x'] + token['width'] * grid_size <= tile['x']
+            or token['x'] >= tile['x'] + tile['width']
+            or token['y'] + token['height'] * grid_size <= tile['y']
+            or token['y'] >= tile['y'] + tile['height']
+        ), (token['name'], tile['flags'][mod]['place'])
 print('PASS: Scene 7 has four qualified no-round labels; all place tiles retain their reveal settings.')
+print('PASS: Starting tokens do not cover any Town map label tiles.')

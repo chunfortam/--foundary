@@ -452,7 +452,7 @@ STREET = scene('6 · 街口 The Street Crossing (Day One, noon)', 'street.webp',
                '<p>中央长枪上挑着山阳道人的遗体。The body on the spear in the centre is the Hermit of Mount Crag; crowd fills the square at noon.</p>', w=1536, h=1024)
 SC.append(STREET)
 # ---------------- Campaign scenes (Days 1–6): 1536x1024 maps, 24x16 squares ----------------
-TOWN = scene('7 · 樊城城图 Fencewall: the town (action rounds)', 'town.webp', 64, [T(A['pc1'], 20.2, 9.2), T(A['pc2'], 20.9, 9.2), T(A['pc3'], 21.6, 9.2)], 0.0,
+TOWN = scene('7 · 樊城城图 Fencewall: the town (action rounds)', 'town.webp', 64, [T(A['pc1'], 20.2, 10.3), T(A['pc2'], 20.9, 10.3), T(A['pc3'], 21.6, 10.3)], 0.0,
              '<p>行动轮用的城图：每天早/中/晚各一轮，把三枚调查员标记拖到要去的地方。前街在下、后街在上、街口居中、衙署一带在左上、汉江沿岸在城外。</p><p>The town map for the action rounds: drag the three investigator tokens to where they go each round. Front Street below, Back Street above, the Street Crossing between, the Magistracy quarter top-left, the riverbank outside the wall.</p><p><b>GM:</b> each place label can be shown or hidden. Run the macro “城图 Town map: places” (Macro Directory; drag it to your hotbar) and tick the places the players know. Five start hidden: the Wineshop, the Lings, the burning house, the widow’s house, the reeds.</p>', w=1536, h=1024)
 TOWN['grid']['alpha'] = 0
 # Place labels are tiles, not paint: the GM shows or hides each one from the "Town map: places" macro (scripts/update.mjs).
