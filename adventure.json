@@ -877,7 +877,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "DF8PIraLd9Q8Emcg"
        }
       },
       "range": {
@@ -905,7 +906,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "DF8PIraLd9Q8Emcg"
        }
       },
       "range": {
@@ -933,7 +935,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.throw"
+        "name": "i.skill.throw",
+        "id": "f7u3pdwJsF1vLtvu"
        }
       },
       "range": {
@@ -966,7 +969,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "BcE9T9x7u83t3CfD"
        }
       },
       "range": {
@@ -2611,7 +2615,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "HBBgMsbJSKs69Jyk"
        }
       },
       "range": {
@@ -2639,7 +2644,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "HBBgMsbJSKs69Jyk"
        }
       },
       "range": {
@@ -4178,7 +4184,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.firearms-bow"
+        "name": "i.skill.firearms-bow",
+        "id": "lIDbnGs15E3dfRXc"
        }
       },
       "range": {
@@ -4211,7 +4218,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "MTIMZ3Hw0CloW3lG"
        }
       },
       "range": {
@@ -4239,7 +4247,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "QNmWZHxSdCLdQSU7"
        }
       },
       "range": {
@@ -5147,7 +5156,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "E6K0Fhq8mBlxWjI3"
        }
       },
       "range": {
@@ -5175,7 +5185,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "Nrm54OimroZ4PiXK"
        }
       },
       "range": {
@@ -5512,7 +5523,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "J7mvUxFxhscl7jXx"
        }
       },
       "range": {
@@ -5795,7 +5807,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.firearms-bow"
+        "name": "i.skill.firearms-bow",
+        "id": "c6FmTZd2NwyvB4eS"
        }
       },
       "range": {
@@ -5828,7 +5841,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "fKofQmC0WjOCpAXR"
        }
       },
       "range": {
@@ -6123,7 +6137,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-axe"
+        "name": "i.skill.fighting-axe",
+        "id": "Y2a1tzOrQailWyQ4"
        }
       },
       "range": {
@@ -6726,7 +6741,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "QGb3MTKiAL8yoJqr"
        }
       },
       "range": {
@@ -7013,7 +7029,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "MW1yGVMMMMJTnoZq"
        }
       },
       "range": {
@@ -7041,7 +7058,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.firearms-bow"
+        "name": "i.skill.firearms-bow",
+        "id": "KIj0NZmlVXLwDXXc"
        }
       },
       "range": {
@@ -7074,7 +7092,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "Fl7BjPIl6Lncf3D6"
        }
       },
       "range": {
@@ -7370,7 +7389,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "e177bpSZUpBdrQra"
        }
       },
       "range": {
@@ -7398,7 +7418,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.firearms-bow"
+        "name": "i.skill.firearms-bow",
+        "id": "6R1eXHNYNWgdvqTW"
        }
       },
       "range": {
@@ -7680,7 +7701,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "1aEp6fZ6qSkbjuRZ"
        }
       },
       "range": {
@@ -7955,7 +7977,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "VYb9wc1H8KTJk1Gx"
        }
       },
       "range": {
@@ -8218,7 +8241,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "rBSd4R7jF084hyIe"
        }
       },
       "range": {
@@ -9263,7 +9287,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "weOdKHUSHnkQ0Dmz"
        }
       },
       "range": {
@@ -9291,7 +9316,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "EVqtcfbxH4wylYto"
        }
       },
       "range": {
@@ -9306,6 +9332,38 @@
       }
      },
      "flags": {},
+     "effects": []
+    },
+    {
+     "_id": "weOdKHUSHnkQ0Dmz",
+     "name": "Fighting (Sword)",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/fighting_sword.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": 20,
+      "properties": {
+       "fighting": true,
+       "special": true
+      },
+      "skillName": "Sword",
+      "specialization": "Fighting",
+      "adjustments": {
+       "base": 20,
+       "personal": 0
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.fighting-sword",
+        "lang": "en",
+        "priority": 0
+       }
+      }
+     },
      "effects": []
     }
    ],
@@ -9599,7 +9657,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "ILi9PXGzw7CVb249"
        }
       },
       "range": {
@@ -9627,7 +9686,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "ILi9PXGzw7CVb249"
        }
       },
       "range": {
@@ -9935,7 +9995,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "xwqANszfw6XpHhRg"
        }
       },
       "range": {
@@ -9963,7 +10024,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "w1vRcbyxlUqY11aC"
        }
       },
       "range": {
@@ -9978,6 +10040,38 @@
       }
      },
      "flags": {},
+     "effects": []
+    },
+    {
+     "_id": "w1vRcbyxlUqY11aC",
+     "name": "Fighting (Brawl)",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/fighting_brawl.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": 25,
+      "properties": {
+       "fighting": true,
+       "special": true
+      },
+      "skillName": "Brawl",
+      "specialization": "Fighting",
+      "adjustments": {
+       "base": 25,
+       "personal": 0
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.fighting-brawl",
+        "lang": "en",
+        "priority": 0
+       }
+      }
+     },
      "effects": []
     }
    ],
@@ -10186,7 +10280,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "HqzgHXNaN3CercwJ"
        }
       },
       "range": {
@@ -10201,6 +10296,38 @@
       }
      },
      "flags": {},
+     "effects": []
+    },
+    {
+     "_id": "HqzgHXNaN3CercwJ",
+     "name": "Fighting (Brawl)",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/fighting_brawl.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": 25,
+      "properties": {
+       "fighting": true,
+       "special": true
+      },
+      "skillName": "Brawl",
+      "specialization": "Fighting",
+      "adjustments": {
+       "base": 25,
+       "personal": 0
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.fighting-brawl",
+        "lang": "en",
+        "priority": 0
+       }
+      }
+     },
      "effects": []
     }
    ],
@@ -10418,7 +10545,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "fsJzc7SBzPvNpPPV"
        }
       },
       "range": {
@@ -10704,7 +10832,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.throw"
+        "name": "i.skill.throw",
+        "id": "yCRsBSm8bRb42EAS"
        }
       },
       "range": {
@@ -10986,7 +11115,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "wDvTIdMyyuIgMOt3"
        }
       },
       "range": {
@@ -11014,7 +11144,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "8YAFw8usfBGiEkoO"
        }
       },
       "range": {
@@ -11029,6 +11160,38 @@
       }
      },
      "flags": {},
+     "effects": []
+    },
+    {
+     "_id": "8YAFw8usfBGiEkoO",
+     "name": "Fighting (Brawl)",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/fighting_brawl.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": 25,
+      "properties": {
+       "fighting": true,
+       "special": true
+      },
+      "skillName": "Brawl",
+      "specialization": "Fighting",
+      "adjustments": {
+       "base": 25,
+       "personal": 0
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.fighting-brawl",
+        "lang": "en",
+        "priority": 0
+       }
+      }
+     },
      "effects": []
     }
    ],
@@ -11234,7 +11397,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "Iutb6TYY8jvFJRbd"
        }
       },
       "range": {
@@ -11426,7 +11590,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "XIjlBEvvmffGV7oi"
        }
       },
       "range": {
@@ -11789,7 +11954,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "fQaB7cTJPUxp4Xtm"
        }
       },
       "range": {
@@ -12032,7 +12198,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "MYcjIsDM64Y7sUVN"
        }
       },
       "range": {
@@ -12047,6 +12214,38 @@
       }
      },
      "flags": {},
+     "effects": []
+    },
+    {
+     "_id": "MYcjIsDM64Y7sUVN",
+     "name": "Fighting (Brawl)",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/fighting_brawl.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": 25,
+      "properties": {
+       "fighting": true,
+       "special": true
+      },
+      "skillName": "Brawl",
+      "specialization": "Fighting",
+      "adjustments": {
+       "base": 25,
+       "personal": 0
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.fighting-brawl",
+        "lang": "en",
+        "priority": 0
+       }
+      }
+     },
      "effects": []
     }
    ],
@@ -12233,7 +12432,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "3RuXRT8jmL0SAcrA"
        }
       },
       "range": {
@@ -12248,6 +12448,38 @@
       }
      },
      "flags": {},
+     "effects": []
+    },
+    {
+     "_id": "3RuXRT8jmL0SAcrA",
+     "name": "Fighting (Brawl)",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/fighting_brawl.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": 25,
+      "properties": {
+       "fighting": true,
+       "special": true
+      },
+      "skillName": "Brawl",
+      "specialization": "Fighting",
+      "adjustments": {
+       "base": 25,
+       "personal": 0
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.fighting-brawl",
+        "lang": "en",
+        "priority": 0
+       }
+      }
+     },
      "effects": []
     }
    ],
@@ -12764,7 +12996,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "5lzCQiLcSsEM7hDG"
        }
       },
       "range": {
@@ -12918,7 +13151,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "tk6KXXXZr8OdCq3F"
        }
       },
       "range": {
@@ -13075,7 +13309,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "SJmEfldREwOl5iLK"
        }
       },
       "range": {
@@ -13271,7 +13506,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "30QNl1Yh5HvqYrAR"
        }
       },
       "range": {
@@ -14481,7 +14717,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "6MJzS2i3qcKbHeF0"
        }
       },
       "range": {
@@ -14496,6 +14733,38 @@
       }
      },
      "flags": {},
+     "effects": []
+    },
+    {
+     "_id": "6MJzS2i3qcKbHeF0",
+     "name": "Fighting (Brawl)",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/fighting_brawl.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": 25,
+      "properties": {
+       "fighting": true,
+       "special": true
+      },
+      "skillName": "Brawl",
+      "specialization": "Fighting",
+      "adjustments": {
+       "base": 25,
+       "personal": 0
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.fighting-brawl",
+        "lang": "en",
+        "priority": 0
+       }
+      }
+     },
      "effects": []
     }
    ],
@@ -15339,7 +15608,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "YKAqq5rdeHjzPf6i"
        }
       },
       "range": {
@@ -16139,7 +16409,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "vCEseFz6lJnrdL2A"
        }
       },
       "range": {
@@ -16167,7 +16438,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.firearms-bow"
+        "name": "i.skill.firearms-bow",
+        "id": "EYdY9cgLj7MneNrr"
        }
       },
       "range": {
@@ -16200,7 +16472,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-brawl"
+        "name": "i.skill.fighting-brawl",
+        "id": "Y5Fkf9mNwyQ7LMkN"
        }
       },
       "range": {
@@ -16496,7 +16769,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.fighting-sword"
+        "name": "i.skill.fighting-sword",
+        "id": "uNChUZb7mwU6E5i2"
        }
       },
       "range": {
@@ -16524,7 +16798,8 @@
       },
       "skill": {
        "main": {
-        "name": "i.skill.firearms-bow"
+        "name": "i.skill.firearms-bow",
+        "id": "Eb4xbQiw96ewNdEt"
        }
       },
       "range": {

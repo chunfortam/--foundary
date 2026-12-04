@@ -38,8 +38,8 @@ def eval_base(base, ch):
     for k, v in ch.items(): s = s.replace('@'+k.upper(), str(v)).replace('@'+k, str(v))
     try: return int(eval(s))
     except Exception: return 0
-def skill(cocid, total, ch, personal=True):
-    t = copy.deepcopy(SK[cocid]); t['_id'] = rid(); t.pop('_key', None); t.pop('folder', None)
+def skill(cocid, total, ch, personal=True, idkey=None):
+    t = copy.deepcopy(SK[cocid]); t['_id'] = rid(idkey); t.pop('_key', None); t.pop('folder', None)
     t['system']['description'] = {'value': ''}
     base = t['system'].get('base', 0); b = eval_base(base, ch)
     t['system']['adjustments'] = {'base': base if isinstance(base, str) else b, ('personal' if personal else 'occupation'): max(0, total - b)}
@@ -144,6 +144,24 @@ GEAR = {'pc1': [('钱袋 Purse', '一串铜钱，几块碎银。A string of copp
                 ('母亲的平安符 Mother\'s charm', '离家时母亲缝在你衣襟里的。She sewed it into your coat the day you left.')]}
 PACK = '干粮、水囊、铺盖、磨刀石。Dry rations, a water skin, a bedroll and a whetstone.'
 _cid = lambda it: it.get('flags', {}).get('CoC7', {}).get('cocidFlag', {}).get('id')
+def link_weapon_skills(a, add_missing):
+    skills = [it for it in a['items'] if it['type'] == 'skill']
+    skill_ids = {it['_id'] for it in skills}
+    by_cocid = {_cid(it): it for it in skills if _cid(it)}
+    ch = {k: v['value'] for k, v in a['system']['characteristics'].items()}
+    for it in a['items'][:]:
+        if it['type'] != 'weapon': continue
+        for ref in it['system']['skill'].values():
+            cocid = ref.get('name')
+            if not cocid or ref.get('id') in skill_ids: continue
+            if cocid not in by_cocid:
+                if not add_missing: continue
+                new_skill = skill(cocid, 0, ch, idkey=f"weapon-skill:{a['_id']}:{cocid}")
+                a['items'].append(new_skill)
+                by_cocid[cocid] = new_skill
+                skill_ids.add(new_skill['_id'])
+            ref['id'] = by_cocid[cocid]['_id']
+
 ROWS = sorted({_cid(it) for k in ('pc1', 'pc2', 'pc3') for it in ACT[k]['items'] if it['type'] == 'skill' and _cid(it)} - {'i.skill.art-craft-any'}
               | {'i.skill.sleight-of-hand', 'i.skill.locksmith', 'i.skill.art-craft-acting'})
 _state = random.getstate()
@@ -725,6 +743,8 @@ for sc_ in SC:
     assert not hd_ or re.search(r'<h[1-3][^>]*>[^<]*' + re.escape(hd_), pg_['text']['content']), (sc_['name'], hd_)
     sc_['journal'], sc_['journalEntryPage'] = j_['_id'], pg_['_id']
     sc_['flags'][MOD] = {'journal': j_['_id'], 'page': pg_['_id'], 'heading': hd_}
+for key, a in ACT.items():
+    link_weapon_skills(a, add_missing=key != 'pc1')
 adv = {'_id': rid('adventure:session0'), 'name': '公若渡河 · 第零次聚会 / Session 0: Crossing the Han', 'img': f'modules/{MOD}/assets/cover.webp',
        'caption': '南宋末年武侠 CoC7 · bilingual session-0 kit', 'description': '<p>三位预设调查员、三段个人导入与“夜渡汉水”的场景、主持人流程、双语手册与规则速查。导入后请为每位玩家单独设置对应HO日志的权限。</p><p>Three pre-built investigators, the five session-0 scenes, a GM runbook, bilingual handouts and a cheat sheet. After importing, give each player Observer permission on their own HO journal only.</p><p>Scenario by 江涔 (Dicecho / 魔都). Conversion for private table use only.</p>',
        'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, NOTES_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
@@ -732,7 +752,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.20', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.21', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
