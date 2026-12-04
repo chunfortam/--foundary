@@ -17,6 +17,20 @@ assert Image.open(root / 'assets/maps/autumn_chase.webp').size == (scene['width'
 assert scene['grid']['type'] == 0 and scene['padding'] == 0
 assert scene['navigation'] and not scene['tokenVision']
 
+tiles = scene['tiles']
+assert [tile['flags'][module]['chaseStop'] for tile in tiles] == [6, 7, 8, 9]
+assert len({tile['_id'] for tile in tiles}) == 4
+for tile, stop in zip(tiles, (6, 7, 8, 9)):
+    assert tile['hidden'] and tile['locked']
+    assert tile['level'] == scene['initialLevel']
+    assert 0 <= tile['x'] < tile['x'] + tile['width'] <= scene['width']
+    assert 0 <= tile['y'] < tile['y'] + tile['height'] <= scene['height']
+    overlay_path = f'assets/maps/autumn_chase_stop_{stop}.webp'
+    assert tile['texture']['src'] == f'modules/{module}/{overlay_path}'
+    with Image.open(root / overlay_path) as overlay:
+        assert overlay.size == (tile['width'], tile['height'])
+        assert overlay.getchannel('A').getextrema() == (0, 255)
+
 party = ('Lu Bluecliff', 'Captain Liu', 'Shen Pearl', 'Xie Cloudmane')
 tokens = scene['tokens']
 assert len(tokens) == 5
@@ -42,6 +56,10 @@ html = page['text']['content']
 assert f"<h2>{flags['heading']}" in html
 assert 'CON once' in html and 'descending DEX' in html and 'slowest runner' in html
 assert 'Every location costs 1 move to enter' in html
+macro, = (m for m in adventure['macros'] if m['name'] == 'Reveal Next Chase Stop')
+assert macro['type'] == 'script' and macro['ownership']['default'] == 0
+assert macro['name'] in html and 'Stops 6–9 and the routes to them start hidden' in html
+assert scene['_id'] in macro['command'] and 'chaseStop' in macro['command']
 expected = (
     ('Tea room', '1 move, no roll.'),
     ('Courtyard (Dry pool)', '1 move, no roll.'),
@@ -61,3 +79,4 @@ assert sound['path'] == f'modules/{module}/assets/music/Asian_Drums.ogg'
 assert (root / 'assets/music/Asian_Drums.ogg').is_file()
 print('PASS: Autumn chase art and gridless scene, five reused actors at 1 and 3, and Asian Drums.')
 print('PASS: Linked GM-only notes match all nine chase locations in order.')
+print('PASS: Four transparent stop overlays start hidden and have a GM reveal macro.')

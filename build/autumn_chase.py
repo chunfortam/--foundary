@@ -8,8 +8,15 @@ CROP = (400, 295, 1380, 880)
 SCALE = 3
 WIDTH, HEIGHT = (CROP[2] - CROP[0]) * SCALE, (CROP[3] - CROP[1]) * SCALE
 TOKEN_SIZE = 66
+REVEAL_WINDOWS = {
+    6: (765, 380, 1040, 550),
+    7: (695, 490, 945, 665),
+    8: (630, 580, 820, 830),
+    9: (455, 625, 700, 810),
+}
+REVEAL_MACRO = 'Reveal Next Chase Stop'
 
-# Name, additional context, and roll/outcome as displayed on the strip.
+# Name, additional context, and roll/outcome as displayed on the map.
 TRACK = (
     ('Tea room', (), ()),
     ('Courtyard', ('Dry pool',), ()),
@@ -38,6 +45,15 @@ STOPS = (
 
 def pixels(point):
     return ((point[0] - CROP[0]) * SCALE, (point[1] - CROP[1]) * SCALE)
+
+
+def reveal_bounds(stop):
+    left, top, right, bottom = REVEAL_WINDOWS[stop]
+    return (*pixels((left, top)), *pixels((right, bottom)))
+
+
+def reveal_art(stop):
+    return f'autumn_chase_stop_{stop}.webp'
 
 
 def slots(stop):
@@ -74,6 +90,10 @@ def keeper_notes():
         '<p>When Autumn bolts from the Li Family Theatre 李家瓦子, switch to this chase map. '
         '<strong>Start:</strong> Bluecliff, Captain Liu, Shen and Xie at <strong>1</strong>; Autumn 秋筠 at <strong>3</strong>. '
         'Use these fixed positions; Autumn is already on the gallery roof and does not roll for starting there.</p>'
+        '<p><strong>Reveal the route:</strong> Stops 6–9 and the routes to them start hidden. '
+        'Use a player account on the table TV; the Keeper’s own view can show hidden tiles. '
+        f'Drag <strong>{REVEAL_MACRO}</strong> from the Macros directory to your hotbar. '
+        'With this scene open, run it once each time Autumn reaches stop 6, 7, 8 or 9 to reveal that stop and its incoming path.</p>'
         '<p><strong>Speed check:</strong> Each runner rolls CON once. Failure: MOV −1; '
         'Regular or Hard success: no change; Extreme or Critical success: MOV +1. '
         'Use adjusted MOV for this chase only. Keep the fixed opening positions rather than dropping runners by speed.</p>'
@@ -105,7 +125,9 @@ def render(output):
     gold, red, jade = '#e1bf87', '#9c382a', '#3c6157'
     cream, shadow = '#fff0cc', '#362e27'
     image = scenery()
-    draw = ImageDraw.Draw(image, 'RGBA')
+    draw = ImageDraw.Draw(image)
+    layers = [Image.new('RGBA', image.size) for _ in STOPS]
+    pens = [ImageDraw.Draw(layer) for layer in layers]
     serif = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
     sans = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
     cjk = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
@@ -128,6 +150,7 @@ def render(output):
     label(pixels((947, 827)), 'H A N   R I V E R   汉 江', 'chinese', outline=4)
 
     # Painted patrol silhouettes and onlookers in the open market street.
+    draw = pens[6]
     for x, y in ((764, 594), (785, 606), (758, 610)):
         px, py = pixels((x, y))
         draw.ellipse((px - 15, py + 5, px + 21, py + 15), fill='#56473d')
@@ -146,8 +169,9 @@ def render(output):
         draw.ellipse((px - 4, py - 8, px + 3, py - 2), fill='#493c31')
 
     positions = [pixels(pin) for pin, _, _ in STOPS]
-    for stop, (start, end) in enumerate(zip(positions, positions[1:]), 1):
-        bends = (pixels((698, 640)), pixels((698, 678))) if stop == 7 else ()
+    for stop, (start, end) in enumerate(zip(positions, positions[1:]), 2):
+        draw = pens[stop - 1]
+        bends = (pixels((698, 640)), pixels((698, 678))) if stop == 8 else ()
         points = (start, *bends, end)
         for leg, (a, b) in enumerate(zip(points, points[1:])):
             dx, dy = b[0] - a[0], b[1] - a[1]
@@ -166,15 +190,17 @@ def render(output):
                                      for side in (-.58, .58)]], fill=red, outline=cream, width=3)
 
     # Delicate ties point from each numbered pin to its nearby cartographic annotation.
-    for (pin, callout, _), (_, details, rolls) in zip(STOPS, TRACK):
+    for number, ((pin, callout, _), (_, details, rolls)) in enumerate(zip(STOPS, TRACK), 1):
+        draw = pens[number - 1]
         a, b = pixels(pin), pixels(callout)
-        rows = 2 + bool(details) + bool(rolls) + (len(rolls) > 1 or pin == STOPS[-1][0])
+        rows = 2 + bool(details) + bool(rolls) + (len(rolls) > 1)
         aim_y = b[1] + (rows - 1) * 39 / 2 if b[1] < a[1] else b[1]
         end = (b[0] + 0.2 * (a[0] - b[0]), aim_y)
         draw.line((a, end), fill=cream, width=7)
         draw.line((a, end), fill='#675244', width=3)
 
     for number, ((name, details, rolls), (pin, callout, _)) in enumerate(zip(TRACK, STOPS), 1):
+        draw = pens[number - 1]
         x, y = pixels(pin)
         color = red if rolls else jade
         draw.ellipse((x - 30, y - 30, x + 30, y + 30), fill=color, outline=cream, width=5)
@@ -194,10 +220,17 @@ def render(output):
             label((x, y + 42), rolls[0], 'detail')
             if len(rolls) > 1:
                 label((x, y + 81), ' '.join(rolls[1:]), 'detail', '#ffd6a0')
-        elif number == 9:
-            label((x, y + 42), 'Autumn escapes', 'detail')
 
-    image.save(output, quality=92, method=6)
+    image = image.convert('RGBA')
+    for stop, layer in enumerate(layers, 1):
+        if stop in REVEAL_WINDOWS:
+            box = reveal_bounds(stop)
+            left, top, right, bottom = layer.getbbox()
+            assert box[0] <= left < right <= box[2] and box[1] <= top < bottom <= box[3], (stop, box, layer.getbbox())
+            layer.crop(box).save(output.with_name(reveal_art(stop)), lossless=True)
+        else:
+            image.alpha_composite(layer)
+    image.convert('RGB').save(output, quality=92, method=6)
 
 
 if __name__ == '__main__':
