@@ -20761,10 +20761,10 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/maps/town_labels/theatre.webp"
      },
-     "x": 1193,
-     "y": 550,
-     "width": 287,
-     "height": 72,
+     "x": 1280,
+     "y": 559,
+     "width": 114,
+     "height": 53,
      "hidden": false,
      "locked": true,
      "level": "defaultLevel0000",
@@ -20788,9 +20788,9 @@
       "src": "modules/gongruo-session0/assets/maps/town_labels/wangwu.webp"
      },
      "x": 1001,
-     "y": 620,
+     "y": 622,
      "width": 141,
-     "height": 72,
+     "height": 67,
      "hidden": false,
      "locked": true,
      "level": "defaultLevel0000",
@@ -20891,10 +20891,10 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/maps/town_labels/coffin.webp"
      },
-     "x": 1458,
-     "y": 660,
-     "width": 127,
-     "height": 72,
+     "x": 1481,
+     "y": 662,
+     "width": 81,
+     "height": 67,
      "hidden": false,
      "locked": true,
      "level": "defaultLevel0000",
@@ -20943,10 +20943,10 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/maps/town_labels/wineshop.webp"
      },
-     "x": 261,
-     "y": 572,
-     "width": 221,
-     "height": 67,
+     "x": 336,
+     "y": 573,
+     "width": 72,
+     "height": 66,
      "hidden": true,
      "locked": true,
      "level": "defaultLevel0000",

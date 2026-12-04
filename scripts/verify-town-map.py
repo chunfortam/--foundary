@@ -1,4 +1,4 @@
-"""Verify Scene 7's qualified no-round labels and their reveal settings."""
+"""Verify Scene 7's Free labels and their reveal settings."""
 import json
 import sys
 from pathlib import Path
@@ -9,12 +9,7 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
 from town_labels import GREEN, PLACES, label
 
-expected = {
-    'theatre': "Autumn's disguise help (1/day)",
-    'wangwu': 'eating',
-    'coffin': 'eating',
-    'wineshop': 'once address known',
-}
+expected = {'wangwu', 'coffin', 'wineshop'}
 mod = 'gongruo-session0'
 adventure = json.loads((root / 'adventure.json').read_text())
 town = next(scene for scene in adventure['scenes'] if scene['name'].startswith('7 · '))
@@ -29,7 +24,7 @@ for key, zh, en, cx, cy, red, shown, group, when in PLACES:
         assert asset.size == (tile['width'], tile['height']), key
         assert (tile['x'], tile['y']) == (192 + int(cx - asset.width / 2), 128 + int(cy - asset.height / 2)), key
         if key in expected:
-            rendered = label(zh, en, 20, red, expected[key])
+            rendered = label(zh, en, 20, red, 'Free')
             assert asset.convert('RGBa').tobytes() == rendered.convert('RGBa').tobytes(), key
         else:
             assert all(color != GREEN for _, color in asset.getcolors(asset.width * asset.height)), key
@@ -42,5 +37,5 @@ for token in town['tokens']:
             or token['y'] + token['height'] * grid_size <= tile['y']
             or token['y'] >= tile['y'] + tile['height']
         ), (token['name'], tile['flags'][mod]['place'])
-print('PASS: Scene 7 has four qualified no-round labels; all place tiles retain their reveal settings.')
+print('PASS: Scene 7 has exactly three Free labels; all place tiles retain their reveal settings.')
 print('PASS: Starting tokens do not cover any Town map label tiles.')
