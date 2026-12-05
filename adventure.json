@@ -29785,10 +29785,10 @@
     {
      "_id": "L1xQVCBmM6TuQal2",
      "texture": {
-      "src": "modules/gongruo-session0/assets/maps/autumn_chase_stop_6.webp"
+      "src": "modules/gongruo-session0/assets/maps/autumn_chase_stop_6.webp",
+      "anchorX": 0,
+      "anchorY": 0
      },
-     "anchorX": 0,
-     "anchorY": 0,
      "x": 1095,
      "y": 255,
      "width": 825,
@@ -29809,10 +29809,10 @@
     {
      "_id": "AcZVCpdMoQD3973Q",
      "texture": {
-      "src": "modules/gongruo-session0/assets/maps/autumn_chase_stop_7.webp"
+      "src": "modules/gongruo-session0/assets/maps/autumn_chase_stop_7.webp",
+      "anchorX": 0,
+      "anchorY": 0
      },
-     "anchorX": 0,
-     "anchorY": 0,
      "x": 885,
      "y": 585,
      "width": 750,
@@ -29833,10 +29833,10 @@
     {
      "_id": "Y7Mha8aSR0QbVkWF",
      "texture": {
-      "src": "modules/gongruo-session0/assets/maps/autumn_chase_stop_8.webp"
+      "src": "modules/gongruo-session0/assets/maps/autumn_chase_stop_8.webp",
+      "anchorX": 0,
+      "anchorY": 0
      },
-     "anchorX": 0,
-     "anchorY": 0,
      "x": 690,
      "y": 855,
      "width": 570,
@@ -29857,10 +29857,10 @@
     {
      "_id": "qUJeRZI17MH9fhL4",
      "texture": {
-      "src": "modules/gongruo-session0/assets/maps/autumn_chase_stop_9.webp"
+      "src": "modules/gongruo-session0/assets/maps/autumn_chase_stop_9.webp",
+      "anchorX": 0,
+      "anchorY": 0
      },
-     "anchorX": 0,
-     "anchorY": 0,
      "x": 165,
      "y": 990,
      "width": 735,
@@ -29881,10 +29881,10 @@
     {
      "_id": "qvpY62T7yMbgoDAg",
      "texture": {
-      "src": "modules/gongruo-session0/assets/maps/autumn_chase_shortcut.webp"
+      "src": "modules/gongruo-session0/assets/maps/autumn_chase_shortcut.webp",
+      "anchorX": 0,
+      "anchorY": 0
      },
-     "anchorX": 0,
-     "anchorY": 0,
      "x": 1080,
      "y": 390,
      "width": 1020,

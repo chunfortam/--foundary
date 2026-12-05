@@ -687,9 +687,8 @@ CHASE_OVERLAYS.append(('shortcut', AC.SHORTCUT_ART, AC.pixel_bounds(AC.SHORTCUT_
 for order, (key, art, (left, top, right, bottom), flags) in enumerate(CHASE_OVERLAYS, 6):
     CHASE['tiles'].append({
         '_id': rid(f'tile:front:autumn-chase:{key}'),
-        'texture': {'src': f'modules/{MOD}/assets/maps/{art}'},
         # The crop coordinates describe the top-left corner; Foundry v14 defaults to a centered tile anchor.
-        'anchorX': 0, 'anchorY': 0,
+        'texture': {'src': f'modules/{MOD}/assets/maps/{art}', 'anchorX': 0, 'anchorY': 0},
         'x': left, 'y': top, 'width': right - left, 'height': bottom - top,
         'hidden': True, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': order, 'rotation': 0, 'alpha': 1,
         'flags': {MOD: flags},
@@ -836,7 +835,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.26', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.27', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
