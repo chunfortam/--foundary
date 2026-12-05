@@ -33,9 +33,13 @@ for tile in tiles:
     assert 0 <= tile['y'] < tile['y'] + tile['height'] <= scene['height']
     stop = tile['flags'][module].get('chaseStop')
     left, top, right, bottom = chase.reveal_bounds(stop) if stop else chase.pixel_bounds(chase.SHORTCUT_WINDOW)
-    # v14 positions the tile by its anchor; v12–13 use x/y as the top-left.
-    assert (tile['anchorX'], tile['anchorY']) == (0, 0)
-    assert (tile['x'], tile['y'], tile['width'], tile['height']) == (left, top, right - left, bottom - top)
+    # Foundry v14 takes the anchor from the texture and defaults to its center.
+    assert (tile['texture']['anchorX'], tile['texture']['anchorY']) == (0, 0)
+    assert 'anchorX' not in tile and 'anchorY' not in tile
+    width, height = tile['width'], tile['height']
+    foundry_left = tile['x'] - tile['texture'].get('anchorX', 0.5) * width
+    foundry_top = tile['y'] - tile['texture'].get('anchorY', 0.5) * height
+    assert (foundry_left, foundry_top, width, height) == (left, top, right - left, bottom - top)
     overlay_path = f'assets/maps/autumn_chase_stop_{stop}.webp' if stop else 'assets/maps/autumn_chase_shortcut.webp'
     assert tile['texture']['src'] == f'modules/{module}/{overlay_path}'
     with Image.open(root / overlay_path) as overlay:
