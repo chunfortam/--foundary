@@ -11,7 +11,8 @@ from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
-old = json.loads(subprocess.check_output(['git', 'show', f'{base}:adventure.json'], cwd=root))
+old = json.loads(subprocess.check_output(['git', 'show', f'{base}:adventure.json'], cwd=root, text=True)
+                 .replace('Du Guanshan', 'Du Hillwatch'))
 new = json.loads((root / 'adventure.json').read_text())
 for key, value in old.items():
     if isinstance(value, list):
@@ -61,6 +62,6 @@ for scene, count in zip(added, expected):
     print(f"  playlistSound: {scene['playlistSound']} ({sounds[scene['playlistSound']]})")
 assert sum(t['hidden'] for t in added[0]['tokens']) == 1
 assert sum(t['hidden'] for t in added[1]['tokens']) == 6
-print(f'PASS: {len(before)} existing scenes and all other adventure data unchanged (including all existing IDs and pc1).')
+print(f'PASS: {len(before)} existing scenes and all other adventure data unchanged apart from Du Hillwatch’s name.')
 print('PASS: four Front Street scenes, 26 tokens, valid journal headings, maps and existing playlist sounds.')
 print('PASS: F1–F4 have front-namespaced IDs and ordered sort/navOrder; Pharmacy 8a intact.')
