@@ -687,6 +687,8 @@ for order, (key, art, (left, top, right, bottom), flags) in enumerate(CHASE_OVER
     CHASE['tiles'].append({
         '_id': rid(f'tile:front:autumn-chase:{key}'),
         'texture': {'src': f'modules/{MOD}/assets/maps/{art}'},
+        # The crop coordinates describe the top-left corner; Foundry v14 defaults to a centered tile anchor.
+        'anchorX': 0, 'anchorY': 0,
         'x': left, 'y': top, 'width': right - left, 'height': bottom - top,
         'hidden': True, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': order, 'rotation': 0, 'alpha': 1,
         'flags': {MOD: flags},
@@ -732,8 +734,10 @@ CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:reveal'), 'name': AC.REVEAL_
                'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
                'command': CHASE_MACRO_GUARD + (
                    f'const stop = tile => tile.flags["{MOD}"]?.chaseStop;\n'
-                   'const next = scene.tiles.filter(tile => tile.hidden && stop(tile)).sort((a, b) => stop(a) - stop(b))[0];\n'
-                   'if (!next) return ui.notifications.info("All chase stops are visible.");\n'
+                   'const stops = scene.tiles.filter(tile => Number.isInteger(stop(tile))).sort((a, b) => stop(a) - stop(b));\n'
+                   'const highest = stops.reduce((highest, tile) => tile.hidden ? highest : stop(tile), 0);\n'
+                   'const next = stops.find(tile => tile.hidden && stop(tile) > highest);\n'
+                   f'if (!next) return ui.notifications.info("No later chase stop to reveal. Use {AC.MANAGE_MACRO} to show an earlier stop.");\n'
                    'await next.update({hidden: false});\n'
                    'ui.notifications.info(`Revealed chase stop ${stop(next)}.`);')}
 WHOLE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:whole-route'), 'name': AC.WHOLE_ROUTE_MACRO, 'type': 'script', 'author': None,
@@ -744,6 +748,39 @@ WHOLE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:whole-route'), 'name':
                         'if (!updates.length) return ui.notifications.info("The whole chase route is already visible.");\n'
                         'await scene.updateEmbeddedDocuments("Tile", updates);\n'
                         'ui.notifications.info("Revealed the remaining chase stops and the street shortcut.");')}
+CHASE_ROUTE_TILES = (
+    f'const routeKey = tile => {{ const flags = tile.flags["{MOD}"]; return flags?.chaseStop || (flags?.chaseShortcut ? "shortcut" : null); }};\n'
+    'const route = scene.tiles.filter(tile => routeKey(tile));\n'
+    'const hideAll = async () => {\n'
+    '  const updates = route.filter(tile => !tile.hidden).map(tile => ({_id: tile.id, hidden: true}));\n'
+    '  if (updates.length) await scene.updateEmbeddedDocuments("Tile", updates);\n'
+    '};\n'
+)
+MANAGE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:manage'), 'name': AC.MANAGE_MACRO, 'type': 'script', 'author': None,
+                     'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
+                     'command': CHASE_MACRO_GUARD + CHASE_ROUTE_TILES + (
+                         f'const names = {json.dumps({stop: AC.TRACK[stop - 1][0] for stop in AC.REVEAL_WINDOWS} | {"shortcut": "Street shortcut"})};\n'
+                         'const buttons = Object.entries(names).flatMap(([key, name]) => {\n'
+                         '  const tile = route.find(tile => String(routeKey(tile)) === key);\n'
+                         '  if (!tile) return [];\n'
+                         '  const hidden = !tile.hidden;\n'
+                         '  const label = (hidden ? "Hide " : "Reveal ") + (key === "shortcut" ? name : key + " · " + name);\n'
+                         '  return [{action: tile.id, label, callback: () => {\n'
+                         '    if (canvas.scene === scene) return tile.update({hidden});\n'
+                         '  }}];\n'
+                         '});\n'
+                         'buttons.push({action: "hide-all", label: "Hide all", callback: () => {\n'
+                         '  if (canvas.scene === scene) return hideAll();\n'
+                         '}});\n'
+                         'await foundry.applications.api.DialogV2.wait({\n'
+                         '  window: {title: "Show or Hide Chase Stops"}, rejectClose: false, buttons,\n'
+                         '  content: "<p>Choose a stop or shortcut to show or hide on the player map.</p>"\n'
+                         '});')}
+HIDE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:hide'), 'name': AC.HIDE_MACRO, 'type': 'script', 'author': None,
+                   'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
+                   'command': CHASE_MACRO_GUARD + CHASE_ROUTE_TILES + (
+                       'await hideAll();\n'
+                       'ui.notifications.info("The hidden chase stops and street shortcut are covered again.");')}
 MACROS = [portrait_macro('pc1', 'pc_wanderer.webp', '肖像 陆青崖 Lu Bluecliff · HO1 The Wanderer'),
           portrait_macro('pc2', 'pc_merchant.webp', '肖像 沈怀珠 Shen Pearl · HO2 The Merchant Heir'),
           portrait_macro('pc3', 'pc_official.webp', '肖像 谢云骧 Xie Cloudmane · HO3 The Commissioner')]
@@ -793,12 +830,12 @@ for key, a in ACT.items():
     link_weapon_skills(a, add_missing=key != 'pc1')
 adv = {'_id': rid('adventure:session0'), 'name': '公若渡河 · 第零次聚会 / Session 0: Crossing the Han', 'img': f'modules/{MOD}/assets/cover.webp',
        'caption': '南宋末年武侠 CoC7 · bilingual session-0 kit', 'description': '<p>三位预设调查员、三段个人导入与“夜渡汉水”的场景、主持人流程、双语手册与规则速查。导入后请为每位玩家单独设置对应HO日志的权限。</p><p>Three pre-built investigators, the five session-0 scenes, a GM runbook, bilingual handouts and a cheat sheet. After importing, give each player Observer permission on their own HO journal only.</p><p>Scenario by 江涔 (Dicecho / 魔都). Conversion for private table use only.</p>',
-       'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, NOTES_MACRO, CHASE_MACRO, WHOLE_CHASE_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
+       'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, NOTES_MACRO, CHASE_MACRO, WHOLE_CHASE_MACRO, MANAGE_CHASE_MACRO, HIDE_CHASE_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
 adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.24', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.25', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

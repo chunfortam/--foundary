@@ -16,6 +16,8 @@ REVEAL_WINDOWS = {
 }
 REVEAL_MACRO = 'Reveal Next Chase Stop'
 WHOLE_ROUTE_MACRO = 'Reveal Whole Chase Route'
+MANAGE_MACRO = 'Show or Hide Chase Stops'
+HIDE_MACRO = 'Hide Chase Stops'
 SHORTCUT_ART = 'autumn_chase_shortcut.webp'
 SHORTCUT_WINDOW = (760, 425, 1100, 720)
 
@@ -100,8 +102,12 @@ def keeper_notes():
         '<p><strong>Reveal the route:</strong> Stops 6–9 and the routes to them start hidden. '
         'Use a player account on the table TV; the Keeper’s own view can show hidden tiles. '
         f'Drag <strong>{REVEAL_MACRO}</strong> from the Macros directory to your hotbar. '
-        'With this scene open, run it when anyone — Autumn or a pursuer — first reaches each hidden stop (6–9), '
-        'to reveal that stop and its incoming path.</p>'
+        'With this scene open, run it when anyone — Autumn or a pursuer — first reaches each hidden stop (6–9) in order. '
+        'It reveals the next hidden stop and its incoming path after the highest visible stop, or starts at 6 if none is visible. '
+        'Use the individual controls below if you need to reveal a stop out of order.</p>'
+        f'<p>To show or hide a specific stop or the street shortcut on the table TV, run <strong>{MANAGE_MACRO}</strong> '
+        'and select it. Use <strong>Hide all</strong> in that dialog or run '
+        f'<strong>{HIDE_MACRO}</strong> to hide stops 6–9 and the shortcut again. This does not move any tokens.</p>'
         '<p><strong>Street shortcut (GM invention, not a CoC7 rulebook rule):</strong> When Autumn reaches stop 5, a player may roll '
         '<strong>Navigate, Idea or Spot Hidden</strong> to guess where she is heading. On a success, run '
         f'<strong>{WHOLE_ROUTE_MACRO}</strong> from the Macros directory to reveal stops 6–9, their paths and the shortcut all at once. '
