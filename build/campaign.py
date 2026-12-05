@@ -52,7 +52,7 @@ def sandbox_html():
     ])
     s += H('The four districts', '四区')
     s += table(['District', 'Places', 'Who you meet'], [
-      ('<b>Front Street 前街</b>', 'street stalls & old-book seller · Li Family Theatre 李家瓦子 · Wang Wu\'s Restaurant 王五分茶 · the pharmacy (HO2\'s house) · the Teahouse 茶楼 · the Coffin Shop 棺材铺 · the Undying family\'s house · the hidden Wineshop 酒肆', 'Doctor Yue, Autumn, Wang Wu, Chen the flag-bearer, Toghan at noon, Ling Xuchun, tea master Song, Du Guanshan, Huaide the monk, Nameless Fang'),
+      ('<b>Front Street 前街</b>', 'street stalls & old-book seller · Li Family Theatre 李家瓦子 · Wang Wu\'s Restaurant 王五分茶 · the pharmacy (HO2\'s house) · the Teahouse 茶楼 · the Coffin Shop 棺材铺 · the Undying family\'s house · the hidden Wineshop 酒肆', 'Doctor Yue, Autumn, Wang Wu, Chen the flag-bearer, Toghan at noon, Ling Xuchun, tea master Song, Du Hillwatch, Huaide the monk, Nameless Fang'),
       ('<b>Back Street 后街</b>', 'the Guildhall 会馆 (Mongol billet, Duan\'s room) · the burning house · Seven Treasures 七宝行 jeweller', 'Duan, Toghan\'s staff, the jeweller'),
       ('<b>Street Crossing 街口</b>', 'inns, tea stalls, the execution ground', 'crowds; the Hermit\'s body (12th); Niu\'s cage carts (15th)'),
       ('<b>Magistracy quarter 衙署</b>', 'Fan\'s residence & mourning hall · Prefect Xu\'s mansion · Niu\'s house (now Ashu\'s quarters) · the School & Library 官学/藏书阁 · the Gaol 监牢', 'Commander Fan, Xu, Ashu, the scholars, prisoners'),
@@ -93,7 +93,7 @@ def sandbox_html():
     s += H('The clue web', '线索网')
     s += UL([
       'Doctor Yue → Xu\'s two letters → Xu\'s boats, gunpowder, gaol access.',
-      'The Teahouse → tea master Song → the Wineshop address → Du Guanshan, Huaide the monk, Nameless Fang → the rescue plan.',
+      'The Teahouse → tea master Song → the Wineshop address → Du Hillwatch, Huaide the monk, Nameless Fang → the rescue plan.',
       'The pharmacy → Ling Xuchun → Ling Daiqiu\'s poisoning → Autumn at the Li Theatre → the needles; the Library → Rainmaster\'s Ink vs the green mould (two different things).',
       'The Gaol or the burning house → the Undying family\'s house → the spine weakness → Nameless Fang on the wall.',
       'The Wang Wu restaurant → Chen 陈寻忠 → the Temple ambush → Liu\'s truth; Wang Wu himself → Magistrate Fan\'s plan → the warship raid.',
@@ -167,7 +167,7 @@ def front_html():
     ])
     s += P('Afterwards the bodies keep the monster shape: a healed wound on the spine, red web-lines over the back. ' + ROLL('Medicine') + ': something sharp was driven in violently; the spine is altered and brittle; a thin point would snap it. Then a boy with a copper mallet and gong and a long cloth-wrapped bundle is crouching on the wall: <b>Nameless Fang 方未名</b>, the night watchman. He asks, examines the bodies, and says he must tell Niu. Told Niu is in the gaol, he asks for help and names the Wineshop for tomorrow.')
     s += H('The Wineshop (hidden; no round)', '酒肆')
-    s += P('In a lane off Front Street; address from the tea master or Ling Xuchun. Small, old, worn tables, two rows of great black-glazed wine jars under red cloth. The owner <b>Du Guanshan 杜观山</b> greets you warmly and remarks that HO3 "is not really one of us". Regulars: <b>Huaide the "Pagoda Arhat" 宝塔罗汉怀德和尚</b> and <b>Nameless Fang</b>.')
+    s += P('In a lane off Front Street; address from the tea master or Ling Xuchun. Small, old, worn tables, two rows of great black-glazed wine jars under red cloth. The owner <b>Du Hillwatch 杜观山</b> greets you warmly and remarks that HO3 "is not really one of us". Regulars: <b>Huaide the "Pagoda Arhat" 宝塔罗汉怀德和尚</b> and <b>Nameless Fang</b>.')
     s += P('<b>The monk</b>: "the great master from our temple — Iron Shirt and Golden Bell, try your acupoints on him, it\'s like pressing cotton! He\'s been here half a month and the temple dust must be a yard deep." Drinks or meditates at the wall. Each day he challenges one person to drink: three CON successes in a row win his <b>golden kasaya 金袈裟</b> (armour 2, immune to fire). Fail and try again tomorrow. Tell him about the locked side hall or the footprints at the temple and he comes to the Temple fight.')
     s += P('<b>Nameless Fang</b>: "Niu sent him to me to feed. He beats the watches all night, sleeps badly, can\'t talk to people, but he\'s pure gold; Niu thinks the world of him. Keeps saying he must give back what he carries on his back." If the party met him at the Undying house, he tells them he went to find Niu that night and was told he was in the gaol awaiting execution; he rolls up his sleeve to show a bruised arm, and asks them to rescue Niu. (Ask around the gaol: last night a watchman killed four guards with a copper mallet.)')
     s += GM('Du: HP 13, Blade 65, Dodge 60. Huaide the monk: use Du\'s numbers plus armour 2 and the kasaya. Nameless Fang: STR 70 DEX 70 POW 70 · HP 11 DB +1D4 · Mallet 75, Dodge 70, Climb 70, Spot 60. He carries the God-Arm Bow wrapped in cloth and does not know what it is.')
@@ -380,7 +380,7 @@ def npcs_html():
       ('<b>Commander Fan 范玉楼</b>', 'STR 40 DEX 50 POW 60 CON 45 APP 70 EDU 75 SIZ 60 INT 75 · HP 10 · Dodge 40, Listen 50, Spot 50, Library 70', 'Raised by his uncle; met HO3 once in the capital and admires him (one reason he never hands the party to the Mongols). Knows gods are no long-term plan; asks for the assassination. Usually at the Magistracy; sometimes at the book stall.'),
       ('<b>Prefect Xu 许德显</b>', 'ordinary, fat', 'Runs the treasury; corrupt; two-faced and cowardly; his surrender letter was intercepted by Yue. Has painted barges, skiffs, gunpowder, gaol access.'),
       ('<b>Fan Yuying 范玉莹</b>', 'ordinary', 'The Commander\'s daughter, kept by Ashu; blocks one blow and passes HO2 a dagger.'),
-      ('<b>Du Guanshan 杜观山</b>', 'STR 55 DEX 60 · HP 13 · Blade 65, Dodge 60, Listen 50, Spot 50, Jump 50', 'Wineshop owner; knows the town; proposes the Jiangzhou-style rescue.'),
+      ('<b>Du Hillwatch 杜观山</b>', 'STR 55 DEX 60 · HP 13 · Blade 65, Dodge 60, Listen 50, Spot 50, Jump 50', 'Wineshop owner; knows the town; proposes the Jiangzhou-style rescue.'),
       ('<b>Nameless Fang 方未名</b>', 'STR 70 DEX 70 POW 70 · HP 11 DB +1D4 · Mallet 75, Dodge 70, Climb 70, Listen 50, Spot 60', 'Night watchman boy; blunt, pure, enormously strong. Carries the God-Arm Bow wrapped in cloth. Killed four gaol guards with his mallet.'),
       ('<b>Ling Xuchun 凌序春</b>', 'STR 65 DEX 70 · HP 12 DB +1D4 · Sabre 70, Dodge 70, Spot 65, Climb 60, Swim 60', 'Hot-tempered, hates evil; makes a scene at the pharmacy; calls the party "benefactors" once her brother is cured.'),
       ('<b>Ling Daiqiu 凌代秋</b>', 'STR 60 DEX 60 · HP 13 DB +1D4 · Dodge 50, Swim 75, Boat 70', 'Fishermen\'s leader; took Autumn in and was Green-Rotted; cured when she dies.'),
@@ -571,7 +571,7 @@ DOSSIER = [
    'Will row anyone for money; abandons his passengers when the boat sinks.',
    [('11 Jan', 'The Night Crossing', 'p.14–15 · Session 0 runbook')],
    'The failed first crossing that shows the party the thing in the river.'),
-  ('du.webp', 'Du Guanshan 杜观山', 'Keeper of the hidden Wineshop',
+  ('du.webp', 'Du Hillwatch 杜观山', 'Keeper of the hidden Wineshop',
    'Forties, homely, hearty, a ladle in his hand; Blade 65.',
    'Old jianghu hand who settled behind two rows of wine jars; knows the town and everyone in it; remarks that HO3 "isn\'t one of us".',
    [('Any day', 'The Wineshop: regulars, the monk\'s contest, Fang', 'p.24 · Front Street'),
@@ -790,7 +790,7 @@ ALIASES = {
  'fan_yulou': ['Commander Fan', '范玉楼', 'Fan Yulou'], 'xu': ['Prefect Xu', '许德显', 'Xu'], 'niu': ['General Niu', '牛富', 'Niu'], 'yuying': ['Fan Yuying', '范玉莹', 'Yuying'],
  'hermit': ['The Hermit of Mount Crag', 'the Hermit of Mount Crag', 'Hermit of Mount Crag', '山阳道人', 'Chen Yangshan', '陈阳山', 'the Hermit', 'The Hermit'],
  'scholar': ['Zhou Wentong', '周文通', 'Kong Liyue', '孔礼岳', '儒生'], 'qu': ['Winding Stream', '曲流'], 'jiang_tower': ['the Jiang twins', 'The Jiang twins', 'Jiang twins', '姜楼', '姜阁'],
- 'boatman': ['Boatman Wang', '船夫王'], 'du': ['Du Guanshan', '杜观山'], 'fang': ['Nameless Fang', '方未名', 'Fang'], 'ling_xuchun': ['Ling Xuchun', '凌序春', 'Xuchun'],
+ 'boatman': ['Boatman Wang', '船夫王'], 'du': ['Du Hillwatch', '杜观山'], 'fang': ['Nameless Fang', '方未名', 'Fang'], 'ling_xuchun': ['Ling Xuchun', '凌序春', 'Xuchun'],
  'ling_daiqiu': ['Ling Daiqiu', '凌代秋', 'Daiqiu'], 'wangwu': ['Wang Wu', '王五条'], 'song': ['Song Zeyi', '宋择一', 'tea master Song', 'Tea master Song'], 'autumn': ['Autumn', '秋筠'],
  'chen': ['Chen Xunzhong', '陈寻忠'], 'monk': ['Huaide', '怀德'], 'bookseller': ['Wang Jianchuan', '王见川'], 'mistress_wang': ['Mistress Wang', '王氏'],
  'physician': ['Song physician', '宋人郎中'], 'turncoat': ['Song turncoats', '降卒'], 'servant': ['Undying Servants', 'the Undying', 'The Undying', '不死仆从'],

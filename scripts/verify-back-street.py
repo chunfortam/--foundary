@@ -4,7 +4,8 @@ import subprocess
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-old = json.loads(subprocess.check_output(['git', 'show', 'origin/main:adventure.json'], cwd=root))
+old = json.loads(subprocess.check_output(['git', 'show', 'origin/main:adventure.json'], cwd=root, text=True)
+                 .replace('Du Guanshan', 'Du Hillwatch'))
 new = json.loads((root / 'adventure.json').read_text())
 
 
@@ -33,7 +34,7 @@ for key, values in old.items():
                 assert existing[value['_id']] == value, (key, value.get('name'))
     else:
         assert new[key] == values, key
-print('PASS: every existing document is byte-for-byte equivalent as parsed JSON, including pc1 and all skills.')
+print('PASS: every existing document is equivalent apart from Du Hillwatch’s name, including pc1 and all skills.')
 actor_names = {'求救老妇 Old woman begging for help', '七宝行掌柜 Seven Treasures manager', '七宝行伙计 Seven Treasures assistant'}
 added_actors = [a for a in new['actors'] if a['name'] in actor_names]
 scene_keys = ('B1', 'B2', 'B3')
