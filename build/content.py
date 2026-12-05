@@ -48,7 +48,7 @@ GLOSSARY = [
   ("曲流", "Winding Stream", "the coffin-maker, your host"),
   ("秋筠", "Autumn", "the scarred woman (a bandit, now undying)"),
   ("凌代秋 / 凌序春", "Ling Daiqiu / Ling Xuchun", "fisher siblings; he is called the Wave-Breaking Dragon"),
-  ("杜观山", "Du Guanshan", "wineshop keeper"),
+  ("杜观山", "Du Hillwatch", "wineshop keeper"),
   ("王五条", "Wang Wu", "restaurant owner"),
   ("宋择一", "tea master Song", ""),
   ("赤松子", "Red Pine, the Rain Master", "legendary immortal"),
@@ -624,7 +624,7 @@ CAST = [
    ('scholar.webp', 'The scholars 儒生', 'Zhou Wentong 周文通, Kong Liyue 孔礼岳 and the rest', 'Young Confucians of the town school, furious at the Mongols and the court and useless in a fight.', 'Magistrate Fan\'s kindling: they riot at Ashu\'s gate on the assassination day and many die.'),
  ]),
  ("People of Fencewall · 樊城人", [
-   ('du.webp', 'Du Guanshan 杜观山', 'Keeper of the hidden Wineshop', 'Forties, homely, hearty; knows every lane. His wineshop in a lane off Front Street is where the town\'s wanderers meet; going there costs no round.', 'Proposes the Jiangzhou-style rescue of Niu and draws the plan.'),
+   ('du.webp', 'Du Hillwatch 杜观山', 'Keeper of the hidden Wineshop', 'Forties, homely, hearty; knows every lane. His wineshop in a lane off Front Street is where the town\'s wanderers meet; going there costs no round.', 'Proposes the Jiangzhou-style rescue of Niu and draws the plan.'),
    ('fang.webp', 'Nameless Fang 方未名', 'The night watchman', 'A boy of sixteen with a copper gong and mallet, strong as an ox, who cannot talk to people. Niu looks after him; so do the wanderers.', 'Carries the God-Arm Bow wrapped in cloth and does not know what it is. Killed four gaol guards with his mallet looking for Niu. Only he knows Niu\'s face.'),
    ('ling_xuchun.webp', 'Ling Xuchun 凌序春', 'A swordswoman in red', 'Nineteen, two curved sabres, a temper. Her brother is dying of a strange poison; she wants medicine and revenge.', 'Her family\'s embroidery needles are the Acupoint tool of the scenario; Autumn stole them. Cure her brother and the fishermen follow; avenge him and the needles are the party\'s.'),
    ('ling_daiqiu.webp', 'Ling Daiqiu 凌代秋', 'The fishermen\'s leader', '"The dragon that beats the waves and splits the clouds": open-handed, trusted by every fisherman on the Han. Lying sick in a lane off Front Street.', 'Under Autumn\'s Green Rot (a fresh leaf in his hand, mould at the wound); cured when she dies. Without him the fishermen will not join the raid.'),

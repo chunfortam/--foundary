@@ -10,7 +10,8 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
-old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root))
+old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root, text=True)
+                 .replace('Du Guanshan', 'Du Hillwatch'))
 new = json.loads((root / 'adventure.json').read_text())
 for key, before in old.items():
     if isinstance(before, list):
@@ -24,7 +25,17 @@ for key, before in old.items():
 before_module = json.loads(subprocess.check_output(['git', 'show', f'{ref}:module.json'], cwd=root))
 after_module = json.loads((root / 'module.json').read_text())
 assert tuple(map(int, after_module['version'].split('.'))) > tuple(map(int, before_module['version'].split('.')))
-print('PASS: Existing documents are unchanged (including Day One and both Fans); module version increased.')
+print('PASS: Existing documents are unchanged apart from Du Hillwatch’s name; module version increased.')
+
+(du,) = [a for a in new['actors'] if a['name'] == '杜观山 Du Hillwatch']
+assert du['prototypeToken']['name'] == du['name']
+(people,) = [j for j in new['journal'] if j['name'] == '主持人 · GM: People 人物卡']
+(du_page,) = [p for p in people['pages'] if p['name'] == 'Du Hillwatch 杜观山']
+du_uuid = f"JournalEntry.{people['_id']}.JournalEntryPage.{du_page['_id']}"
+assert any(f'data-uuid="{du_uuid}"' in page['text']['content']
+           and '>Du Hillwatch 杜观山</a>' in page['text']['content']
+           for journal in new['journal'] for page in journal['pages'])
+print('PASS: Du Hillwatch’s actor, prototype token, and journal link use the bilingual name.')
 
 (scene,) = [s for s in new['scenes'] if s['name'].startswith('S1 · ')]
 alphabet = string.ascii_letters + string.digits
@@ -85,10 +96,11 @@ for part, minimum, maximum, dex, hp, blade, armor in (
     skills = {i['name']: i['system']['adjustments']['personal'] for i in actor['items'] if i['type'] == 'skill'}
     assert dex // 2 + skills['Dodge'] == 40 and 20 + skills['Fighting (Sword)'] == blade
 
-for part in ('General Niu', 'Nameless Fang', 'Du Guanshan', 'Winding Stream', 'Tower Jiang',
+for part in ('General Niu', 'Nameless Fang', 'Du Hillwatch', 'Winding Stream', 'Tower Jiang',
              'Loft Jiang', 'Ling Xuchun', 'Song Zeyi', 'reinforcements (group marker)', 'God-Arm Bow'):
     (token,) = named(part)
     assert token['hidden'], token['name']
+assert named(du['name'])[0]['actorId'] == du['_id']
 assert all(not t['hidden'] for t in named('Painted gate-tower') + named('Bystander'))
 assert len(named('Painted gate-tower')) == 1 and len(named('Bystander')) == 3
 assert sum(actors[t['actorId']]['type'] == 'character' for t in tokens) == 3

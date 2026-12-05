@@ -63,6 +63,7 @@ def hpcalc(ch): return (ch['con'] + ch['siz']) // 10
 # Renamed documents keep the name their IDs were first derived from, so a rename updates the world documents in place
 # (actor, its embedded items, and its scene tokens) instead of orphaning saved references.
 IDNAME = {'牛富 General Niu': '牛富 Niu the Archer', '兀良哈·脱欢 General Toghan': '兀良哈·脱欢 Toghan'}
+IDNAME.update({'杜观山 Du Hillwatch': '杜观山 Du Guanshan', 'Du Hillwatch 杜观山': 'Du Guanshan 杜观山'})
 # ids are seeded from the names things first shipped with, so a rename updates the same document on re-import
 IDNAME.update({'范玉楼 Commander Fan': '范玉楼 Magistrate Fan', 'Commander Fan 范玉楼': 'Magistrate Fan 范玉楼', 'Magistrate Fan 范天顺': 'Commander Fan 范天顺',
                "12 · 范天顺灵堂 Magistrate Fan's mourning hall": "12 · 范天顺灵堂 Commander Fan's mourning hall"})
@@ -219,7 +220,7 @@ npc('fan_yulou', '范玉楼 Commander Fan', dict(str=40, con=45, siz=60, dex=50,
     '<p>范天顺之侄，献城后主事樊城。曾在临安见过HO3一面。会提出刺杀阿术的要求。</p>', '<p>Magistrate Fan\'s nephew; runs the town for the Mongols. Met HO3 once in the capital. Will ask the party to kill Ashu.</p>', disposition=0, link=True)
 npc('xu', '许德显 Prefect Xu', dict(str=40, con=45, siz=80, dex=35, app=45, int=60, pow=40, edu=65), [('i.skill.dodge', 25), ('i.skill.persuade', 50), ('i.skill.accounting', 70)], [], '许', (120, 70, 130, 255),
     '<p>樊城通判，贪生怕死。有画舫三艘、小船五艘、火药，能带人进监牢。两封信可胁迫他。</p>', '<p>The prefect; corrupt and cowardly. Three painted barges, five skiffs, gunpowder, a way into the gaol. His two letters are the lever.</p>', disposition=0, link=True)
-npc('du', '杜观山 Du Guanshan', dict(str=55, con=55, siz=65, dex=60, app=40, int=55, pow=55, edu=55), [('i.skill.fighting-brawl', 65), ('i.skill.dodge', 60), ('i.skill.listen', 50), ('i.skill.spot-hidden', 50), ('i.skill.jump', 50), ('i.skill.fighting-sword', 65)], [SAB(), FIST()], '杜', (140, 90, 40, 255),
+npc('du', '杜观山 Du Hillwatch', dict(str=55, con=55, siz=65, dex=60, app=40, int=55, pow=55, edu=55), [('i.skill.fighting-brawl', 65), ('i.skill.dodge', 60), ('i.skill.listen', 50), ('i.skill.spot-hidden', 50), ('i.skill.jump', 50), ('i.skill.fighting-sword', 65)], [SAB(), FIST()], '杜', (140, 90, 40, 255),
     '<p>酒肆老板，对樊城了如指掌，提出“江州劫法场”式的救援计划。</p>', '<p>Wineshop owner; knows the town; proposes the Jiangzhou-style rescue.</p>', disposition=1, link=True)
 npc('fang', '方未名 Nameless Fang', dict(str=70, con=55, siz=60, dex=70, app=55, int=50, pow=70, edu=40), [('i.skill.fighting-brawl', 75), ('i.skill.dodge', 70), ('i.skill.listen', 50), ('i.skill.spot-hidden', 60), ('i.skill.climb', 70)], [weapon('铜槌 Copper mallet', '1D8', 'i.skill.fighting-brawl', addb=True, img='icons/weapons/hammers/hammer-double-steel.webp'), FIST()], '方', (50, 80, 140, 255),
     '<p>打更少年，力大如牛，心思纯善。背着布裹的神臂弓，不知其为何物。</p>', '<p>The night-watchman boy, strong as an ox, pure of heart. Carries the God-Arm Bow wrapped in cloth and does not know what it is.</p>', disposition=1, link=True)
@@ -834,7 +835,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.26', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.27', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
