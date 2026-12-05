@@ -1,11 +1,15 @@
 """Verify the Autumn chase scene in the built adventure."""
 import json
 import re
+import sys
 from pathlib import Path
 
 from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / 'build'))
+import autumn_chase as chase
+
 adventure = json.loads((root / 'adventure.json').read_text())
 manifest = json.loads((root / 'module.json').read_text())
 module = manifest['id']
@@ -28,6 +32,10 @@ for tile in tiles:
     assert 0 <= tile['x'] < tile['x'] + tile['width'] <= scene['width']
     assert 0 <= tile['y'] < tile['y'] + tile['height'] <= scene['height']
     stop = tile['flags'][module].get('chaseStop')
+    left, top, right, bottom = chase.reveal_bounds(stop) if stop else chase.pixel_bounds(chase.SHORTCUT_WINDOW)
+    # v14 positions the tile by its anchor; v12–13 use x/y as the top-left.
+    assert (tile['anchorX'], tile['anchorY']) == (0, 0)
+    assert (tile['x'], tile['y'], tile['width'], tile['height']) == (left, top, right - left, bottom - top)
     overlay_path = f'assets/maps/autumn_chase_stop_{stop}.webp' if stop else 'assets/maps/autumn_chase_shortcut.webp'
     assert tile['texture']['src'] == f'modules/{module}/{overlay_path}'
     with Image.open(root / overlay_path) as overlay:
@@ -69,6 +77,13 @@ assert whole['type'] == 'script' and whole['ownership']['default'] == 0
 assert scene['_id'] in whole['command'] and 'chaseShortcut' in whole['command']
 assert 'chaseShortcut' not in macro['command']
 assert whole['name'] in html and 'GM invention, not a CoC7 rulebook rule' in html
+for name in (chase.MANAGE_MACRO, chase.HIDE_MACRO):
+    control, = (m for m in adventure['macros'] if m['name'] == name)
+    assert control['type'] == 'script' and control['ownership']['default'] == 0
+    assert 'if (!game.user.isGM) return;' in control['command'] and scene['_id'] in control['command']
+    assert 'chaseStop' in control['command'] and 'chaseShortcut' in control['command']
+    assert name in html
+assert '<strong>Hide all</strong>' in html and 'This does not move any tokens.' in html
 assert 'reaches stop 5' in html and 'Navigate, Idea or Spot Hidden' in html
 assert 'still at stop 1 or 2' in html and 'reach stop 7' in html and '2 moves, no roll' in html
 assert 'Pursuers already on the roofs must follow the main route stop by stop' in html
@@ -91,4 +106,5 @@ assert sound['path'] == f'modules/{module}/assets/music/Asian_Drums.ogg'
 assert (root / 'assets/music/Asian_Drums.ogg').is_file()
 print('PASS: Autumn chase art and gridless scene, five reused actors at 1 and 3, and Asian Drums.')
 print('PASS: Linked GM-only notes match all nine chase locations in order.')
-print('PASS: Four stop overlays and the street shortcut start hidden and have separate Keeper reveal controls.')
+print('PASS: Four stop overlays and the street shortcut align with their map crops and start hidden.')
+print('PASS: Keeper notes link the selective reveal, reset, and existing reveal controls.')
