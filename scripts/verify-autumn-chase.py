@@ -72,6 +72,8 @@ assert macro['type'] == 'script' and macro['ownership']['default'] == 0
 assert macro['name'] in html and 'Stops 6–9 and the routes to them start hidden' in html
 assert scene['_id'] in macro['command'] and 'chaseStop' in macro['command']
 assert 'first reaches each hidden stop (6–9)' in html
+assert 'after the highest visible stop, or starts at 6 if none is visible' in html
+assert chase.MANAGE_MACRO in macro['command']
 whole, = (m for m in adventure['macros'] if m['name'] == 'Reveal Whole Chase Route')
 assert whole['type'] == 'script' and whole['ownership']['default'] == 0
 assert scene['_id'] in whole['command'] and 'chaseShortcut' in whole['command']

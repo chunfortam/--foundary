@@ -734,8 +734,10 @@ CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:reveal'), 'name': AC.REVEAL_
                'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
                'command': CHASE_MACRO_GUARD + (
                    f'const stop = tile => tile.flags["{MOD}"]?.chaseStop;\n'
-                   'const next = scene.tiles.filter(tile => tile.hidden && stop(tile)).sort((a, b) => stop(a) - stop(b))[0];\n'
-                   'if (!next) return ui.notifications.info("All chase stops are visible.");\n'
+                   'const stops = scene.tiles.filter(tile => Number.isInteger(stop(tile))).sort((a, b) => stop(a) - stop(b));\n'
+                   'const highest = stops.reduce((highest, tile) => tile.hidden ? highest : stop(tile), 0);\n'
+                   'const next = stops.find(tile => tile.hidden && stop(tile) > highest);\n'
+                   f'if (!next) return ui.notifications.info("No later chase stop to reveal. Use {AC.MANAGE_MACRO} to show an earlier stop.");\n'
                    'await next.update({hidden: false});\n'
                    'ui.notifications.info(`Revealed chase stop ${stop(next)}.`);')}
 WHOLE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:whole-route'), 'name': AC.WHOLE_ROUTE_MACRO, 'type': 'script', 'author': None,
