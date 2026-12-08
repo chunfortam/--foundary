@@ -29,7 +29,9 @@ assert scene['flags']['gongruo-session0'] == {
     'journal': journal['_id'], 'page': page['_id'], 'heading': 'Planning the rescue',
 }
 html = page['text']['content']
-for reference in (f'@UUID[Scene.{s1["_id"]}]', 'pp. 24–25', 'pp. 28–29',
+assert (f'data-uuid="Scene.{s1["_id"]}" data-id="{s1["_id"]}" data-type="Scene">'
+        'S1: Niu’s cage carts</a>') in html
+for reference in ('pp. 24–25', 'pp. 28–29',
                   '1D4+2', '1D4+4', '1D3', 'after five rounds', 'Market-yard fallback (invented)'):
     assert reference in html, reference
 assert html.count('<li>') == 7
