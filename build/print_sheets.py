@@ -7,8 +7,6 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import HO, LING_LETTER, LING_LETTER_CSS, LING_NAME, LING_ROLE, PC_PUBLIC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ADV = json.load(open(os.path.join(ROOT, 'adventure.json')))
-PCS = [a for a in ADV['actors'] if a['type'] == 'character']
 
 CHAR = [('str', 'STR 力量'), ('con', 'CON 体质'), ('siz', 'SIZ 体型'), ('dex', 'DEX 敏捷'),
         ('app', 'APP 外貌'), ('int', 'INT 智力'), ('pow', 'POW 意志'), ('edu', 'EDU 教育')]
@@ -43,8 +41,12 @@ def db_build(s):
     return '+1D6', 2
 
 def mov(ch):
-    n = (ch['str'] >= ch['siz']) + (ch['dex'] >= ch['siz'])
-    return 7 + n
+    strength, dexterity, size = ch['str'], ch['dex'], ch['siz']
+    if strength > size and dexterity > size:
+        return 9
+    if strength >= size or dexterity >= size:
+        return 8
+    return 7
 
 def actor_page(a):
     name = a['name']
@@ -174,15 +176,18 @@ footer { margin-top: 5px; border-top: 1px solid #000; padding-top: 2px; font-siz
 .secret h2 { font-size: 11.5pt; border-bottom: 1px solid #000; margin: 12px 0 4px; }
 .secret p { margin: 4px 0; } .secret .en { color: #333; margin-bottom: 8px; } .secret li { margin-bottom: 5px; }
 '''
-ling = next(a for a in PCS if a['name'] == LING_NAME)
-pages = (''.join(actor_page(a) for a in PCS if a is not ling) +
-         ''.join(secret_page(n) for n in (1, 2, 3)) +
-         actor_page(ling) + '<section>' + LING_LETTER + '</section>')
-doc = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{LING_LETTER_CSS}</style></head><body>{pages}</body></html>'
-out_dir = os.path.join(ROOT, 'print'); os.makedirs(out_dir, exist_ok=True)
-html_path = os.path.join(out_dir, 'character-sheets.html'); open(html_path, 'w').write(doc)
-pdf = os.path.join(out_dir, 'character-sheets.pdf')
-subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer',
-                f'--print-to-pdf={pdf}', 'file://' + html_path], check=True, capture_output=True)
-os.remove(html_path)
-print('wrote', pdf)
+if __name__ == '__main__':
+    adv = json.load(open(os.path.join(ROOT, 'adventure.json')))
+    pcs = [a for a in adv['actors'] if a['type'] == 'character']
+    ling = next(a for a in pcs if a['name'] == LING_NAME)
+    pages = (''.join(actor_page(a) for a in pcs if a is not ling) +
+             ''.join(secret_page(n) for n in (1, 2, 3)) +
+             actor_page(ling) + '<section>' + LING_LETTER + '</section>')
+    doc = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{LING_LETTER_CSS}</style></head><body>{pages}</body></html>'
+    out_dir = os.path.join(ROOT, 'print'); os.makedirs(out_dir, exist_ok=True)
+    html_path = os.path.join(out_dir, 'character-sheets.html'); open(html_path, 'w').write(doc)
+    pdf = os.path.join(out_dir, 'character-sheets.pdf')
+    subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer',
+                    f'--print-to-pdf={pdf}', 'file://' + html_path], check=True, capture_output=True)
+    os.remove(html_path)
+    print('wrote', pdf)
