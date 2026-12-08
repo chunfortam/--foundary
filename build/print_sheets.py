@@ -121,7 +121,7 @@ def actor_page(a):
     label = '— public; no secret handout' if is_ling else '— public; your secret is on the folded page'
     H += f'<h3>背景 Background <small>{label}</small></h3><p class="desc"><span class="zh">{pub["looks_zh"]}。</span><br>{pub["en"]}</p>'
     if is_ling:
-        H += '<p class="desc"><small>Book: characteristics, Sword, Dodge, Spot Hidden, Climb and Swim. Table additions (invented): starting Luck, rogue training, extra gear and untrained Acupoint Strike 点穴 (10%).</small></p>'
+        H += '<p class="desc"><small>Book (p. 53): characteristics, Luck 幸运, Large Blades (Sword on the sheet), Dodge, Spot Hidden, Climb and Swim. Table additions (invented): rogue training, extra gear and untrained Acupoint Strike 点穴 (10%).</small></p>'
     for p in prompts: H += f'<p class="prompt">{p}</p><div class="rule"></div>'
     H += '''<footer>掷 d100 ≤ 技能值即成功；≤½ 困难；≤⅕ 极难；96–100 大失败（技能&lt;50时）。失败可「孤注一掷」推骰一次，再败有后果。
 <br><em>Roll d100 ≤ skill: success; ≤ half: Hard; ≤ fifth: Extreme; 96–100 fumble (if skill &lt; 50). A failed roll may be <b>pushed</b> once with a reason; a pushed failure has consequences.</em></footer>

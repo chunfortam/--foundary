@@ -48,6 +48,8 @@ assert ling['_id'] in old_actors
 assert ling['_id'] == old_ling['_id'] and ling['type'] == 'character'
 assert ling['system']['characteristics'] == old_ling['system']['characteristics']
 assert ling['system']['attribs']['hp']['max'] == 12
+assert ling['system']['attribs']['lck']['value'] == 65
+print('PASS: Ling’s Luck is 65, as printed on book p. 53.')
 assert mov({k: v['value'] for k, v in ling['system']['characteristics'].items()}) == 8
 print('PASS: Ling’s printed MOV is 8 when STR equals SIZ.')
 assert {a['_id']: a for a in old['actors'] if a['type'] == 'character' and a['_id'] != ling['_id']} == {
