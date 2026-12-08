@@ -4,6 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 import content as C
 import campaign as CP
 import autumn_chase as AC
+import niu_planning as NP
 random.seed(20260111)
 MOD = C.MOD
 import os
@@ -352,6 +353,9 @@ for k in ACT:
     if ACT[k]['folder'] is None: ACT[k]['folder'] = FOLD['f_npc']['_id']
 CHASE_JOURNAL = 'GM: The Autumn Chase 秋筠'
 CHASE_HEADING = 'From the theatre to the reeds'
+NIU_PLAN_JOURNAL = 'GM: General Niu’s rescue 牛富'
+NIU_PLAN_HEADING = 'Planning the rescue'
+NIU_RESCUE_KEY = 'crossing:niu-rescue'
 JR = [
  journal('玩家入门 · Player Primer', [('故事 The story so far', C.player(C.story_html())), ('人物 Who\'s who', C.player(C.cast_html(False))), ('开场 Opening', C.player(C.opening_html())), ('入门 Primer', C.player(C.primer_html())), ('规则速查 Cheat Sheet', C.player(C.cheat_html())), ('名词对照 Glossary', C.glossary_html())], 2, FOLD['f_player']['_id']),
  journal('HO1 游侠 · The Wanderer（仅HO1玩家）', [('HO1', C.player(C.ho_html(1)))], 0, FOLD['f_player']['_id']),
@@ -361,6 +365,7 @@ JR = [
  journal('主持人 · GM: Campaign (Days 1–6)', [('阅读顺序 Reading order & prep', CP.prep_html()), ('沙盒 How the sandbox runs', CP.sandbox_html()), ('前街 Front Street', CP.front_html()), ('后街 Back Street', CP.back_html()), ('街口 Street Crossing', CP.crossing_html()), ('寺庙 Temple', CP.temple_html()), ('衙署 Magistracy quarter', CP.magistracy_html()), ('汉江沿岸 Riverbank', CP.riverbank_html()), ('塔楼 Finale: the Watchtower', CP.finale_html()), ('可选与个人 Optional & personal events', CP.optional_html()), ('结局 Endings', CP.endings_html()), ('人物 Campaign NPCs', CP.npcs_html()), ('人物档案 NPC dossier', CP.dossier_html())], 0, FOLD['f_gm']['_id']),
  journal('主持人 · GM: Session 0 Runbook', [('流程 Runbook', C.runbook_html()), ('加时：第一日 Extended: Day One', C.extended_html()), ('人物速查 NPC reference', C.npc_ref_html()), ('人物 Who\'s who (GM)', C.cast_html(True)), ('故事全貌 The whole story & timeline', C.timeline_html()), ('伤势与治疗 Wounds & Healing', C.healing_html())], 0, FOLD['f_gm']['_id']),
  journal(CHASE_JOURNAL, [(CHASE_HEADING, CP.H(CHASE_HEADING, '李家瓦子至芦苇荡') + AC.keeper_notes())], 0, FOLD['f_gm']['_id']),
+ journal(NIU_PLAN_JOURNAL, [(NIU_PLAN_HEADING, CP.H(NIU_PLAN_HEADING, '救援牛富') + NP.keeper_notes(rid('scene:' + NIU_RESCUE_KEY)))], 0, FOLD['f_gm']['_id']),
 ]
 # One page per person, so a name anywhere in the GM journals can link straight to who they are.
 PEOPLE = journal('主持人 · GM: People 人物卡', [(row[1], CP.dossier_block(row)) for _, rows in CP.DOSSIER for row in rows], 0, FOLD['f_gm']['_id'])
@@ -608,7 +613,7 @@ for sc_ in (GUILDHALL, BURNING, TREASURES): SC.append(sc_)
 SC.extend((STALLS, WANGWU, LINGS, WINESHOP))
 # ---------------- Street Crossing, 15 January ----------------
 NIU_RESCUE = 'S1 · 街口 The Street Crossing (15 January: Niu’s cage carts)'
-IDNAME.update({NIU_RESCUE: 'crossing:niu-rescue',
+IDNAME.update({NIU_RESCUE: NIU_RESCUE_KEY,
                '囚车 Cage cart': 'crossing:cage-cart', '挽马 Draught horse': 'crossing:draught-horse',
                '彩楼 Painted gate-tower': 'crossing:gate-tower', '神臂弓 God-Arm Bow': 'crossing:god-arm-bow',
                '戴镣囚犯 Shackled prisoner': 'crossing:prisoner', '路人 Bystander': 'crossing:bystander'})
@@ -694,6 +699,14 @@ for order, (key, art, (left, top, right, bottom), flags) in enumerate(CHASE_OVER
         'flags': {MOD: flags},
     })
 SC.append(CHASE)
+NIU_PLAN = 'S2 · General Niu’s rescue: Planning map 救援牛富'
+IDNAME[NIU_PLAN] = 'crossing:niu-planning'
+PLAN = scene(NIU_PLAN, NP.ART, 64, [],
+             notes='<p>Use this sketch to plan the rescue. The routes and formation are schematic, and the marked intervention points are suggestions. See Scene Notes for sources and switch to S1 for the encounter.</p>',
+             w=NP.WIDTH, h=NP.HEIGHT)
+PLAN['padding'] = 0
+PLAN['grid']['type'] = 0
+SC.append(PLAN)
 # Title page for the table TV: the scenario's cover re-lettered in English.
 TITLE = scene('0 · 公若渡河 Crossing the Han (title screen)', '../cover.webp', 128, [], w=1536, h=1024,
               notes='<p>开场画面 / Title page. Activate while players sit down; the title track (Eastern Thought) plays.</p>')
@@ -712,7 +725,7 @@ SC.insert(2, TWIN)
 # Music: every scene plays its own track when activated (scene number -> track, from TRACKS).
 SOUND = {n: PL['sounds'][i]['_id'] for i, (t, f, nums, use) in enumerate(TRACKS) for n in nums}
 SOUND.update({n: next(s['_id'] for s in PL['sounds'] if s['name'].startswith(track + ' — ')) for n, track in
-              [('F1', 'Guzheng City'), ('F2', 'Guzheng City'), ('F3', 'Decline'), ('F4', 'Eastminster'), ('S1', 'Asian Drums')]})
+              [('F1', 'Guzheng City'), ('F2', 'Guzheng City'), ('F3', 'Decline'), ('F4', 'Eastminster'), ('S1', 'Asian Drums'), ('S2', 'Eastminster')]})
 for sc_ in SC:
     sc_['playlist'] = PL['_id']; sc_['playlistSound'] = SOUND[sc_['name'].split(' · ')[0]]
 # Hotbar macros: one click opens an HO portrait full-screen for the GM and pushes it to every player (the TV).
@@ -806,6 +819,7 @@ SCENE_PAGE = {
     '4': (RUN_, '流程 Runbook', 'Shared intro: Night Crossing'), '5': (CAMP_, '前街 Front Street', 'The Coffin Shop by day'),
     '6': (CAMP_, '街口 Street Crossing', '12 January, noon'), '7': (CAMP_, '沙盒 How the sandbox runs', 'Action rounds'),
     'S1': (CAMP_, '街口 Street Crossing', '15 January, noon: the rescue of Niu'),
+    'S2': (NIU_PLAN_JOURNAL, NIU_PLAN_HEADING, NIU_PLAN_HEADING),
     '8': (CAMP_, '前街 Front Street', 'The Teahouse'), '8a': (CAMP_, '前街 Front Street', 'The pharmacy'), '9': (CAMP_, '前街 Front Street', 'The Li Family Theatre'), '10': (CAMP_, '寺庙 Temple', 'Night at the temple'),
     '11': (CAMP_, '前街 Front Street', "The Undying family's house"), '12': (CAMP_, '衙署 Magistracy quarter', "Magistrate Fan's residence"),
     '13': (CAMP_, '衙署 Magistracy quarter', "Niu's house"), '14': (CAMP_, '衙署 Magistracy quarter', 'The Gaol'),
@@ -835,7 +849,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.27', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.28', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

@@ -17657,6 +17657,35 @@
    "sort": 0
   },
   {
+   "_id": "si5Zo8FV4vvEE89S",
+   "name": "GM: General Niu’s rescue 牛富",
+   "folder": "rFfDIOSD8bXFxuNh",
+   "ownership": {
+    "default": 0
+   },
+   "pages": [
+    {
+     "_id": "S98epsaczogUoYFs",
+     "name": "Planning the rescue",
+     "type": "text",
+     "title": {
+      "show": false,
+      "level": 1
+     },
+     "text": {
+      "format": 1,
+      "content": "<h2>Planning the rescue <span class=\"zh-tag\">救援牛富</span></h2><p>Put the sketch on the table while <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.nDIY17KOPyebfuAc\" data-id=\"nDIY17KOPyebfuAc\" data-type=\"JournalEntryPage\" data-tooltip=\"Owner of a small hidden wine shop where the town&#x27;s fighters meet. Friendly, knows everyone.\">Du Hillwatch 杜观山</a> and the investigators make their plan. Ask them how they will stop the carts, how <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Nameless Fang 方未名</a> will signal which one holds <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">General Niu 牛富</a>, and who will carry him and cover the getaway. Once the plan is set, switch to @UUID[Scene.V1ABzvNY8FCgL3hr]{S1: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a>’s cage carts} for the rescue itself.</p><p><b>Source:</b> Jiang Cen 江涔, <i>Crossing the Han 公若渡河</i>, Front Street (pp. 24–25) and Street Crossing (pp. 28–29). The book gives the sequence of landmarks, not a fixed street-by-street plan or escort formation.</p><ol><li><b>Gaol 监牢 (pp. 24–25, 28).</b> The gaol is hard to get into and out of. The condemned are taken from there along Front Street to the Street Crossing. The road traced between those places is invented.</li><li><b>Front Street 前街 (pp. 24–25, 28).</b> There are three horse-drawn cage carts, with three shackled prisoners per cart. Roll 1D4+2 horsemen and 1D4+4 foot soldiers. Secretly roll 1D3 for <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a>’s cart; only <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Fang</a> knows his face and can scout and signal. The cart spacing and escort positions in the inset are invented, not a guard count or an indication of <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a>’s cart.</li><li><b>Teahouse gallery 茶楼 (pp. 24–25, 28–29).</b> Du suggests using the galleries. This particular gallery and its pin are invented as a possible intervention point.</li><li><b>Painted gate-tower 彩楼 (pp. 24–25, 28–29).</b> Front Street has flimsy timber and silk gate-towers. Du suggests toppling one or stopping the cart horses. The tower’s exact site and the choice of where to intervene are invented, not fixed by the book.</li><li><b>Street Crossing 街口 (p. 28).</b> This is the execution ground and the meeting point on 15 January. Reinforcements arrive after five rounds (pp. 28–29); the fight is a rescue, not a stand against the whole garrison.</li><li><b>Wineshop 酒肆 (pp. 24–25, 29).</b> The book allows flight through lanes or on horseback. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> stays at the Wineshop afterward; the green approach and exact site are invented. Use the sketch after the party learns the Wineshop’s location.</li><li><b>Market-yard fallback (invented).</b> The blue route and the covered yard as a temporary rally point are both invented. Neither is a guaranteed refuge or a new keyed encounter. Let the players change the plan.</li></ol>"
+     },
+     "ownership": {
+      "default": -1
+     },
+     "sort": 0
+    }
+   ],
+   "flags": {},
+   "sort": 0
+  },
+  {
    "_id": "EXjALCe12pcGQx5D",
    "name": "主持人 · GM: People 人物卡",
    "folder": "rFfDIOSD8bXFxuNh",
@@ -29919,6 +29948,80 @@
    "navOrder": 3500000,
    "journal": "i2XSA1ZyGaGENqeb",
    "journalEntryPage": "yyTY3sdwm2SGdUQX"
+  },
+  {
+   "_id": "fDbsTL1HTl1BpLXA",
+   "name": "S2 · General Niu’s rescue: Planning map 救援牛富",
+   "folder": "A5vdDtxm7pu1YoMV",
+   "background": {
+    "src": "modules/gongruo-session0/assets/maps/niu_planning.webp"
+   },
+   "levels": [
+    {
+     "_id": "defaultLevel0000",
+     "name": "S2 · General Niu’s rescue: Planning map 救援牛富",
+     "background": {
+      "src": "modules/gongruo-session0/assets/maps/niu_planning.webp"
+     },
+     "elevation": {
+      "bottom": 0,
+      "top": null
+     },
+     "sort": 0,
+     "flags": {}
+    }
+   ],
+   "initialLevel": "defaultLevel0000",
+   "width": 2896,
+   "height": 1640,
+   "padding": 0,
+   "navigation": true,
+   "active": false,
+   "grid": {
+    "type": 0,
+    "size": 64,
+    "style": "solidLines",
+    "thickness": 1,
+    "color": "#000000",
+    "alpha": 0.08,
+    "distance": 1.5,
+    "units": "m"
+   },
+   "tokenVision": false,
+   "fog": {
+    "exploration": false
+   },
+   "weather": "",
+   "environment": {
+    "darknessLevel": 0.0,
+    "globalLight": {
+     "enabled": true
+    }
+   },
+   "tokens": [],
+   "walls": [],
+   "lights": [],
+   "notes": [],
+   "drawings": [],
+   "sounds": [],
+   "templates": [],
+   "tiles": [],
+   "regions": [],
+   "flags": {
+    "gongruo-session0": {
+     "journal": "si5Zo8FV4vvEE89S",
+     "page": "S98epsaczogUoYFs",
+     "heading": "Planning the rescue"
+    }
+   },
+   "sort": 3600000,
+   "initial": null,
+   "description": "<p>Use this sketch to plan the rescue. The routes and formation are schematic, and the marked intervention points are suggestions. See Scene Notes for sources and switch to S1 for the encounter.</p>",
+   "playlist": "YpCxBKaF2V5yJedP",
+   "playlistSound": "Xo5ASuaOfkFZVpyC",
+   "navOrder": 3600000,
+   "journal": "si5Zo8FV4vvEE89S",
+   "journalEntryPage": "S98epsaczogUoYFs"
   }
  ],
  "folders": [
