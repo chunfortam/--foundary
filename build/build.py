@@ -70,6 +70,7 @@ IDNAME.update({'范玉楼 Commander Fan': '范玉楼 Magistrate Fan', 'Commander
                "12 · 范天顺灵堂 Magistrate Fan's mourning hall": "12 · 范天顺灵堂 Commander Fan's mourning hall"})
 IDNAME.update({'茶楼说书人 Teahouse storyteller': 'The Teahouse Storyteller (茶楼说书人)', '茶楼跑堂 Teahouse waiter': 'Teahouse Server (茶楼跑堂)', '宋人茶客 Song tea patron': 'Song Tea Patron (宋人茶客)', '蒙古茶客 Mongol tea patron': 'Mongol Tea Patron (蒙古茶客)'})
 IDNAME.update({f"范家卫兵 Commander Fan's guard {i}": f"范家卫兵 Fan's guard {i}" for i in range(1, 5)})
+LING_LEGACY_NAME = '凌序春 Ling Xuchun'
 def actor(name, atype, ch, skills, weapons, items, tok, bio_zh='', bio_en='', disposition=0, extra=None, link=True, san=None, luck=50, armor=None, sanloss=None, occupation='', age='', idkey=None, tokname=None):
     idkey = idkey or IDNAME.get(name, name); random.seed('actor:' + idkey); hp = hpcalc(ch); mp = ch['pow'] // 5
     sys = {'characteristics': chars(**ch), 'attribs': {'hp': {'value': hp, 'max': hp}, 'mp': {'value': mp, 'max': mp}, 'lck': {'value': luck}, 'san': {'value': san if san is not None else ch['pow'], 'max': 99, 'dailyLimit': 10}},
@@ -178,10 +179,10 @@ for k, ch_ in (('pc1', ch1), ('pc2', ch2), ('pc3', ch3)):
         if it['name'] == '宣抚使印绶 Commissioner\'s seal': it['system']['description']['value'] = '朝廷亲授。宋人见印如见官。The court\'s own seal: to any Song subject it is your rank.'
 random.setstate(_state)
 # ---------------- NPCs ----------------
-def npc(key, name, ch, sk, wp, ch_tok, color, notes_zh, notes_en, armor=None, disposition=-1, atype='npc', sanloss=None, link=False, hp=None):
+def npc(key, name, ch, sk, wp, ch_tok, color, notes_zh, notes_en, armor=None, disposition=-1, atype='npc', sanloss=None, link=False, hp=None, idkey=None):
     tok = token_img(key, ch_tok, color)
     skills = [skill(c, v, ch, personal=True) for c, v in sk if c in SK] + [custom_skill(z, e, v) for c, v in sk if c not in SK for z, e in [c.split('|')]]
-    a = actor(name, atype, ch, skills, wp, [], tok, notes_zh, notes_en, disposition=disposition, armor=armor, sanloss=sanloss, link=link)
+    a = actor(name, atype, ch, skills, wp, [], tok, notes_zh, notes_en, disposition=disposition, armor=armor, sanloss=sanloss, link=link, idkey=idkey)
     if hp: a['system']['attribs']['hp'] = {'value': hp, 'max': hp}
     ACT[key] = a; return a
 npc('ashu', '兀良哈·阿术 Marshal Ashu', dict(str=80, con=80, siz=85, dex=70, app=50, int=75, pow=60, edu=60), [('i.skill.fighting-brawl', 75), ('i.skill.fighting-sword', 75), ('i.skill.dodge', 70), ('i.skill.spot-hidden', 60), ('i.skill.ride', 80), ('i.skill.intimidate', 70)],
@@ -225,8 +226,22 @@ npc('du', '杜观山 Du Hillwatch', dict(str=55, con=55, siz=65, dex=60, app=40,
     '<p>酒肆老板，对樊城了如指掌，提出“江州劫法场”式的救援计划。</p>', '<p>Wineshop owner; knows the town; proposes the Jiangzhou-style rescue.</p>', disposition=1, link=True)
 npc('fang', '方未名 Nameless Fang', dict(str=70, con=55, siz=60, dex=70, app=55, int=50, pow=70, edu=40), [('i.skill.fighting-brawl', 75), ('i.skill.dodge', 70), ('i.skill.listen', 50), ('i.skill.spot-hidden', 60), ('i.skill.climb', 70)], [weapon('铜槌 Copper mallet', '1D8', 'i.skill.fighting-brawl', addb=True, img='icons/weapons/hammers/hammer-double-steel.webp'), FIST()], '方', (50, 80, 140, 255),
     '<p>打更少年，力大如牛，心思纯善。背着布裹的神臂弓，不知其为何物。</p>', '<p>The night-watchman boy, strong as an ox, pure of heart. Carries the God-Arm Bow wrapped in cloth and does not know what it is.</p>', disposition=1, link=True)
-npc('ling_xuchun', '凌序春 Ling Xuchun', dict(str=65, con=60, siz=65, dex=70, app=65, int=60, pow=50, edu=45), [('i.skill.fighting-sword', 70), ('i.skill.dodge', 70), ('i.skill.spot-hidden', 65), ('i.skill.climb', 60), ('i.skill.swim', 60)], [weapon('双弯刀 Twin sabres', '1D8', 'i.skill.fighting-sword', addb=True, img='icons/weapons/swords/scimitar-worn-blue.webp'), FIST()], '凌', (170, 40, 40, 255),
-    '<p>直爽泼辣的少女，为兄长求药。兄长得救后称调查员为恩人。</p>', '<p>Hot-tempered young swordswoman begging medicine for her brother; calls the party "benefactors" once he is cured.</p>', disposition=1, link=True)
+ch_ling = dict(str=65, con=60, siz=65, dex=70, app=65, int=60, pow=50, edu=45)
+ling = npc('ling_xuchun', C.LING_NAME, ch_ling, [('i.skill.fighting-sword', 70), ('i.skill.dodge', 70), ('i.skill.spot-hidden', 65), ('i.skill.climb', 60), ('i.skill.swim', 60)], [weapon('Twin sabres 双弯刀', '1D8', 'i.skill.fighting-sword', addb=True, img='icons/weapons/swords/scimitar-worn-blue.webp'), FIST()], '凌', (170, 40, 40, 255),
+    '<p>' + C.PC_PUBLIC[4]['looks_en'] + '</p>', '<p>' + C.PC_PUBLIC[4]['en'] + '</p>'
+    '<p>Table additions (invented): starting Luck, rogue training, extra gear and untrained Acupoint Strike 点穴 (10%).</p>',
+    disposition=1, link=True, atype='character', idkey=LING_LEGACY_NAME)
+ling['system']['infos']['occupation'] = C.LING_OCCUPATION
+ling_rogue = {'i.skill.stealth': 55, 'i.skill.sleight-of-hand': 45, 'i.skill.locksmith': 35,
+              'i.skill.jump': 35, 'i.skill.listen': 40, 'i.skill.fast-talk': 35}
+_state = random.getstate()
+random.seed('sheet-rows:ling_xuchun')
+ling_acupoint = custom_skill('点穴', 'Acupoint Strike', 0)
+ling_acupoint['system'].update(base=10, adjustments={'base': 10, 'personal': 0})
+ling_existing = {_cid(it) for it in ling['items']} | {'i.skill.fighting-brawl'}
+ling['items'] += [skill(c, ling_rogue.get(c, 0), ch_ling) for c in sorted(set(ROWS) | ling_rogue.keys()) if c not in ling_existing] + [ling_acupoint,
+    item('Coil of rope 绳索'), item('Soft-soled shoes 软底鞋'), item('Water flask 水囊')]
+random.setstate(_state)
 npc('ling_daiqiu', '凌代秋 Ling Daiqiu', dict(str=60, con=65, siz=70, dex=60, app=50, int=55, pow=55, edu=45), [('i.skill.dodge', 50), ('i.skill.swim', 75), ('驾船|Boat handling', 70)], [FIST()], '秋', (70, 110, 90, 255),
     '<p>渔民领袖，中了绿腐之术。秋筠死则痊愈，可召渔民参与沉舟绝渡。</p>', '<p>The fishermen\'s leader, under Green Rot; recovers when Autumn dies and can bring the fishermen into the raid.</p>', disposition=1, link=True)
 npc('wangwu', '王五条 Wang Wu', dict(str=50, con=60, siz=60, dex=60, app=45, int=65, pow=50, edu=50), [('i.skill.fighting-brawl', 65), ('i.skill.dodge', 55), ('i.skill.persuade', 55)], [weapon('棍 Staff', '1D8', 'i.skill.fighting-brawl', addb=True, img='icons/weapons/staves/staff-simple.webp')], '王', (40, 70, 120, 255),
@@ -345,7 +360,7 @@ def journal(name, pages, default_perm=0, folder=None):
 FOLD = {k: {'_id': rid('folder:' + k), 'name': n, 'type': t, 'folder': None, 'sorting': 'a', 'sort': 0, 'color': c, 'flags': {}} for k, (n, t, c) in {
     'f_pc': ('调查员 Investigators', 'Actor', '#3b5a8c'), 'f_npc': ('人物 NPCs', 'Actor', '#8c3b3b'), 'f_mon': ('怪物 Creatures', 'Actor', '#3b6b5a'), 'f_prop': ('道具 Props', 'Actor', '#5a5a3b'),
     'f_player': ('玩家手册 Player handouts', 'JournalEntry', '#3b5a8c'), 'f_gm': ('主持人 GM only', 'JournalEntry', '#8c3b3b'), 'f_scene': ('第零次聚会 Session 0', 'Scene', '#5a5a3b')}.items()}
-for k in ('pc1', 'pc2', 'pc3'): ACT[k]['folder'] = FOLD['f_pc']['_id']
+for k in ('pc1', 'pc2', 'pc3', 'ling_xuchun'): ACT[k]['folder'] = FOLD['f_pc']['_id']
 for k in ('pc1', 'pc2', 'pc3', 'ashu', 'toghan', 'duan', 'niu', 'liu', 'yue', 'boatman', 'qu', 'jiang_tower', 'jiang_loft', 'fan_yulou', 'xu', 'du', 'fang', 'ling_xuchun', 'ling_daiqiu', 'wangwu', 'song', 'autumn', 'chen', 'monk', 'yuying', 'hermit', 'bookseller', 'mistress_wang', 'glaaki', 'pharmacy_manager'): ACT[k]['prototypeToken']['displayName'] = 50  # ALWAYS
 for k in ('spine', 'servant', 'glaaki'): ACT[k]['folder'] = FOLD['f_mon']['_id']
 for k in ('boat', 'wagon'): ACT[k]['folder'] = FOLD['f_prop']['_id']
@@ -361,6 +376,7 @@ JR = [
  journal('HO1 游侠 · The Wanderer（仅HO1玩家）', [('HO1', C.player(C.ho_html(1)))], 0, FOLD['f_player']['_id']),
  journal('HO2 商贾 · The Merchant Heir（仅HO2玩家）', [('HO2', C.player(C.ho_html(2)))], 0, FOLD['f_player']['_id']),
  journal('HO3 命官 · The Commissioner（仅HO3玩家）', [('HO3', C.player(C.ho_html(3)))], 0, FOLD['f_player']['_id']),
+ journal('Letter from Ling Xuchun 凌序春', [('Letter', C.LING_LETTER)], 0, FOLD['f_player']['_id']),
  journal('规则卡与文书 · Rules cards & handouts', [('规则卡 Set-piece rules', CP.rules_cards_html())] + [(n, h) for n, h in CP.HANDOUTS], 0, FOLD['f_player']['_id']),
  journal('主持人 · GM: Campaign (Days 1–6)', [('阅读顺序 Reading order & prep', CP.prep_html()), ('沙盒 How the sandbox runs', CP.sandbox_html()), ('前街 Front Street', CP.front_html()), ('后街 Back Street', CP.back_html()), ('街口 Street Crossing', CP.crossing_html()), ('寺庙 Temple', CP.temple_html()), ('衙署 Magistracy quarter', CP.magistracy_html()), ('汉江沿岸 Riverbank', CP.riverbank_html()), ('塔楼 Finale: the Watchtower', CP.finale_html()), ('可选与个人 Optional & personal events', CP.optional_html()), ('结局 Endings', CP.endings_html()), ('人物 Campaign NPCs', CP.npcs_html()), ('人物档案 NPC dossier', CP.dossier_html())], 0, FOLD['f_gm']['_id']),
  journal('主持人 · GM: Session 0 Runbook', [('流程 Runbook', C.runbook_html()), ('加时：第一日 Extended: Day One', C.extended_html()), ('人物速查 NPC reference', C.npc_ref_html()), ('人物 Who\'s who (GM)', C.cast_html(True)), ('故事全貌 The whole story & timeline', C.timeline_html()), ('伤势与治疗 Wounds & Healing', C.healing_html())], 0, FOLD['f_gm']['_id']),
@@ -390,7 +406,9 @@ def scene(name, img, G, tokens, darkness=0.0, notes='', w=3072, h=2048, weather=
     # does not reassign the IDs of the others (saved combatants reference tokens by ID).
     seen = {}; toks = []
     for t in tokens:
-        tname = t[1].get('name') or t[0][0]['prototypeToken']['name']; tname = IDNAME.get(tname, tname); n = seen[tname] = seen.get(tname, 0) + 1
+        tname = t[1].get('name') or t[0][0]['prototypeToken']['name']
+        tname = LING_LEGACY_NAME if tname == C.LING_NAME else IDNAME.get(tname, tname)
+        n = seen[tname] = seen.get(tname, 0) + 1
         toks.append(tok(*t[0], G, rid(f'token:{IDNAME.get(name, name)}:{tname}#{n}'), **t[1]))
     return {'_id': rid('scene:' + IDNAME.get(name, name)), 'name': name, 'folder': FOLD['f_scene']['_id'], 'background': {'src': f'modules/{MOD}/assets/maps/{img}'}, 'levels': [level(name, f'modules/{MOD}/assets/maps/{img}')], 'initialLevel': LEVEL, 'width': w, 'height': h, 'padding': 0.1, 'navigation': True, 'active': False,
             'grid': {'type': 1, 'size': G, 'style': 'solidLines', 'thickness': 1, 'color': '#000000', 'alpha': 0.08, 'distance': 1.5, 'units': 'm'},
@@ -462,8 +480,8 @@ STREET = scene('6 · 街口 The Street Crossing (Day One, noon)', 'street.webp',
                '<p>中央长枪上挑着山阳道人的遗体。The body on the spear in the centre is the Hermit of Mount Crag; crowd fills the square at noon.</p>', w=1536, h=1024)
 SC.append(STREET)
 # ---------------- Campaign scenes (Days 1–6): 1536x1024 maps, 24x16 squares ----------------
-TOWN = scene('7 · 樊城城图 Fencewall: the town (action rounds)', 'town.webp', 64, [T(A['pc1'], 20.2, 10.3), T(A['pc2'], 20.9, 10.3), T(A['pc3'], 21.6, 10.3)], 0.0,
-             '<p>行动轮用的城图：每天早/中/晚各一轮，把三枚调查员标记拖到要去的地方。前街在下、后街在上、街口居中、衙署一带在左上、汉江沿岸在城外。</p><p>The town map for the action rounds: drag the three investigator tokens to where they go each round. Front Street below, Back Street above, the Street Crossing between, the Magistracy quarter top-left, the riverbank outside the wall.</p><p><b>GM:</b> each place label can be shown or hidden. Run the macro “城图 Town map: places” (Macro Directory; drag it to your hotbar) and tick the places the players know. Five start hidden: the Wineshop, the Lings, the burning house, the widow’s house, the reeds.</p>', w=1536, h=1024)
+TOWN = scene('7 · 樊城城图 Fencewall: the town (action rounds)', 'town.webp', 64, [T(A['pc1'], 20.2, 10.3), T(A['pc2'], 20.9, 10.3), T(A['pc3'], 21.6, 10.3), T(A['ling_xuchun'], 22.6, 9.2, hidden=True)], 0.0,
+             '<p>行动轮用的城图：每天早/中/晚各一轮，把调查员标记拖到要去的地方。前街在下、后街在上、街口居中、衙署一带在左上、汉江沿岸在城外。</p><p>The town map for the action rounds: drag the investigator tokens to where they go each round. Front Street below, Back Street above, the Street Crossing between, the Magistracy quarter top-left, the riverbank outside the wall.</p><p><b>GM:</b> reveal Ling Xuchun 凌序春’s token once she joins the party. Each place label can also be shown or hidden. Run the macro “城图 Town map: places” (Macro Directory; drag it to your hotbar) and tick the places the players know. Five start hidden: the Wineshop, the Lings, the burning house, the widow’s house, the reeds.</p>', w=1536, h=1024)
 TOWN['grid']['alpha'] = 0
 # Place labels are tiles, not paint: the GM shows or hides each one from the "Town map: places" macro (scripts/update.mjs).
 # The map sits 3 squares right and 2 down inside the padded canvas (10% padding rounded up to whole 64 px squares).
@@ -496,7 +514,7 @@ PHARMACY = scene('8a · 药铺 The Pharmacy (HO2\'s house)', 'pharmacy.webp', 64
                  # positions include the padding (map origin at 3, 2 squares)
                  [T(A['pc1'], 13.5, 13), T(A['pc2'], 15, 13), T(A['pc3'], 16.5, 13),
                   T(A['pharmacy_manager'], 17, 8.6), T(A['ling_xuchun'], 12, 7.6)], 0.05,
-                 '<p>前街上HO2家的分号：初访时关着门，两个伙计在里面忙。掌柜在柜台后；凌序春在柜台前为药价争吵（「求药」，初访时）。左侧是诊脉桌，左上是库房（两张古方），右侧是药炉与晾药架。</p><p>HO2\'s family branch on Front Street: shut on the first visit, two clerks busy inside. The manager is behind the counter; Ling Xuchun argues over prices in front of it ("A plea for medicine", first visit). Pulse-taking table on the left, storeroom top-left (the two old recipes), stove and drying racks on the right. GM convenience: the shop layout is our own; the book only names who is there.</p>', w=1536, h=1024)
+                 '<p>前街上HO2家的分号：初访时关着门，两个伙计在里面忙。掌柜在柜台后；凌序春在柜台前为药价争吵（「求药」，初访时）。左侧是诊脉桌，左上是库房（两张古方），右侧是药炉与晾药架。</p><p>HO2\'s family branch on Front Street: shut on the first visit, two clerks busy inside. The manager is behind the counter. Pulse-taking table on the left, storeroom top-left (the two old recipes), stove and drying racks on the right. GM convenience: the shop layout is our own; the book only names who is there.</p><p>Book staging: Ling Xuchun 凌序春 argues over prices on the first visit ("A plea for medicine"). If she has already joined the party as a PC, keep her linked token for the player and skip the argument.</p>', w=1536, h=1024)
 for sc_ in (TOWN, TEAHOUSE, PHARMACY, THEATRE, TEMPLE, HOUSE): SC.append(sc_)
 MOURNING = scene('12 · 范天顺灵堂 Magistrate Fan\'s mourning hall', 'mourning.webp', 64,
                  [T(A['pc1'], 9.2, 14.6), T(A['pc2'], 10.6, 14.6), T(A['pc3'], 12, 14.6), T(A['liu'], 13.4, 14.6), T(A['fan_yulou'], 12.0, 12.6, hidden=True)] +
@@ -548,7 +566,7 @@ WANGWU = scene("F2 · 王五分茶 Wang Wu's Restaurant", 'wangwu.webp', 64,
                notes='<p>左侧为一楼大厅与上方厨房；右侧是二楼第三间雅室。十二日歇业，十三日起营业。陈寻忠扮作跑堂，初始隐藏，认出刘卿堂时显示。脱欢只在每日中午来：届时显示他及四名亲卫（屋内两名、门口两名）；门卫先尝菜。</p><p>Left: ground-floor hall and kitchen above. Right: upstairs, third private room. Shut on the 12th; open from the 13th. Chen is disguised as a waiter; reveal him when he approaches Liu. Toghan visits only at noon: reveal him and four guards then (two inside, two at the door); the door guards taste the food.</p><p>GM convenience：调查员与刘卿堂起点、卫兵及其余人物的具体站位。GM convenience: starting points for the PCs and Liu, and exact guard and other token positions.</p>', w=1536, h=1024)
 LINGS = scene("F3 · 凌家 The Lings' house", 'lings.webp', 64,
               [T(A['ling_daiqiu'], 19.5, 6.5), T(A['ling_xuchun'], 21, 7), T(A['pc1'], 12.5, 16), T(A['pc2'], 14, 16), T(A['pc3'], 15.5, 16)],
-              notes='<p>凌代秋卧病在右上床榻，凌序春在旁；调查员从下方巷门来。来访段落在药铺标题之下。杀死秋筠才会解除绿腐。</p><p>Ling Daiqiu lies on the bed top-right, Ling Xuchun beside him; the investigators arrive at the lane door below. The visit is a paragraph under the pharmacy heading. Killing Autumn ends Green Rot.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>', w=1536, h=1024)
+              notes='<p>凌代秋卧病在右上床榻，凌序春在旁；调查员从下方巷门来。来访段落在药铺标题之下。杀死秋筠才会解除绿腐。</p><p>Book staging: Ling Daiqiu 凌代秋 lies on the bed top-right, Ling Xuchun 凌序春 beside him; the investigators arrive at the lane door below. The visit is under the pharmacy heading. Killing Autumn 秋筠 ends Green Rot 绿腐. If Ling is already a PC, play this as a recovery visit, not a search for a cure.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>', w=1536, h=1024)
 WINESHOP = scene('F4 · 酒肆 The Wineshop', 'wineshop.webp', 64,
                  [T(A['du'], 8.5, 5), T(A['monk'], 22.7, 4.6), T(A['fang'], 16, 7), T(A['pc1'], 13, 16), T(A['pc2'], 14.5, 16), T(A['pc3'], 16, 16)],
                  notes='<p>隐藏地点，得知地址后才开放；来此不耗行动轮。杜观山在左上柜台后，怀德在右上蒲团，方未名在桌边。和尚每日斗酒：连续三次体质成功可赢金袈裟。</p><p>A hidden place: offer it only after the party learns the address; visiting costs no round. Du is behind the counter top-left, Huaide on the meditation cushion top-right, Fang at a table. The monk offers a daily drinking contest: three consecutive CON successes win the golden kasaya.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>', w=1536, h=1024)
@@ -796,7 +814,8 @@ HIDE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:hide'), 'name': AC.HIDE
                        'ui.notifications.info("The hidden chase stops and street shortcut are covered again.");')}
 MACROS = [portrait_macro('pc1', 'pc_wanderer.webp', '肖像 陆青崖 Lu Bluecliff · HO1 The Wanderer'),
           portrait_macro('pc2', 'pc_merchant.webp', '肖像 沈怀珠 Shen Pearl · HO2 The Merchant Heir'),
-          portrait_macro('pc3', 'pc_official.webp', '肖像 谢云骧 Xie Cloudmane · HO3 The Commissioner')]
+          portrait_macro('pc3', 'pc_official.webp', '肖像 谢云骧 Xie Cloudmane · HO3 The Commissioner'),
+          portrait_macro('ling_xuchun', 'ling_xuchun.webp', 'Portrait: Ling Xuchun 凌序春 · HO4 The Rogue')]
 SFX_FILES = [('slash', '斩 Slash — the father\'s head (HO2 intro)', '54427377-sword-slash-476148.mp3', False),
              ('arrow', '箭 Arrows — the volley from the bank (Night Crossing)', 'dennish18-arrow-146420.mp3', False),
              ('battle', '战 Battle — sword on sword, loop (fights)', 'freesound_community-sword-against-sword-6341.mp3', True)]
@@ -843,15 +862,15 @@ for sc_ in SC:
 for key, a in ACT.items():
     link_weapon_skills(a, add_missing=key != 'pc1')
 adv = {'_id': rid('adventure:session0'), 'name': '公若渡河 · 第零次聚会 / Session 0: Crossing the Han', 'img': f'modules/{MOD}/assets/cover.webp',
-       'caption': '南宋末年武侠 CoC7 · bilingual session-0 kit', 'description': '<p>三位预设调查员、三段个人导入与“夜渡汉水”的场景、主持人流程、双语手册与规则速查。导入后请为每位玩家单独设置对应HO日志的权限。</p><p>Three pre-built investigators, the five session-0 scenes, a GM runbook, bilingual handouts and a cheat sheet. After importing, give each player Observer permission on their own HO journal only.</p><p>Scenario by 江涔 (Dicecho / 魔都). Conversion for private table use only.</p>',
+       'caption': '南宋末年武侠 CoC7 · bilingual session-0 kit', 'description': '<p>Four pre-built investigators (three from the book and one table adaptation), the five session-0 scenes, a GM runbook, bilingual handouts and a cheat sheet. After importing, give the three original players Observer permission on their own HO journal only.</p><p>Scenario by 江涔 (Dicecho / 魔都). Conversion for private table use only.</p>',
        'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, NOTES_MACRO, CHASE_MACRO, WHOLE_CHASE_MACRO, MANAGE_CHASE_MACRO, HIDE_CHASE_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
 adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.28', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.29', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
-open(f'{ROOT}/styles/gongruo.css', 'w').write('.journal-page-content p.en{color:inherit;opacity:.85;margin-top:-0.4em;margin-bottom:0.9em}.journal-page-content p.zh{margin-bottom:0.15em}.journal-page-content li em{color:inherit;opacity:.85}.journal-page-content table td{vertical-align:top;font-size:0.92em}a.content-link.npc-link{background:none;border:none;border-bottom:1px dotted currentColor;border-radius:0;padding:0;color:inherit;white-space:normal;word-break:normal}a.content-link.npc-link:hover{text-shadow:none;border-bottom-style:solid}\n')
+open(f'{ROOT}/styles/gongruo.css', 'w').write('.journal-page-content p.en{color:inherit;opacity:.85;margin-top:-0.4em;margin-bottom:0.9em}.journal-page-content p.zh{margin-bottom:0.15em}.journal-page-content li em{color:inherit;opacity:.85}.journal-page-content table td{vertical-align:top;font-size:0.92em}a.content-link.npc-link{background:none;border:none;border-bottom:1px dotted currentColor;border-radius:0;padding:0;color:inherit;white-space:normal;word-break:normal}a.content-link.npc-link:hover{text-shadow:none;border-bottom-style:solid}\n' + C.LING_LETTER_CSS)
 print('actors', len(ACT), 'journals', len(JR), 'scenes', len(SC), 'tokens', sum(len(s['tokens']) for s in SC))

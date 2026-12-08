@@ -1,1 +1,12 @@
 .journal-page-content p.en{color:inherit;opacity:.85;margin-top:-0.4em;margin-bottom:0.9em}.journal-page-content p.zh{margin-bottom:0.15em}.journal-page-content li em{color:inherit;opacity:.85}.journal-page-content table td{vertical-align:top;font-size:0.92em}a.content-link.npc-link{background:none;border:none;border-bottom:1px dotted currentColor;border-radius:0;padding:0;color:inherit;white-space:normal;word-break:normal}a.content-link.npc-link:hover{text-shadow:none;border-bottom-style:solid}
+
+@font-face{font-family:Caveat;src:url(../assets/fonts/Caveat.ttf) format("truetype");font-weight:400 700}
+.ling-letter{box-sizing:border-box;max-width:155mm;margin:12mm auto;padding:14mm 15mm 12mm;
+  background:radial-gradient(ellipse at 22% 15%,#fff1ce 5%,transparent 62%),linear-gradient(135deg,#debd86,#f2d9a8 55%,#d8b57e);
+  color:#34251d;border:1px solid #b28c5c;box-shadow:inset 0 0 24px #8f512b66;
+  font:400 21pt/1.25 Caveat,"Noto Serif CJK SC",cursive;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.ling-letter p{margin:0 0 .65em}
+.ling-letter .ling-term{white-space:nowrap}
+.ling-letter .ling-signature{text-align:right;margin-bottom:.3em}
+.ling-letter .ling-seal{display:block;margin-left:auto;width:max-content;padding:.12em .25em;border:2px solid #9f392d;
+  color:#9f392d;font:700 15pt/1.15 "Noto Serif CJK SC",serif;transform:rotate(-7deg)}

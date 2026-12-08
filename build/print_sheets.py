@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Printable A4 character sheets (bilingual) for the three pregens + one secret handout page each.
-Reads build/src/session0/adventure.json (run build.py first). Renders HTML -> PDF with headless Chrome.
+"""Printable A4 sheets for the three book investigators, their secrets, and the fourth-player adaptation.
+Reads adventure.json (run build.py first). Renders HTML -> PDF with headless Chrome.
 Usage: python3 build/print_sheets.py   -> print/character-sheets.pdf"""
 import json, os, re, subprocess, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
-from content import HO, PC_PUBLIC
+from content import HO, LING_LETTER, LING_LETTER_CSS, LING_NAME, LING_ROLE, PC_PUBLIC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADV = json.load(open(os.path.join(ROOT, 'adventure.json')))
@@ -48,9 +48,14 @@ def mov(ch):
 
 def actor_page(a):
     name = a['name']
-    m = re.match(r'(.+?) \((HO\d) (.+)\)', name)
-    pname, ho, role_en = m.groups()
-    role_zh = a['system']['infos']['occupation'].split()[0]
+    is_ling = name == LING_NAME
+    occupation = a['system']['infos']['occupation']
+    if is_ling:
+        pname, ho, role_en = name, 'HO4', LING_ROLE
+        role = f'{ho} · {role_en}'
+    else:
+        pname, ho, role_en = re.match(r'(.+?) \((HO\d) (.+)\)', name).groups()
+        role = f'{ho} {occupation.split()[0]} · {role_en}'
     pub = PC_PUBLIC[int(ho[2])]
     ch = {k: a['system']['characteristics'][k]['value'] for k, _ in CHAR}
     at = a['system']['attribs']
@@ -64,7 +69,7 @@ def actor_page(a):
 <header>
  <img src="file://{img}">
  <div class="title">
-  <div class="role">{ho} {role_zh} · {role_en}</div>
+  <div class="role">{role}</div>
   <div class="line"><span class="lbl">姓名 Name</span><span class="fill">{pname}</span></div>
   <div class="line"><span class="lbl">职业 Occupation</span><span class="fill">{a['system']['infos']['occupation']}</span>
    <span class="lbl">年龄 Age</span><span class="fill short">{a['system']['infos']['age']}</span></div>
@@ -101,13 +106,20 @@ def actor_page(a):
         dmg = rn['damage'] + (' + DB' if w['system']['properties'].get('addb') else (' + ½DB' if w['system']['properties'].get('ahdb') else ''))
         rng = f"{rn.get('value')} m" if rn.get('value') else '—'
         H += f'<tr><td>{w["name"]}</td><td>{sk} {skv}</td><td>{dmg}</td><td>{rng}</td></tr>'
-    H += '</table><p class="money"><b>钱 Money:</b> no coins. Small things: ' + ('you simply pay.' if ho != 'HO1' else 'roll Credit Rating 信誉.') + ' Big things: roll Credit Rating 信誉' + (', or draw on your Pharmacy 药铺.' if ho == 'HO2' else '.') + '</p></div><div><h3>随身 Gear <small>— fail Swim in the river: keep 3, weapons count</small></h3><ul class="gear">'
+    money = ('No coins. Big things: roll Credit Rating 信誉.' if is_ling else
+             'no coins. Small things: ' + ('you simply pay.' if ho != 'HO1' else 'roll Credit Rating 信誉.') +
+             ' Big things: roll Credit Rating 信誉' + (', or draw on your Pharmacy 药铺.' if ho == 'HO2' else '.'))
+    H += f'</table><p class="money"><b>钱 Money:</b> {money}</p></div><div><h3>随身 Gear <small>— fail Swim in the river: keep 3, weapons count</small></h3><ul class="gear">'
     for g in gear: H += f'<li><b>{g["name"]}</b> {strip(g["system"].get("description", {}).get("value")).split("。")[-1].strip()}</li>'
     H += '</ul></div></div>'
     prompts = {'HO1': ['师门与剑法 — what style did the Hermit of Mount Crag 山阳道人 teach you?', '为何刺杀失败 — why did your strike at Marshal Ashu 阿术 fail? (fear, pity, bad luck…)'],
                'HO2': ['药行名号 — name of your pharmacy house:', '经营理念 — its ethos (medicine before money? officials in your pocket?):'],
-               'HO3': ['未愈的伤 — what is your wound and how did you get it?', '出身 — which great family of the capital 临安 are you from?']}[ho]
-    H += f'<h3>背景 Background <small>— public; your secret is on the folded page</small></h3><p class="desc"><span class="zh">{pub["looks_zh"]}。</span><br>{pub["en"]}</p>'
+               'HO3': ['未愈的伤 — what is your wound and how did you get it?', '出身 — which great family of the capital 临安 are you from?'],
+               'HO4': ['What is your favorite way into a locked courtyard?']}[ho]
+    label = '— public; no secret handout' if is_ling else '— public; your secret is on the folded page'
+    H += f'<h3>背景 Background <small>{label}</small></h3><p class="desc"><span class="zh">{pub["looks_zh"]}。</span><br>{pub["en"]}</p>'
+    if is_ling:
+        H += '<p class="desc"><small>Book: characteristics, Sword, Dodge, Spot Hidden, Climb and Swim. Table additions (invented): starting Luck, rogue training, extra gear and untrained Acupoint Strike 点穴 (10%).</small></p>'
     for p in prompts: H += f'<p class="prompt">{p}</p><div class="rule"></div>'
     H += '''<footer>掷 d100 ≤ 技能值即成功；≤½ 困难；≤⅕ 极难；96–100 大失败（技能&lt;50时）。失败可「孤注一掷」推骰一次，再败有后果。
 <br><em>Roll d100 ≤ skill: success; ≤ half: Hard; ≤ fifth: Extreme; 96–100 fumble (if skill &lt; 50). A failed roll may be <b>pushed</b> once with a reason; a pushed failure has consequences.</em></footer>
@@ -162,8 +174,11 @@ footer { margin-top: 5px; border-top: 1px solid #000; padding-top: 2px; font-siz
 .secret h2 { font-size: 11.5pt; border-bottom: 1px solid #000; margin: 12px 0 4px; }
 .secret p { margin: 4px 0; } .secret .en { color: #333; margin-bottom: 8px; } .secret li { margin-bottom: 5px; }
 '''
-pages = ''.join(actor_page(a) for a in PCS) + ''.join(secret_page(n) for n in (1, 2, 3))
-doc = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{pages}</body></html>'
+ling = next(a for a in PCS if a['name'] == LING_NAME)
+pages = (''.join(actor_page(a) for a in PCS if a is not ling) +
+         ''.join(secret_page(n) for n in (1, 2, 3)) +
+         actor_page(ling) + '<section>' + LING_LETTER + '</section>')
+doc = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{LING_LETTER_CSS}</style></head><body>{pages}</body></html>'
 out_dir = os.path.join(ROOT, 'print'); os.makedirs(out_dir, exist_ok=True)
 html_path = os.path.join(out_dir, 'character-sheets.html'); open(html_path, 'w').write(doc)
 pdf = os.path.join(out_dir, 'character-sheets.pdf')

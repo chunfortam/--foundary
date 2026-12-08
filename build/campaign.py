@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Campaign (Days 1–6) GM journal + player rules cards and handouts for 公若渡河.
 # English first, Chinese on names and terms; condensed from the scenario by 江涔 (pp. 16–56).
-from content import table
+from content import LING_ADAPTATION, table
 
 def H(en, zh='', lvl=2): return f'<h{lvl}>{en}' + (f' <span class="zh-tag">{zh}</span>' if zh else '') + f'</h{lvl}>'
 def P(t): return f'<p>{t}</p>'
@@ -15,6 +15,8 @@ def CARD(t): return f'<div class="card">{t}</div>'
 def prep_html():
     s = H('Reading order and prep', '阅读顺序与准备', 1)
     s += P('Do not read it all. Prepare by session, and by <b>thread</b> (the gaol · the boats · the river) rather than by place. Everything not listed for the next evening is reference you look up at the table.')
+    s += H('If Ling joins as a fourth investigator')
+    s += GM(LING_ADAPTATION + ' Use any pre-placed Ling token for the player, not as an extra ally. Skip any unplayed Autumn confrontation or chase, and count the needles as already secured for the Watchtower. The book’s original encounters below remain for tables playing that thread.')
     s += H('Once, before anything (about 40 minutes)', '只读一次')
     s += UL(['Player Primer → <b>The story so far</b>.', 'GM runbook → <b>The whole story & timeline</b>, and the GM <b>Who\'s who</b> (just the red lines).',
              'Campaign → <b>How the sandbox runs</b>: the fixed-events table, <i>What the finale needs</i> and <i>The clue web</i> are the three things to hold in your head.'])
