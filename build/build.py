@@ -179,10 +179,10 @@ for k, ch_ in (('pc1', ch1), ('pc2', ch2), ('pc3', ch3)):
         if it['name'] == '宣抚使印绶 Commissioner\'s seal': it['system']['description']['value'] = '朝廷亲授。宋人见印如见官。The court\'s own seal: to any Song subject it is your rank.'
 random.setstate(_state)
 # ---------------- NPCs ----------------
-def npc(key, name, ch, sk, wp, ch_tok, color, notes_zh, notes_en, armor=None, disposition=-1, atype='npc', sanloss=None, link=False, hp=None, idkey=None):
+def npc(key, name, ch, sk, wp, ch_tok, color, notes_zh, notes_en, armor=None, disposition=-1, atype='npc', sanloss=None, link=False, hp=None, idkey=None, luck=50):
     tok = token_img(key, ch_tok, color)
     skills = [skill(c, v, ch, personal=True) for c, v in sk if c in SK] + [custom_skill(z, e, v) for c, v in sk if c not in SK for z, e in [c.split('|')]]
-    a = actor(name, atype, ch, skills, wp, [], tok, notes_zh, notes_en, disposition=disposition, armor=armor, sanloss=sanloss, link=link, idkey=idkey)
+    a = actor(name, atype, ch, skills, wp, [], tok, notes_zh, notes_en, disposition=disposition, armor=armor, sanloss=sanloss, link=link, idkey=idkey, luck=luck)
     if hp: a['system']['attribs']['hp'] = {'value': hp, 'max': hp}
     ACT[key] = a; return a
 npc('ashu', '兀良哈·阿术 Marshal Ashu', dict(str=80, con=80, siz=85, dex=70, app=50, int=75, pow=60, edu=60), [('i.skill.fighting-brawl', 75), ('i.skill.fighting-sword', 75), ('i.skill.dodge', 70), ('i.skill.spot-hidden', 60), ('i.skill.ride', 80), ('i.skill.intimidate', 70)],
@@ -229,8 +229,9 @@ npc('fang', '方未名 Nameless Fang', dict(str=70, con=55, siz=60, dex=70, app=
 ch_ling = dict(str=65, con=60, siz=65, dex=70, app=65, int=60, pow=50, edu=45)
 ling = npc('ling_xuchun', C.LING_NAME, ch_ling, [('i.skill.fighting-sword', 70), ('i.skill.dodge', 70), ('i.skill.spot-hidden', 65), ('i.skill.climb', 60), ('i.skill.swim', 60)], [weapon('Twin sabres 双弯刀', '1D8', 'i.skill.fighting-sword', addb=True, img='icons/weapons/swords/scimitar-worn-blue.webp'), FIST()], '凌', (170, 40, 40, 255),
     '<p>' + C.PC_PUBLIC[4]['looks_en'] + '</p>', '<p>' + C.PC_PUBLIC[4]['en'] + '</p>'
-    '<p>Table additions (invented): starting Luck, rogue training, extra gear and untrained Acupoint Strike 点穴 (10%).</p>',
-    disposition=1, link=True, atype='character', idkey=LING_LEGACY_NAME)
+    '<p>Book (p. 53): characteristics, Luck 幸运, and five listed skills.</p>'
+    '<p>Table additions (invented): rogue training, extra gear and untrained Acupoint Strike 点穴 (10%).</p>',
+    disposition=1, link=True, atype='character', idkey=LING_LEGACY_NAME, luck=65)
 ling['system']['infos']['occupation'] = C.LING_OCCUPATION
 ling_rogue = {'i.skill.stealth': 55, 'i.skill.sleight-of-hand': 45, 'i.skill.locksmith': 35,
               'i.skill.jump': 35, 'i.skill.listen': 40, 'i.skill.fast-talk': 35}
@@ -868,7 +869,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.29', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.30', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
