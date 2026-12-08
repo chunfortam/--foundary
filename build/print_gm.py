@@ -70,7 +70,7 @@ BODY = f'''
 <li>Foundry: quit → GitHub Desktop Discard All → Pull → launch → Yes to re-import. Module v0.4.2 or later.</li>
 <li>TV: open the world, activate scene <b>0 · Crossing the Han</b>; the Banquet track should start (click once in the window if the browser blocks audio).</li>
 <li>Check each scene once: tokens on the map, grid opacity you like, music changes when you activate it.</li>
-<li>Print: 3 character sheets (pp1–3) + 3 secret handouts (pp4–6) of character-sheets.pdf; this pack.</li>
+<li>Print: the 3 book character sheets (pp1–3) and their 3 secret handouts (pp4–6) of character-sheets.pdf; this pack. For the fourth-player adaptation, print Ling Xuchun 凌序春’s sheet (p7) and public letter (p8) when she joins.</li>
 <li>Dice: 2×d10 (percentile) per player, d8, d6, d4, d3 (d6 halved). Pencils, erasers.</li>
 <li>Read p1–2, p7–8, p12–16 of the PDF (done). Keep p50–52 open for stats, or use the card on p4 here.</li>
 <li>Decide: do the other two players step out during intros (book) or stay and listen (fine)?</li>
@@ -78,7 +78,7 @@ BODY = f'''
 <h2>Agenda 流程 (≈3 h)</h2>
 <table class="agenda">
 <tr><td>0:00</td><td>Title screen on. Who are you, what is CoC, the one rule (10 min).</td></tr>
-<tr><td>0:10</td><td>Players pick HO1/2/3. Read the three public blurbs; hand out sheets + secrets.</td></tr>
+<tr><td>0:10</td><td>Players pick HO1/2/3 for the book prologues. Read the three public blurbs; hand out sheets + secrets. Ling joins during the campaign, without a separate prologue.</td></tr>
 <tr><td>0:20</td><td>Personalise: names, looks, pharmacy name, wound, sword style. Practice roll each.</td></tr>
 <tr><td>0:50</td><td>Intro HO1 · Banquet (12 min)</td></tr>
 <tr><td>1:05</td><td>Intro HO2 · North Gate (12 min)</td></tr>

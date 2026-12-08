@@ -82,6 +82,35 @@ def glossary_html():
     return s
 
 
+LING_NAME = 'Ling Xuchun 凌序春'
+LING_ROLE = 'The Rogue'
+LING_OCCUPATION = 'Rogue 游侠'
+LING_ADAPTATION = ('Fourth-player adaptation (invented for this table; book p.19–20, 24, 53): '
+    'Ling keeps her book characteristics and five listed skills. The rogue training, extra gear and '
+    'Acupoint Strike 点穴 at the kit’s untrained 10% are table additions. Autumn 秋筠 is already dead '
+    'and Ling has given the family needles 绣花针 to the party. The book says Autumn’s death ends '
+    'Green Rot 绿腐; Ling Daiqiu 凌代秋 is recovering. Have Ling join the party in the current scene '
+    'to repay them, not as a separate NPC. No new prologue or secret handout.')
+LING_LETTER_CSS = '''
+@font-face{font-family:Caveat;src:url(../assets/fonts/Caveat.ttf) format("truetype");font-weight:400 700}
+.ling-letter{box-sizing:border-box;max-width:155mm;margin:12mm auto;padding:14mm 15mm 12mm;
+  background:radial-gradient(ellipse at 22% 15%,#fff1ce 5%,transparent 62%),linear-gradient(135deg,#debd86,#f2d9a8 55%,#d8b57e);
+  color:#34251d;border:1px solid #b28c5c;box-shadow:inset 0 0 24px #8f512b66;
+  font:400 21pt/1.25 Caveat,"Noto Serif CJK SC",cursive;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.ling-letter p{margin:0 0 .65em}
+.ling-letter .ling-term{white-space:nowrap}
+.ling-letter .ling-signature{text-align:right;margin-bottom:.3em}
+.ling-letter .ling-seal{display:block;margin-left:auto;width:max-content;padding:.12em .25em;border:2px solid #9f392d;
+  color:#9f392d;font:700 15pt/1.15 "Noto Serif CJK SC",serif;transform:rotate(-7deg)}
+'''
+LING_LETTER = '''<div class="ling-letter">
+<p>Friends,</p>
+<p>Autumn 秋筠 is dead. The green has left my brother’s wound. Keep the embroidery needles <span class="ling-term">绣花针</span> I gave you. The Lings do not take back a gift.</p>
+<p>My brother can rest now. I can’t. If a door is barred, I’ll try the lock. If there’s a watchman, I’ll find out what he wants to hear. Look up if you don’t see me in the lane.</p>
+<p class="ling-signature">Ling Xuchun 凌序春</p>
+<span class="ling-seal" aria-hidden="true">凌印</span>
+</div>'''
+
 # ---------------- PREGEN CHARACTERS: public description (no secrets; for picking a role and introducing yourself) ----------------
 PC_PUBLIC = {
  1: dict(name='陆青崖 Lu Bluecliff', looks_zh='二十四岁，衣着朴素，话少，背上裹着一柄从不示人的剑', looks_en='24; plainly dressed, says little; a wrapped sword on his back he never shows',
@@ -93,6 +122,9 @@ PC_PUBLIC = {
  3: dict(name='谢云骧 Xie Cloudmane', looks_zh='二十二岁，相貌出众，举止雍容，身上有一处未愈的伤', looks_en='22; handsome, graceful, carries an unhealed wound',
    zh="谢云骧，二十二岁。临安高门子弟，朝廷亲封的宣抚使，印绶在身。相貌出众，学问极好，从小就是让人听话的那一个。自幼围猎，一手好弓，是三人里最会射箭的；剑也拿得起来，勉强。他是带着一支军队来的：发小刘卿堂急公好义、一身江湖豪气，听说他督军，主动请缨，替他带着五千兵马一路同来。如今他身上一处伤口不肯收口，也不知道刘卿堂和他的人去了哪里。头一回体会到：没人非得听你的时候，名头值几个钱。",
    en="Xie Cloudmane 谢云骧 (\"a horse galloping through clouds\"), 22. Youngest son of one of the great families of the capital and now, with the seal to prove it, an imperial Commissioner sent to relieve the twin cities. Handsome, beautifully educated, raised to be obeyed (APP 75, EDU 80, Credit Rating 75, Persuade 65, Law, History). He has hunted since boyhood and is the best archer at the table (Bow 75); he can hold a sword, barely. He arrived with an army, led for him by his childhood friend Captain Liu 刘卿堂, hot-blooded and generous, who volunteered the moment he heard Xie was going to war. Now he has a wound that will not close and no idea what has happened to Liu and his men. Play him as someone finding out, for the first time, what his name is worth when nobody has to obey it."),
+ 4: dict(name=LING_NAME, looks_zh='一身红衣，腰佩长短双弯刀', looks_en='Red clothes; a long and a short curved sabre',
+   zh='秋筠已死，凌序春已将绣花针交给诸位。凌代秋身上的绿腐已解。',
+   en='Ling Xuchun 凌序春 is the red-clad sister of Ling Daiqiu 凌代秋. Autumn 秋筠 is dead, the Green Rot 绿腐 has lifted, and Ling has already given the family embroidery needles 绣花针 to the party. Table adaptation (invented): with her brother recovering, she joins the people who stood by her family. She can scout a roofline, open a lock, or talk her way past a watchman.'),
 }
 def pc_public_html(n):
     d = PC_PUBLIC[n]
@@ -113,12 +145,13 @@ def primer_html():
     s += bi("就在此时，汉江起了反常的浓雾。百姓说梦见了汉江神女；关于雨师赤松子的旧传说又流传开来。",
             "And now an unnatural fog has settled on the river. Townsfolk dream of the Lady of the Han; old tales of Red Pine the Rain Master are told again.")
     s += h("你们是谁", "Who you are")
-    s += bi("三个预设角色，三种过日子的法子。选一个；名字和细节都可以改。", "Three pre-built characters, three different ways of living. Pick one; names and details are yours to change.")
+    s += bi("原书有三个预设角色，另有本桌改编的第四位。", "The book has three pre-built investigators. This kit also offers a fourth, a table adaptation who joins during the campaign.")
     s += h("HO1 游侠", "HO1 The Wanderer", 3) + pc_public_html(1)
     s += h("HO2 商贾", "HO2 The Merchant Heir", 3) + pc_public_html(2)
     s += h("HO3 命官", "HO3 The Commissioner", 3) + pc_public_html(3)
     s += bi("三人各有不得不离开樊城的理由，也各有不能告人的秘密。你们必须在元军眼皮下渡过汉江。",
-            "Each of you has a reason you must leave Fencewall, and a secret you keep from the others. You must cross the Han River under the Mongols' noses.")
+            "Each of the three original investigators has a reason to leave Fencewall and a secret to keep. They must cross the Han River under the Mongols' noses.")
+    s += '<p>The fourth investigator can join during the campaign; see the separate Ling Xuchun 凌序春 handout when she enters play.</p>'
     s += h("什么是江湖", "What the jianghu is")
     s += bi("江湖是官府管不到的世界：门派、游侠、镖师、盗匪、郎中、说书人。游侠讲“义”：路见不平，拔刀相助；恩要报，仇也要报。轻功让人翻墙上房；内功与点穴是传说中的高深武学。",
             "The jianghu is the world the government cannot reach: sects, wanderers, caravan guards, bandits, quack doctors, storytellers. A wanderer lives by yi, righteousness: help the wronged, repay kindness, repay insult. Lightness skill lets you leap walls; inner power and acupoint strikes are the stuff of legend. Think Crouching Tiger, Hidden Dragon; Hero; Kung Fu Hustle.")
@@ -356,11 +389,12 @@ def healing_html():
 def runbook_html():
     s = h("主持人：第零次聚会流程", "GM Runbook: Session 0", 1)
     s += bi("目标：介绍三位角色、跑完三段个人导入和公共导入“夜渡汉水”，在公布樊城地图前停下。约2.5–3小时。",
-            "Goal: introduce the three characters, run the three personal intros and the shared intro \"Night Crossing\", and stop just before the town map is revealed. About 2.5–3 hours.")
+            "Goal: introduce the three book characters, run their three personal intros and the shared intro \"Night Crossing\", and stop just before the town map is revealed. About 2.5–3 hours.")
+    s += f'<p>{LING_ADAPTATION}</p>'
     s += h("流程", "Agenda")
     s += ul([
       ("15分钟：玩家入门（见《玩家入门》日志），电视上放「汉江两岸」地图（0c）。", "15 min: the Player Primer journal, with the Han River map (scene 0c) on the TV."),
-      ("5分钟：按快捷栏的三个「肖像」宏，把三张画像依次放到电视上，让玩家挑选。", "5 min: press the three 肖像 Portrait macros on the hotbar to put each portrait on the TV while players choose."),
+      ("5分钟：用快捷栏的「肖像」宏把画像放到电视上。", "5 min: use the 肖像 Portrait macros to put the portraits on the TV. Save Ling’s portrait for her entrance."),
       ("60分钟：发放各自的HO手册，调整预设卡（名字、药行、武器、伤口、背景）。", "60 min: hand out each HO journal privately; players personalise the pre-built sheets (name, pharmacy, weapon, wound, backstory)."),
       ("3×12分钟：个人导入，其他玩家暂时离席。", "3 × 12 min: personal intros, other players step out."),
       ("45分钟：公共导入“夜渡汉水”。", "45 min: the shared scene, Night Crossing."),
