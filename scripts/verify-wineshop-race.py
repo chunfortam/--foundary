@@ -54,9 +54,14 @@ assert f'@UUID[Scene.{wineshop["_id"]}]' in notes
 stops = [notes.index(f'{name} ({details[0]})') for name, details, _ in race.TRACK]
 assert stops == sorted(stops)
 assert all(rule in notes for rule in (race.SPEED_CHECK, race.MOVEMENT, race.HAZARDS))
+finish = notes.split('<strong>End:</strong>', 1)[1].split('</p>', 1)[0]
+assert 'successful Jump at 6 lets the racer touch the pennant immediately' in finish
+assert 'end their turn without finishing' in finish
+assert finish.index('next turn, pay the usual 1D3') < finish.index('Once paid, they touch the pennant')
 for name in race.MACROS.values():
     macro, = (m for m in adventure['macros'] if m['name'] == name)
     assert macro['ownership']['default'] == 0 and f'@UUID[Macro.{macro["_id"]}]{{{name}}}' in notes
 
 print('PASS: F6 follows F4, reuses both linked player characters, and starts with stops 4–6 hidden on anchored route tiles.')
 print('PASS: Keeper-only notes match the numbered course, reuse the Autumn Chase movement and hazard rules, and link all four controls.')
+print('PASS: A failed finish jump ends the current turn and requires the movement penalty before the racer may finish.')

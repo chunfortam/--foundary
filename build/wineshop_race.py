@@ -82,7 +82,10 @@ def keeper_notes(wineshop_id, macro_ids):
         + MOVEMENT + ' For equal DEX, higher adjusted MOV goes first; if still tied, randomly set the order once.</p>'
         + HAZARDS + '. A slip costs time, not HP; the racers can scramble back up. No pushed rolls.</p>'
         f'<ol>{locations}</ol>'
-        '<p><strong>End:</strong> The first racer to reach 6 touches the pennant and wins. The match costs '
-        'no action round and awards no clue or mechanical prize.</p>'
+        '<p><strong>End:</strong> A successful Jump at 6 lets the racer touch the pennant immediately. '
+        'On a failed Jump, put their token at 6 to mark the landing below the pennant, but end their turn without finishing. '
+        'Starting on their next turn, pay the usual 1D3 movement-action penalty, carrying any deficit as usual. '
+        'Once paid, they touch the pennant without another roll. The first to touch it wins. '
+        'The match costs no action round and awards no clue or mechanical prize.</p>'
         f'<p>@UUID[Scene.{wineshop_id}]{{Return to F4: The Wineshop 酒肆}}</p>'
     )
