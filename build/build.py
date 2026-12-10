@@ -656,8 +656,12 @@ RACE['padding'] = 0
 RACE['grid']['type'] = 0
 for token, (x, y) in zip(RACE['tokens'], WR.slots(1)):
     token.update(x=x, y=y, displayName=30, displayBars=0)
-RACE['tiles'] = [chase_overlay(f'{WR.KEY}:{number}', WR.overlay_art(number), WR.overlay_bounds(number),
-                               number, {'chaseStop': number}) for number in WR.REVEAL_WINDOWS]
+RACE['tiles'] = [
+    chase_overlay(f'{WR.KEY}:{number if number != WR.SHORTCUT else "shortcut"}',
+                  WR.overlay_art(number), WR.overlay_bounds(number), number,
+                  {'chaseStop': number} if number != WR.SHORTCUT else {'chaseShortcut': True})
+    for number in WR.REVEAL_WINDOWS
+]
 # ---------------- Street Crossing, 15 January ----------------
 NIU_RESCUE = 'S1 · 街口 The Street Crossing (15 January: Niu’s cage carts)'
 IDNAME.update({NIU_RESCUE: NIU_RESCUE_KEY,
@@ -867,15 +871,25 @@ MACROS = [portrait_macro('pc1', 'pc_wanderer.webp', '肖像 陆青崖 Lu Bluecli
           portrait_macro('ling_xuchun', 'ling_xuchun.webp', 'Portrait: Ling Xuchun 凌序春 · HO4 The Rogue')]
 def race_macro(key, name):
     guard = chase_guard(RACE, 'Open the Wineshop Rooftop Race first.')
+    route = chase_route_tiles(shortcut=True)
     command = {
-        'next': chase_next(WR.MACROS['manage'], 'race'),
-        'all': reveal_chase_route('The whole race route is already visible.', 'Revealed the remaining race stops.'),
-        'manage': chase_route_tiles() + manage_chase_stops(
-            WR.MACROS['manage'], {stop: WR.TRACK[stop - 1][0] for stop in WR.REVEAL_WINDOWS},
-            'Choose a race stop to show or hide on the player map.'),
-        'reset': chase_route_tiles() + (
+        'next': route + (
+            f'const stages = {json.dumps(WR.REVEAL_STAGES)};\n'
+            'const hasTile = (keys, hidden) => route.some(tile => tile.hidden === hidden && keys.includes(routeKey(tile)));\n'
+            'const latest = stages.reduce((index, keys, i) => hasTile(keys, false) ? i : index, 0);\n'
+            'const next = stages.slice(latest).find(keys => hasTile(keys, true));\n'
+            f'if (!next) return ui.notifications.info("No later race section to reveal. Use {WR.MACROS["manage"]} to show an earlier stop.");\n'
+            'const updates = route.filter(tile => tile.hidden && next.includes(routeKey(tile))).map(tile => ({_id: tile.id, hidden: false}));\n'
+            'await scene.updateEmbeddedDocuments("Tile", updates);\n'
+            'ui.notifications.info("Revealed the next race section.");'),
+        'all': reveal_chase_route('The whole race route is already visible.', 'Revealed the remaining race route.', shortcut=True),
+        'manage': route + manage_chase_stops(
+            WR.MACROS['manage'],
+            {stop: WR.TRACK[stop - 1][0] for stop in WR.REVEAL_WINDOWS if stop != WR.SHORTCUT} | {'shortcut': 'Long leap'},
+            'Choose a race stop or the shortcut to show or hide on the player map.'),
+        'reset': route + (
             'await hideAll();\n'
-            'ui.notifications.info("Race stops 4–6 are covered again.");'),
+            'ui.notifications.info("The fork and finish are covered again.");'),
     }
     return {'_id': rid(f'macro:{WR.KEY}:{key}'), 'name': name, 'type': 'script', 'author': None,
             'img': 'icons/svg/eye.svg', 'scope': 'global', 'command': guard + command[key],
@@ -938,7 +952,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.31', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.32', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
