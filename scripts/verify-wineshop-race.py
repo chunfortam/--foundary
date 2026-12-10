@@ -1,0 +1,61 @@
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / 'build'))
+import wineshop_race as race
+
+adventure = json.loads((root / 'adventure.json').read_text())
+module = json.loads((root / 'module.json').read_text())['id']
+scene, = (s for s in adventure['scenes'] if s['name'].startswith('F6 · '))
+ordered = sorted(adventure['scenes'], key=lambda s: s['sort'])
+wineshop = ordered[ordered.index(scene) - 1]
+assert wineshop['name'].startswith('F4 · ')
+assert scene['sort'] == scene['navOrder'] > wineshop['navOrder']
+assert (scene['width'], scene['height'], scene['padding'], scene['grid']['type']) == (race.WIDTH, race.HEIGHT, 0, 0)
+assert scene['levels'][0]['background'] == scene['background']
+
+
+def art(texture):
+    return Image.open(root / texture['src'].removeprefix(f'modules/{module}/'))
+
+
+assert art(scene['background']).size == (race.WIDTH, race.HEIGHT)
+actors = {a['_id']: a for a in adventure['actors']}
+tokens = scene['tokens']
+assert len(tokens) == 2 and tokens[0]['actorId'] != tokens[1]['actorId']
+for token, (x, y), name in zip(tokens, race.slots(1), ('Lu Bluecliff', 'Ling Xuchun')):
+    actor = actors[token['actorId']]
+    assert name in actor['name'] and actor['type'] == 'character'
+    assert token['actorLink'] and not token['hidden'] and (token['x'], token['y']) == (x, y)
+
+tiles = scene['tiles']
+assert [t['flags'][module]['raceStop'] for t in tiles] == list(range(2, len(race.STOPS) + 1))
+for stop, tile in enumerate(tiles, 2):
+    left, top, right, bottom = race.overlay_bounds(stop)
+    assert 0 <= left < right <= race.WIDTH and 0 <= top < bottom <= race.HEIGHT
+    assert (tile['x'], tile['y'], tile['width'], tile['height']) == (left, top, right - left, bottom - top)
+    assert tile['hidden'] and tile['locked'] and tile['level'] == scene['initialLevel']
+    texture = tile['texture']
+    assert (texture['anchorX'], texture['anchorY']) == (0, 0)
+    image = art(texture)
+    assert image.size == (tile['width'], tile['height'])
+    assert image.mode == 'RGBA' and image.getchannel('A').getextrema() == (0, 255)
+
+journal, = (j for j in adventure['journal'] if j['_id'] == scene['journal'])
+page, = (p for p in journal['pages'] if p['_id'] == scene['journalEntryPage'])
+assert journal['ownership']['default'] == 0
+notes = page['text']['content']
+assert 'From the scenario' in notes and 'Invented for this table' in notes
+assert f'@UUID[Scene.{wineshop["_id"]}]' in notes
+stops = [notes.index(f'{name} — {check}') for name, check, *_ in race.STOPS]
+assert stops == sorted(stops)
+for name in race.MACROS.values():
+    macro, = (m for m in adventure['macros'] if m['name'] == name)
+    assert macro['ownership']['default'] == 0 and f'@UUID[Macro.{macro["_id"]}]{{{name}}}' in notes
+
+print('PASS: F6 follows F4, reuses both linked player characters, and starts with five anchored route tiles hidden.')
+print('PASS: Keeper-only notes match the numbered course, distinguish the book from table additions, and link the three controls.')

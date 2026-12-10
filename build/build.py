@@ -5,6 +5,7 @@ import content as C
 import campaign as CP
 import autumn_chase as AC
 import niu_planning as NP
+import wineshop_race as WR
 random.seed(20260111)
 MOD = C.MOD
 import os
@@ -383,6 +384,8 @@ JR = [
  journal('主持人 · GM: Session 0 Runbook', [('流程 Runbook', C.runbook_html()), ('加时：第一日 Extended: Day One', C.extended_html()), ('人物速查 NPC reference', C.npc_ref_html()), ('人物 Who\'s who (GM)', C.cast_html(True)), ('故事全貌 The whole story & timeline', C.timeline_html()), ('伤势与治疗 Wounds & Healing', C.healing_html())], 0, FOLD['f_gm']['_id']),
  journal(CHASE_JOURNAL, [(CHASE_HEADING, CP.H(CHASE_HEADING, '李家瓦子至芦苇荡') + AC.keeper_notes())], 0, FOLD['f_gm']['_id']),
  journal(NIU_PLAN_JOURNAL, [(NIU_PLAN_HEADING, CP.H(NIU_PLAN_HEADING, '救援牛富') + NP.keeper_notes(rid('scene:' + NIU_RESCUE_KEY)))], 0, FOLD['f_gm']['_id']),
+ journal(WR.JOURNAL, [(WR.HEADING, CP.H(WR.HEADING, '轻功赛') + WR.keeper_notes(
+     rid('scene:front:wineshop'), {key: rid(f'macro:{WR.KEY}:{key}') for key in WR.MACROS}))], 0, FOLD['f_gm']['_id']),
 ]
 # One page per person, so a name anywhere in the GM journals can link straight to who they are.
 PEOPLE = journal('主持人 · GM: People 人物卡', [(row[1], CP.dossier_block(row)) for _, rows in CP.DOSSIER for row in rows], 0, FOLD['f_gm']['_id'])
@@ -630,6 +633,25 @@ SC.extend([
 ])
 for sc_ in (GUILDHALL, BURNING, TREASURES): SC.append(sc_)
 SC.extend((STALLS, WANGWU, LINGS, WINESHOP))
+IDNAME[WR.NAME] = WR.KEY
+RACE = scene(WR.NAME, WR.ART, WR.TOKEN_SIZE,
+             [T(A[key], x / WR.TOKEN_SIZE, y / WR.TOKEN_SIZE)
+              for key, (x, y) in zip(('pc1', 'ling_xuchun'), WR.slots(1))],
+             notes='<p>Optional lightness contest 轻功赛: HO1 and HO4 start at 1. See Scene Notes for the race rules.</p>',
+             w=WR.WIDTH, h=WR.HEIGHT)
+RACE['padding'] = 0
+RACE['grid']['type'] = 0
+for token, (x, y) in zip(RACE['tokens'], WR.slots(1)):
+    token.update(x=x, y=y, displayName=30, displayBars=0)
+for number in range(2, len(WR.STOPS) + 1):
+    left, top, right, bottom = WR.overlay_bounds(number)
+    RACE['tiles'].append({
+        '_id': rid(f'tile:{WR.KEY}:{number}'),
+        'texture': {'src': f'modules/{MOD}/assets/maps/{WR.overlay_art(number)}', 'anchorX': 0, 'anchorY': 0},
+        'x': left, 'y': top, 'width': right - left, 'height': bottom - top,
+        'hidden': True, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': number, 'rotation': 0, 'alpha': 1,
+        'flags': {MOD: {'raceStop': number}},
+    })
 # ---------------- Street Crossing, 15 January ----------------
 NIU_RESCUE = 'S1 · 街口 The Street Crossing (15 January: Niu’s cage carts)'
 IDNAME.update({NIU_RESCUE: NIU_RESCUE_KEY,
@@ -744,8 +766,8 @@ SC.insert(2, TWIN)
 # Music: every scene plays its own track when activated (scene number -> track, from TRACKS).
 SOUND = {n: PL['sounds'][i]['_id'] for i, (t, f, nums, use) in enumerate(TRACKS) for n in nums}
 SOUND.update({n: next(s['_id'] for s in PL['sounds'] if s['name'].startswith(track + ' — ')) for n, track in
-              [('F1', 'Guzheng City'), ('F2', 'Guzheng City'), ('F3', 'Decline'), ('F4', 'Eastminster'), ('S1', 'Asian Drums'), ('S2', 'Eastminster')]})
-for sc_ in SC:
+              [('F1', 'Guzheng City'), ('F2', 'Guzheng City'), ('F3', 'Decline'), ('F4', 'Eastminster'), ('F6', 'Eastminster'), ('S1', 'Asian Drums'), ('S2', 'Eastminster')]})
+for sc_ in SC + [RACE]:
     sc_['playlist'] = PL['_id']; sc_['playlistSound'] = SOUND[sc_['name'].split(' · ')[0]]
 # Hotbar macros: one click opens an HO portrait full-screen for the GM and pushes it to every player (the TV).
 def portrait_macro(key, img, title):
@@ -817,6 +839,31 @@ MACROS = [portrait_macro('pc1', 'pc_wanderer.webp', '肖像 陆青崖 Lu Bluecli
           portrait_macro('pc2', 'pc_merchant.webp', '肖像 沈怀珠 Shen Pearl · HO2 The Merchant Heir'),
           portrait_macro('pc3', 'pc_official.webp', '肖像 谢云骧 Xie Cloudmane · HO3 The Commissioner'),
           portrait_macro('ling_xuchun', 'ling_xuchun.webp', 'Portrait: Ling Xuchun 凌序春 · HO4 The Rogue')]
+def race_macro(key, name):
+    guard = ('if (!game.user.isGM) return;\n'
+             'const scene = canvas.scene;\n'
+             f'if (scene?.id !== "{RACE["_id"]}") return ui.notifications.warn("Open the Wineshop Rooftop Race first.");\n'
+             f'const stop = tile => tile.flags["{MOD}"]?.raceStop;\n'
+             'const route = scene.tiles.filter(tile => Number.isInteger(stop(tile)));\n')
+    command = {
+        'next': ('const last = Math.max(1, ...route.filter(tile => !tile.hidden).map(stop));\n'
+                 'const next = route.find(tile => stop(tile) === last + 1 && tile.hidden);\n'
+                 'if (!next) return ui.notifications.info("The last race stop is already visible.");\n'
+                 'await next.update({hidden: false});\n'
+                 'ui.notifications.info(`Revealed race stop ${stop(next)}.`);'),
+        'all': ('const updates = route.filter(tile => tile.hidden).map(tile => ({_id: tile.id, hidden: false}));\n'
+                'if (updates.length) await scene.updateEmbeddedDocuments("Tile", updates);\n'
+                'ui.notifications.info("The whole race route is visible.");'),
+        'reset': ('const updates = route.filter(tile => !tile.hidden).map(tile => ({_id: tile.id, hidden: true}));\n'
+                  'if (updates.length) await scene.updateEmbeddedDocuments("Tile", updates);\n'
+                  'ui.notifications.info("Only race stop 1 is visible. Return both tokens to the start.");'),
+    }
+    return {'_id': rid(f'macro:{WR.KEY}:{key}'), 'name': name, 'type': 'script', 'author': None,
+            'img': 'icons/svg/eye.svg', 'scope': 'global', 'command': guard + command[key],
+            'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {}}
+
+
+MACROS.extend(race_macro(key, name) for key, name in WR.MACROS.items())
 SFX_FILES = [('slash', '斩 Slash — the father\'s head (HO2 intro)', '54427377-sword-slash-476148.mp3', False),
              ('arrow', '箭 Arrows — the volley from the bank (Night Crossing)', 'dennish18-arrow-146420.mp3', False),
              ('battle', '战 Battle — sword on sword, loop (fights)', 'freesound_community-sword-against-sword-6341.mp3', True)]
@@ -827,6 +874,8 @@ SFX = {'_id': rid('playlist:sfx'), 'name': '音效 Sound effects', 'description'
 # and give the navigation bar the same order.
 FOLD['f_scene']['sorting'] = 'm'
 for i_, sc_ in enumerate(SC): sc_['sort'] = sc_['navOrder'] = (i_ + 1) * 100000
+RACE['sort'] = RACE['navOrder'] = WINESHOP['sort'] + 50000
+SC.insert(SC.index(WINESHOP) + 1, RACE)
 # Each scene points at the GM journal page (and heading) that runs it: scene number -> (journal, page, heading text).
 # `journal`/`journalEntryPage` feed Foundry's own "Scene Notes" entry in the scene's right-click menu; the flag adds the heading
 # for the "Open this scene's journal" macro (scripts/update.mjs).
@@ -849,6 +898,7 @@ SCENE_PAGE = {
     'F3': (CAMP_, '前街 Front Street', 'The pharmacy'),
     'F4': (CAMP_, '前街 Front Street', 'The Wineshop (hidden; no round)'),
     'F5': (CHASE_JOURNAL, CHASE_HEADING, CHASE_HEADING),
+    'F6': (WR.JOURNAL, WR.HEADING, WR.HEADING),
     'R1': (CAMP_, '汉江沿岸 Riverbank', "East dock: the fishermen's huts"), 'R2': (CAMP_, '汉江沿岸 Riverbank', 'The reeds: forcing the crossing'),
     'M1': (CAMP_, '衙署 Magistracy quarter', "Prefect Xu's mansion"),
     'M2': (CAMP_, '衙署 Magistracy quarter', 'The School and the Library'),
@@ -869,7 +919,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.30', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.31', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

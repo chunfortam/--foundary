@@ -36,6 +36,7 @@ Ling uses the book's characteristics, Luck 65, and five skill ratings (p. 53). H
 - Back Street scenes B1–B3 add the Guildhall 会馆, burning house 失火民宅, and Seven Treasures jeweller 七宝行 (`assets/maps/guildhall, burning, treasures.webp`, all 1536×1024 / 64 px grid, our own renders), with the old woman, manager and assistant actors.
 - Street Crossing scene S1 is General Niu’s 15 January rescue (book p.28); scene 6 remains the 12 January crossing. S1 links to the rescue journal heading and stages three horse-drawn cage carts, nine anonymous prisoner markers, Niu and the rescuers, the rolled escort, and a hidden reinforcement group marker. Read the scene description for how to conceal Niu’s cart. The cleared map, new token art, exact positions and bystander count are table staging, not book details.
 - Before playing S1, open **S2 · General Niu’s rescue: Planning map** in Scenes. It shows the Gaol → Front Street → Street Crossing procession, the three carts, and possible getaway routes. Once the party knows the Wineshop, show the sketch to plan together, then switch to S1 for the action. S2’s Scene Notes cite the book and distinguish its landmarks from the invented route details.
+- Next to **F4 · The Wineshop**, open **F6 · Wineshop Rooftop Race 酒肆轻功赛** for the optional Lu Bluecliff (HO1) vs. Ling Xuchun (HO4) lightness contest. Both racers start at 1. Right-click F6 and open **Scene Notes** for the invented race rules and the Keeper macros to reveal the next stop, reveal all stops, or reset to 1. Use a player login on the table TV so unrevealed stops stay hidden.
 - Front Street scenes F1–F4 add the book stalls, Wang Wu's Restaurant, the Lings' house and the hidden Wineshop (`assets/maps/stalls, wangwu, lings, wineshop.webp`, all 1536×1024 / 64 px grid, our own renders), with GM journal links and existing music tracks.
 - People links: the journal "主持人 · GM: People 人物卡" has one page per NPC (the dossier blocks). Every NPC name in the GM journals is a link to that page; hovering shows one line on who they are. Names and aliases are in `campaign.ALIASES`; a bare "Fan", "Wang", "Ling" or "Song" is not linked because it is ambiguous. Player journals are not linked.
 - Scene journals: every scene is linked to the GM journal page that runs it (`SCENE_PAGE` in `build/build.py`). The macro "本场景笔记 Open this scene's journal" (`game.gongruo.sceneJournal()`) opens that page at the right heading for the scene on screen; Foundry's own right-click → Scene Notes on a scene opens the same page at its top.
@@ -62,5 +63,7 @@ Edit `build/content.py` (text) or `build/build.py` (actors/scenes), then from th
 python3 build/build.py
 ```
 Requires Python 3 with Pillow. This regenerates `adventure.json` and `module.json`.
+
+To repaint the rooftop race map and its reveal tiles, run `python3 build/paint_wineshop_race.py` (DejaVu Serif and Noto Sans CJK; pass `--cjk-font` if installed elsewhere). Add `--previews <directory>` to export starting and all-stops PNGs.
 
 Printables: `python3 build/print_sheets.py` and `python3 build/print_gm.py` (need Chrome/Chromium and the Noto CJK fonts) regenerate `print/character-sheets.pdf` and `print/gm-pack.pdf`.
