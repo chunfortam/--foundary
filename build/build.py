@@ -370,6 +370,7 @@ for k in ACT:
     if ACT[k]['folder'] is None: ACT[k]['folder'] = FOLD['f_npc']['_id']
 CHASE_JOURNAL = 'GM: The Autumn Chase 秋筠'
 CHASE_HEADING = 'From the theatre to the reeds'
+IDNAME[WR.HEADING] = 'The lightness contest'
 NIU_PLAN_JOURNAL = 'GM: General Niu’s rescue 牛富'
 NIU_PLAN_HEADING = 'Planning the rescue'
 NIU_RESCUE_KEY = 'crossing:niu-rescue'
@@ -400,6 +401,18 @@ for j_ in JR:
 LEVEL = 'defaultLevel0000'  # Foundry 14 scene level; v12/13 strip the unknown fields and use `background` instead
 def level(name, img_src):
     return {'_id': LEVEL, 'name': name, 'background': {'src': img_src}, 'elevation': {'bottom': 0, 'top': None}, 'sort': 0, 'flags': {}}
+
+
+def chase_overlay(key, art, bounds, order, flags):
+    left, top, right, bottom = bounds
+    return {
+        '_id': rid(f'tile:{key}'),
+        # Foundry v14 defaults to a centered tile anchor; these crops use their top-left corner.
+        'texture': {'src': f'modules/{MOD}/assets/maps/{art}', 'anchorX': 0, 'anchorY': 0},
+        'x': left, 'y': top, 'width': right - left, 'height': bottom - top,
+        'hidden': True, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': order, 'rotation': 0, 'alpha': 1,
+        'flags': {MOD: flags},
+    }
 # gx, gy are canvas squares: Foundry pads the scene by `padding` (10%) rounded up to whole squares, so the map's top-left corner
 # is at ceil(0.1*w/G), ceil(0.1*h/G) = (3, 2) squares on the 3072x2048/128 maps and (4, 3) on the 2304x1536/64 river map.
 def tok(a, gx, gy, G, tid, hidden=False, name=None, w=1, h=1, texture=None):
@@ -643,15 +656,8 @@ RACE['padding'] = 0
 RACE['grid']['type'] = 0
 for token, (x, y) in zip(RACE['tokens'], WR.slots(1)):
     token.update(x=x, y=y, displayName=30, displayBars=0)
-for number in range(2, len(WR.STOPS) + 1):
-    left, top, right, bottom = WR.overlay_bounds(number)
-    RACE['tiles'].append({
-        '_id': rid(f'tile:{WR.KEY}:{number}'),
-        'texture': {'src': f'modules/{MOD}/assets/maps/{WR.overlay_art(number)}', 'anchorX': 0, 'anchorY': 0},
-        'x': left, 'y': top, 'width': right - left, 'height': bottom - top,
-        'hidden': True, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': number, 'rotation': 0, 'alpha': 1,
-        'flags': {MOD: {'raceStop': number}},
-    })
+RACE['tiles'] = [chase_overlay(f'{WR.KEY}:{number}', WR.overlay_art(number), WR.overlay_bounds(number),
+                               number, {'chaseStop': number}) for number in WR.REVEAL_WINDOWS]
 # ---------------- Street Crossing, 15 January ----------------
 NIU_RESCUE = 'S1 · 街口 The Street Crossing (15 January: Niu’s cage carts)'
 IDNAME.update({NIU_RESCUE: NIU_RESCUE_KEY,
@@ -730,15 +736,8 @@ for token in CHASE['tokens']:
 CHASE_OVERLAYS = [(str(stop), AC.reveal_art(stop), AC.reveal_bounds(stop), {'chaseStop': stop})
                   for stop in AC.REVEAL_WINDOWS]
 CHASE_OVERLAYS.append(('shortcut', AC.SHORTCUT_ART, AC.pixel_bounds(AC.SHORTCUT_WINDOW), {'chaseShortcut': True}))
-for order, (key, art, (left, top, right, bottom), flags) in enumerate(CHASE_OVERLAYS, 6):
-    CHASE['tiles'].append({
-        '_id': rid(f'tile:front:autumn-chase:{key}'),
-        # The crop coordinates describe the top-left corner; Foundry v14 defaults to a centered tile anchor.
-        'texture': {'src': f'modules/{MOD}/assets/maps/{art}', 'anchorX': 0, 'anchorY': 0},
-        'x': left, 'y': top, 'width': right - left, 'height': bottom - top,
-        'hidden': True, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': order, 'rotation': 0, 'alpha': 1,
-        'flags': {MOD: flags},
-    })
+CHASE['tiles'] = [chase_overlay(f'front:autumn-chase:{key}', art, bounds, order, flags)
+                  for order, (key, art, bounds, flags) in enumerate(CHASE_OVERLAYS, 6)]
 SC.append(CHASE)
 NIU_PLAN = 'S2 · General Niu’s rescue: Planning map 救援牛富'
 IDNAME[NIU_PLAN] = 'crossing:niu-planning'
@@ -781,55 +780,82 @@ PLACES_MACRO = {'_id': rid('macro:town-places'), 'name': '城图 Town map: place
                 'command': 'game.gongruo.places();', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {}}
 NOTES_MACRO = {'_id': rid('macro:scene-journal'), 'name': "本场景笔记 Open this scene's journal", 'type': 'script', 'author': None, 'img': 'icons/svg/book.svg', 'scope': 'global',
                'command': 'game.gongruo.sceneJournal();', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {}}
-CHASE_MACRO_GUARD = ('if (!game.user.isGM) return;\n'
-                     'const scene = canvas.scene;\n'
-                     f'if (scene?.id !== "{CHASE["_id"]}") return ui.notifications.warn("Open the Autumn Chase scene first.");\n')
+def chase_guard(scene, warning):
+    return ('if (!game.user.isGM) return;\n'
+            'const scene = canvas.scene;\n'
+            f'if (scene?.id !== "{scene["_id"]}") return ui.notifications.warn("{warning}");\n')
+
+
+def chase_next(manage, kind):
+    return (f'const stop = tile => tile.flags["{MOD}"]?.chaseStop;\n'
+            'const stops = scene.tiles.filter(tile => Number.isInteger(stop(tile))).sort((a, b) => stop(a) - stop(b));\n'
+            'const highest = stops.reduce((highest, tile) => tile.hidden ? highest : stop(tile), 0);\n'
+            'const next = stops.find(tile => tile.hidden && stop(tile) > highest);\n'
+            f'if (!next) return ui.notifications.info("No later {kind} stop to reveal. Use {manage} to show an earlier stop.");\n'
+            'await next.update({hidden: false});\n'
+            f'ui.notifications.info(`Revealed {kind} stop ${{stop(next)}}.`);')
+
+
+def reveal_chase_route(empty, message, shortcut=False):
+    route = 'flags?.chaseStop || flags?.chaseShortcut' if shortcut else 'flags?.chaseStop'
+    return (f'const isRoute = tile => {{ const flags = tile.flags["{MOD}"]; return {route}; }};\n'
+            'const updates = scene.tiles.filter(tile => tile.hidden && isRoute(tile)).map(tile => ({_id: tile.id, hidden: false}));\n'
+            f'if (!updates.length) return ui.notifications.info("{empty}");\n'
+            'await scene.updateEmbeddedDocuments("Tile", updates);\n'
+            f'ui.notifications.info("{message}");')
+
+
+CHASE_MACRO_GUARD = chase_guard(CHASE, 'Open the Autumn Chase scene first.')
 CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:reveal'), 'name': AC.REVEAL_MACRO, 'type': 'script', 'author': None,
                'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
-               'command': CHASE_MACRO_GUARD + (
-                   f'const stop = tile => tile.flags["{MOD}"]?.chaseStop;\n'
-                   'const stops = scene.tiles.filter(tile => Number.isInteger(stop(tile))).sort((a, b) => stop(a) - stop(b));\n'
-                   'const highest = stops.reduce((highest, tile) => tile.hidden ? highest : stop(tile), 0);\n'
-                   'const next = stops.find(tile => tile.hidden && stop(tile) > highest);\n'
-                   f'if (!next) return ui.notifications.info("No later chase stop to reveal. Use {AC.MANAGE_MACRO} to show an earlier stop.");\n'
-                   'await next.update({hidden: false});\n'
-                   'ui.notifications.info(`Revealed chase stop ${stop(next)}.`);')}
+               'command': CHASE_MACRO_GUARD + chase_next(AC.MANAGE_MACRO, 'chase')}
 WHOLE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:whole-route'), 'name': AC.WHOLE_ROUTE_MACRO, 'type': 'script', 'author': None,
                     'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
-                    'command': CHASE_MACRO_GUARD + (
-                        f'const isRoute = tile => {{ const flags = tile.flags["{MOD}"]; return flags?.chaseStop || flags?.chaseShortcut; }};\n'
-                        'const updates = scene.tiles.filter(tile => tile.hidden && isRoute(tile)).map(tile => ({_id: tile.id, hidden: false}));\n'
-                        'if (!updates.length) return ui.notifications.info("The whole chase route is already visible.");\n'
-                        'await scene.updateEmbeddedDocuments("Tile", updates);\n'
-                        'ui.notifications.info("Revealed the remaining chase stops and the street shortcut.");')}
-CHASE_ROUTE_TILES = (
-    f'const routeKey = tile => {{ const flags = tile.flags["{MOD}"]; return flags?.chaseStop || (flags?.chaseShortcut ? "shortcut" : null); }};\n'
-    'const route = scene.tiles.filter(tile => routeKey(tile));\n'
-    'const hideAll = async () => {\n'
-    '  const updates = route.filter(tile => !tile.hidden).map(tile => ({_id: tile.id, hidden: true}));\n'
-    '  if (updates.length) await scene.updateEmbeddedDocuments("Tile", updates);\n'
-    '};\n'
-)
+                    'command': CHASE_MACRO_GUARD + reveal_chase_route(
+                        'The whole chase route is already visible.',
+                        'Revealed the remaining chase stops and the street shortcut.', shortcut=True)}
+
+
+def chase_route_tiles(shortcut=False):
+    key = 'flags?.chaseStop || (flags?.chaseShortcut ? "shortcut" : null)' if shortcut else 'flags?.chaseStop'
+    return (
+        f'const routeKey = tile => {{ const flags = tile.flags["{MOD}"]; return {key}; }};\n'
+        'const route = scene.tiles.filter(tile => routeKey(tile));\n'
+        'const hideAll = async () => {\n'
+        '  const updates = route.filter(tile => !tile.hidden).map(tile => ({_id: tile.id, hidden: true}));\n'
+        '  if (updates.length) await scene.updateEmbeddedDocuments("Tile", updates);\n'
+        '};\n'
+    )
+
+
+def manage_chase_stops(title, names, message):
+    return (
+        f'const names = {json.dumps(names)};\n'
+        'const buttons = Object.entries(names).flatMap(([key, name]) => {\n'
+        '  const tile = route.find(tile => String(routeKey(tile)) === key);\n'
+        '  if (!tile) return [];\n'
+        '  const hidden = !tile.hidden;\n'
+        '  const label = (hidden ? "Hide " : "Reveal ") + (key === "shortcut" ? name : key + " · " + name);\n'
+        '  return [{action: tile.id, label, callback: () => {\n'
+        '    if (canvas.scene === scene) return tile.update({hidden});\n'
+        '  }}];\n'
+        '});\n'
+        'buttons.push({action: "hide-all", label: "Hide all", callback: () => {\n'
+        '  if (canvas.scene === scene) return hideAll();\n'
+        '}});\n'
+        'await foundry.applications.api.DialogV2.wait({\n'
+        f'  window: {{title: "{title}"}}, rejectClose: false, buttons,\n'
+        f'  content: "<p>{message}</p>"\n'
+        '});'
+    )
+
+
+CHASE_ROUTE_TILES = chase_route_tiles(shortcut=True)
 MANAGE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:manage'), 'name': AC.MANAGE_MACRO, 'type': 'script', 'author': None,
                      'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
-                     'command': CHASE_MACRO_GUARD + CHASE_ROUTE_TILES + (
-                         f'const names = {json.dumps({stop: AC.TRACK[stop - 1][0] for stop in AC.REVEAL_WINDOWS} | {"shortcut": "Street shortcut"})};\n'
-                         'const buttons = Object.entries(names).flatMap(([key, name]) => {\n'
-                         '  const tile = route.find(tile => String(routeKey(tile)) === key);\n'
-                         '  if (!tile) return [];\n'
-                         '  const hidden = !tile.hidden;\n'
-                         '  const label = (hidden ? "Hide " : "Reveal ") + (key === "shortcut" ? name : key + " · " + name);\n'
-                         '  return [{action: tile.id, label, callback: () => {\n'
-                         '    if (canvas.scene === scene) return tile.update({hidden});\n'
-                         '  }}];\n'
-                         '});\n'
-                         'buttons.push({action: "hide-all", label: "Hide all", callback: () => {\n'
-                         '  if (canvas.scene === scene) return hideAll();\n'
-                         '}});\n'
-                         'await foundry.applications.api.DialogV2.wait({\n'
-                         '  window: {title: "Show or Hide Chase Stops"}, rejectClose: false, buttons,\n'
-                         '  content: "<p>Choose a stop or shortcut to show or hide on the player map.</p>"\n'
-                         '});')}
+                     'command': CHASE_MACRO_GUARD + CHASE_ROUTE_TILES + manage_chase_stops(
+                         AC.MANAGE_MACRO, {stop: AC.TRACK[stop - 1][0] for stop in AC.REVEAL_WINDOWS} | {'shortcut': 'Street shortcut'},
+                         'Choose a stop or shortcut to show or hide on the player map.')}
 HIDE_CHASE_MACRO = {'_id': rid('macro:front:autumn-chase:hide'), 'name': AC.HIDE_MACRO, 'type': 'script', 'author': None,
                    'img': 'icons/svg/eye.svg', 'scope': 'global', 'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
                    'command': CHASE_MACRO_GUARD + CHASE_ROUTE_TILES + (
@@ -840,23 +866,16 @@ MACROS = [portrait_macro('pc1', 'pc_wanderer.webp', '肖像 陆青崖 Lu Bluecli
           portrait_macro('pc3', 'pc_official.webp', '肖像 谢云骧 Xie Cloudmane · HO3 The Commissioner'),
           portrait_macro('ling_xuchun', 'ling_xuchun.webp', 'Portrait: Ling Xuchun 凌序春 · HO4 The Rogue')]
 def race_macro(key, name):
-    guard = ('if (!game.user.isGM) return;\n'
-             'const scene = canvas.scene;\n'
-             f'if (scene?.id !== "{RACE["_id"]}") return ui.notifications.warn("Open the Wineshop Rooftop Race first.");\n'
-             f'const stop = tile => tile.flags["{MOD}"]?.raceStop;\n'
-             'const route = scene.tiles.filter(tile => Number.isInteger(stop(tile)));\n')
+    guard = chase_guard(RACE, 'Open the Wineshop Rooftop Race first.')
     command = {
-        'next': ('const last = Math.max(1, ...route.filter(tile => !tile.hidden).map(stop));\n'
-                 'const next = route.find(tile => stop(tile) === last + 1 && tile.hidden);\n'
-                 'if (!next) return ui.notifications.info("The last race stop is already visible.");\n'
-                 'await next.update({hidden: false});\n'
-                 'ui.notifications.info(`Revealed race stop ${stop(next)}.`);'),
-        'all': ('const updates = route.filter(tile => tile.hidden).map(tile => ({_id: tile.id, hidden: false}));\n'
-                'if (updates.length) await scene.updateEmbeddedDocuments("Tile", updates);\n'
-                'ui.notifications.info("The whole race route is visible.");'),
-        'reset': ('const updates = route.filter(tile => !tile.hidden).map(tile => ({_id: tile.id, hidden: true}));\n'
-                  'if (updates.length) await scene.updateEmbeddedDocuments("Tile", updates);\n'
-                  'ui.notifications.info("Only race stop 1 is visible. Return both tokens to the start.");'),
+        'next': chase_next(WR.MACROS['manage'], 'race'),
+        'all': reveal_chase_route('The whole race route is already visible.', 'Revealed the remaining race stops.'),
+        'manage': chase_route_tiles() + manage_chase_stops(
+            WR.MACROS['manage'], {stop: WR.TRACK[stop - 1][0] for stop in WR.REVEAL_WINDOWS},
+            'Choose a race stop to show or hide on the player map.'),
+        'reset': chase_route_tiles() + (
+            'await hideAll();\n'
+            'ui.notifications.info("Race stops 4–6 are covered again.");'),
     }
     return {'_id': rid(f'macro:{WR.KEY}:{key}'), 'name': name, 'type': 'script', 'author': None,
             'img': 'icons/svg/eye.svg', 'scope': 'global', 'command': guard + command[key],
