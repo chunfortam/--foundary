@@ -18862,6 +18862,35 @@
    "sort": 0
   },
   {
+   "_id": "URqa6ZTiKJqsDn33",
+   "name": "GM: Wineshop Rooftop Race 酒肆轻功赛",
+   "folder": "rFfDIOSD8bXFxuNh",
+   "ownership": {
+    "default": 0
+   },
+   "pages": [
+    {
+     "_id": "4uVUXoU11tFz5qXk",
+     "name": "From the Wineshop to the red pennant",
+     "type": "text",
+     "title": {
+      "show": false,
+      "level": 1
+     },
+     "text": {
+      "format": 1,
+      "content": "<h2>From the Wineshop to the red pennant <span class=\"zh-tag\">轻功赛</span></h2><p><strong>From the scenario:</strong> The Wineshop 酒肆 is a hidden, no-round stop off Front Street 前街, with black-glazed jars under red cloth. Lightness 轻功 uses Climb 攀爬 and Jump 跳跃. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.k3hgpxgZ2HYWzh14\" data-id=\"k3hgpxgZ2HYWzh14\" data-type=\"JournalEntryPage\" data-tooltip=\"A huge, cheerful monk who drinks all day at the wine shop. His body is as hard as iron.\">Huaide</a>’s <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.k3hgpxgZ2HYWzh14\" data-id=\"k3hgpxgZ2HYWzh14\" data-type=\"JournalEntryPage\" data-tooltip=\"A huge, cheerful monk who drinks all day at the wine shop. His body is as hard as iron.\">怀德</a> drinking challenge is separate and unchanged.</p><p><strong>Invented for this table:</strong> This friendly match, the rooftop course, and the use of the <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> Chase procedure here are optional table additions, not a contest from the scenario.</p><p><strong>Start:</strong> Once the party knows the Wineshop, switch here for the showcase. Lu Bluecliff 陆青崖 (HO1) and <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.kM5IhXj3tF1ZSG8S\" data-id=\"kM5IhXj3tF1ZSG8S\" data-type=\"JournalEntryPage\" data-tooltip=\"A 19-year-old swordswoman in red, quick to anger.\">Ling Xuchun 凌序春</a> (HO4) both begin at <strong>1</strong>. Each player rolls from their existing sheet. Keep spectators in the Wineshop.</p><p><strong>Reveal the route:</strong> Stops 4–6 and their incoming paths start hidden. Run @UUID[Macro.LmLaOwA7daWqFHVc]{Reveal Next Race Stop} as anyone first reaches each hidden stop. Use @UUID[Macro.CXWJ0RQcOlRWW94i]{Show or Hide Race Stops} to select a stop, @UUID[Macro.74Xb1PGDheSZnQ3T]{Reveal Whole Race Route} to show the route all at once, or @UUID[Macro.6NZJkYNVcfbBQ0ud]{Reset Race Route} to cover 4–6 again without moving tokens. Use a player login on the table TV so unrevealed stops stay hidden.</p><p><strong>Speed check:</strong> Each runner rolls CON once. Failure: MOV −1; Regular or Hard success: no change; Extreme or Critical success: MOV +1. Use adjusted MOV for this chase only. Keep both racers in the fixed starting positions.</p><p><strong>Rounds:</strong> Take turns in descending DEX order. Each runner gets <strong>1 + (their adjusted MOV − the slowest runner’s adjusted MOV)</strong> movement actions per round. Every location costs 1 move to enter; the map marks which entries also require a roll. Spend one or two extra actions for one or two bonus dice on a cautious hazard check. For equal DEX, higher adjusted MOV goes first; if still tied, randomly set the order once.</p><p><strong>Hazards:</strong> Check the roll as each runner enters a marked location. On failure, they get through but lose 1D3 movement actions (carry any deficit into later rounds). A slip costs time, not HP; the racers can scramble back up. No pushed rolls.</p><ol><li><strong>Wineshop start (酒肆起点):</strong> 1 move, no roll.</li><li><strong>Wine jars (酒瓮):</strong> 1 move plus roll — Jump.</li><li><strong>Loading beam (横梁):</strong> 1 move plus roll — Climb.</li><li><strong>Alley gap (窄巷):</strong> 1 move plus roll — Jump.</li><li><strong>Tiled ridge (瓦脊):</strong> 1 move plus roll — Climb.</li><li><strong>Red pennant (红旗):</strong> 1 move plus roll — Jump.</li></ol><p><strong>End:</strong> A successful Jump at 6 lets the racer touch the pennant immediately. On a failed Jump, put their token at 6 to mark the landing below the pennant, but end their turn without finishing. Starting on their next turn, pay the usual 1D3 movement-action penalty, carrying any deficit as usual. Once paid, they touch the pennant without another roll. The first to touch it wins. The match costs no action round and awards no clue or mechanical prize.</p><p>@UUID[Scene.v9FdWlgx7o4kv2Eh]{Return to F4: The Wineshop 酒肆}</p>"
+     },
+     "ownership": {
+      "default": -1
+     },
+     "sort": 0
+    }
+   ],
+   "flags": {},
+   "sort": 0
+  },
+  {
    "_id": "EXjALCe12pcGQx5D",
    "name": "主持人 · GM: People 人物卡",
    "folder": "rFfDIOSD8bXFxuNh",
@@ -29455,6 +29484,210 @@
    "journalEntryPage": "H9X8rF5SGazT0nIG"
   },
   {
+   "_id": "aqwrevFceRlMnAlp",
+   "name": "F6 · Wineshop Rooftop Race 酒肆轻功赛",
+   "folder": "A5vdDtxm7pu1YoMV",
+   "background": {
+    "src": "modules/gongruo-session0/assets/maps/wineshop_race.webp"
+   },
+   "levels": [
+    {
+     "_id": "defaultLevel0000",
+     "name": "F6 · Wineshop Rooftop Race 酒肆轻功赛",
+     "background": {
+      "src": "modules/gongruo-session0/assets/maps/wineshop_race.webp"
+     },
+     "elevation": {
+      "bottom": 0,
+      "top": null
+     },
+     "sort": 0,
+     "flags": {}
+    }
+   ],
+   "initialLevel": "defaultLevel0000",
+   "width": 2940,
+   "height": 1755,
+   "padding": 0,
+   "navigation": true,
+   "active": false,
+   "grid": {
+    "type": 0,
+    "size": 66,
+    "style": "solidLines",
+    "thickness": 1,
+    "color": "#000000",
+    "alpha": 0.08,
+    "distance": 1.5,
+    "units": "m"
+   },
+   "tokenVision": false,
+   "fog": {
+    "exploration": false
+   },
+   "weather": "",
+   "environment": {
+    "darknessLevel": 0.0,
+    "globalLight": {
+     "enabled": true
+    }
+   },
+   "tokens": [
+    {
+     "_id": "gOwAf3Dcs2bzfxyF",
+     "name": "陆青崖 Lu Bluecliff",
+     "actorId": "P3bXoyW19h7TmI25",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/pc_wanderer.webp"
+     },
+     "x": 288,
+     "y": 855,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 0,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "hx26ddy7zpiyPWPt",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 364,
+     "y": 855,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 0,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    }
+   ],
+   "walls": [],
+   "lights": [],
+   "notes": [],
+   "drawings": [],
+   "sounds": [],
+   "templates": [],
+   "tiles": [
+    {
+     "_id": "UqCIQF0sjkAbIgYC",
+     "texture": {
+      "src": "modules/gongruo-session0/assets/maps/wineshop_race_stop_4.webp",
+      "anchorX": 0,
+      "anchorY": 0
+     },
+     "x": 624,
+     "y": 561,
+     "width": 444,
+     "height": 354,
+     "hidden": true,
+     "locked": true,
+     "level": "defaultLevel0000",
+     "elevation": 0,
+     "sort": 4,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {
+      "gongruo-session0": {
+       "chaseStop": 4
+      }
+     }
+    },
+    {
+     "_id": "2tWDONkAAJYBjEpP",
+     "texture": {
+      "src": "modules/gongruo-session0/assets/maps/wineshop_race_stop_5.webp",
+      "anchorX": 0,
+      "anchorY": 0
+     },
+     "x": 855,
+     "y": 426,
+     "width": 480,
+     "height": 339,
+     "hidden": true,
+     "locked": true,
+     "level": "defaultLevel0000",
+     "elevation": 0,
+     "sort": 5,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {
+      "gongruo-session0": {
+       "chaseStop": 5
+      }
+     }
+    },
+    {
+     "_id": "a7d4WtctF25Ha5Pq",
+     "texture": {
+      "src": "modules/gongruo-session0/assets/maps/wineshop_race_stop_6.webp",
+      "anchorX": 0,
+      "anchorY": 0
+     },
+     "x": 1104,
+     "y": 357,
+     "width": 618,
+     "height": 333,
+     "hidden": true,
+     "locked": true,
+     "level": "defaultLevel0000",
+     "elevation": 0,
+     "sort": 6,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {
+      "gongruo-session0": {
+       "chaseStop": 6
+      }
+     }
+    }
+   ],
+   "regions": [],
+   "flags": {
+    "gongruo-session0": {
+     "journal": "URqa6ZTiKJqsDn33",
+     "page": "4uVUXoU11tFz5qXk",
+     "heading": "From the Wineshop to the red pennant"
+    }
+   },
+   "sort": 3350000,
+   "initial": null,
+   "description": "<p>Optional lightness contest 轻功赛: HO1 and HO4 start at 1. See Scene Notes for the race rules.</p>",
+   "playlist": "YpCxBKaF2V5yJedP",
+   "playlistSound": "Xo5ASuaOfkFZVpyC",
+   "navOrder": 3350000,
+   "journal": "URqa6ZTiKJqsDn33",
+   "journalEntryPage": "4uVUXoU11tFz5qXk"
+  },
+  {
    "_id": "V1ABzvNY8FCgL3hr",
    "name": "S1 · 街口 The Street Crossing (15 January: Niu’s cage carts)",
    "folder": "A5vdDtxm7pu1YoMV",
@@ -31356,6 +31589,66 @@
    "img": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp",
    "scope": "global",
    "command": "const src = \"modules/gongruo-session0/assets/portraits/ling_xuchun.webp\", title = \"Portrait: Ling Xuchun 凌序春 · HO4 The Rogue\";\nconst IP = foundry.applications?.apps?.ImagePopout;\nconst ip = IP ? new IP({src, window: {title}, showTitle: true}) : new ImagePopout(src, {title, shareable: true});  // v13+ / v12\nip.render(true); ip.shareImage();",
+   "folder": null,
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "flags": {}
+  },
+  {
+   "_id": "LmLaOwA7daWqFHVc",
+   "name": "Reveal Next Race Stop",
+   "type": "script",
+   "author": null,
+   "img": "icons/svg/eye.svg",
+   "scope": "global",
+   "command": "if (!game.user.isGM) return;\nconst scene = canvas.scene;\nif (scene?.id !== \"aqwrevFceRlMnAlp\") return ui.notifications.warn(\"Open the Wineshop Rooftop Race first.\");\nconst stop = tile => tile.flags[\"gongruo-session0\"]?.chaseStop;\nconst stops = scene.tiles.filter(tile => Number.isInteger(stop(tile))).sort((a, b) => stop(a) - stop(b));\nconst highest = stops.reduce((highest, tile) => tile.hidden ? highest : stop(tile), 0);\nconst next = stops.find(tile => tile.hidden && stop(tile) > highest);\nif (!next) return ui.notifications.info(\"No later race stop to reveal. Use Show or Hide Race Stops to show an earlier stop.\");\nawait next.update({hidden: false});\nui.notifications.info(`Revealed race stop ${stop(next)}.`);",
+   "folder": null,
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "flags": {}
+  },
+  {
+   "_id": "74Xb1PGDheSZnQ3T",
+   "name": "Reveal Whole Race Route",
+   "type": "script",
+   "author": null,
+   "img": "icons/svg/eye.svg",
+   "scope": "global",
+   "command": "if (!game.user.isGM) return;\nconst scene = canvas.scene;\nif (scene?.id !== \"aqwrevFceRlMnAlp\") return ui.notifications.warn(\"Open the Wineshop Rooftop Race first.\");\nconst isRoute = tile => { const flags = tile.flags[\"gongruo-session0\"]; return flags?.chaseStop; };\nconst updates = scene.tiles.filter(tile => tile.hidden && isRoute(tile)).map(tile => ({_id: tile.id, hidden: false}));\nif (!updates.length) return ui.notifications.info(\"The whole race route is already visible.\");\nawait scene.updateEmbeddedDocuments(\"Tile\", updates);\nui.notifications.info(\"Revealed the remaining race stops.\");",
+   "folder": null,
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "flags": {}
+  },
+  {
+   "_id": "CXWJ0RQcOlRWW94i",
+   "name": "Show or Hide Race Stops",
+   "type": "script",
+   "author": null,
+   "img": "icons/svg/eye.svg",
+   "scope": "global",
+   "command": "if (!game.user.isGM) return;\nconst scene = canvas.scene;\nif (scene?.id !== \"aqwrevFceRlMnAlp\") return ui.notifications.warn(\"Open the Wineshop Rooftop Race first.\");\nconst routeKey = tile => { const flags = tile.flags[\"gongruo-session0\"]; return flags?.chaseStop; };\nconst route = scene.tiles.filter(tile => routeKey(tile));\nconst hideAll = async () => {\n  const updates = route.filter(tile => !tile.hidden).map(tile => ({_id: tile.id, hidden: true}));\n  if (updates.length) await scene.updateEmbeddedDocuments(\"Tile\", updates);\n};\nconst names = {\"4\": \"Alley gap\", \"5\": \"Tiled ridge\", \"6\": \"Red pennant\"};\nconst buttons = Object.entries(names).flatMap(([key, name]) => {\n  const tile = route.find(tile => String(routeKey(tile)) === key);\n  if (!tile) return [];\n  const hidden = !tile.hidden;\n  const label = (hidden ? \"Hide \" : \"Reveal \") + (key === \"shortcut\" ? name : key + \" · \" + name);\n  return [{action: tile.id, label, callback: () => {\n    if (canvas.scene === scene) return tile.update({hidden});\n  }}];\n});\nbuttons.push({action: \"hide-all\", label: \"Hide all\", callback: () => {\n  if (canvas.scene === scene) return hideAll();\n}});\nawait foundry.applications.api.DialogV2.wait({\n  window: {title: \"Show or Hide Race Stops\"}, rejectClose: false, buttons,\n  content: \"<p>Choose a race stop to show or hide on the player map.</p>\"\n});",
+   "folder": null,
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "flags": {}
+  },
+  {
+   "_id": "6NZJkYNVcfbBQ0ud",
+   "name": "Reset Race Route",
+   "type": "script",
+   "author": null,
+   "img": "icons/svg/eye.svg",
+   "scope": "global",
+   "command": "if (!game.user.isGM) return;\nconst scene = canvas.scene;\nif (scene?.id !== \"aqwrevFceRlMnAlp\") return ui.notifications.warn(\"Open the Wineshop Rooftop Race first.\");\nconst routeKey = tile => { const flags = tile.flags[\"gongruo-session0\"]; return flags?.chaseStop; };\nconst route = scene.tiles.filter(tile => routeKey(tile));\nconst hideAll = async () => {\n  const updates = route.filter(tile => !tile.hidden).map(tile => ({_id: tile.id, hidden: true}));\n  if (updates.length) await scene.updateEmbeddedDocuments(\"Tile\", updates);\n};\nawait hideAll();\nui.notifications.info(\"Race stops 4–6 are covered again.\");",
    "folder": null,
    "sort": 0,
    "ownership": {
