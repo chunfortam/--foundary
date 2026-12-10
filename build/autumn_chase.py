@@ -161,9 +161,10 @@ def render(output, course=None):
     gold, red, jade = '#e1bf87', '#9c382a', '#3c6157'
     cream, shadow = '#fff0cc', '#362e27'
     stops, track, stop_slots = (STOPS, TRACK, slots) if course is None else (course.STOPS, course.TRACK, course.slots)
+    reveal = REVEAL_WINDOWS if course is None else course.REVEAL_WINDOWS
     image = scenery() if course is None else scenery(*course.INSET)
     draw = ImageDraw.Draw(image)
-    layers = [Image.new('RGBA', image.size) for _ in stops]
+    layers = [Image.new('RGBA', image.size) for _ in range(max(len(stops), max(reveal, default=0)))]
     pens = [ImageDraw.Draw(layer) for layer in layers]
     serif = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
     sans = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
@@ -213,11 +214,16 @@ def render(output, course=None):
     if course is not None:
         course.decorate(pens)
 
-    positions = [pixels(pin) for pin, _, _ in stops]
-    for stop, (start, end) in enumerate(zip(positions, positions[1:]), 2):
-        draw = pens[stop - 1]
-        bends = (pixels((698, 640)), pixels((698, 678))) if course is None and stop == 8 else ()
-        points = (start, *bends, end)
+    pins = [pin for pin, _, _ in stops]
+    paths = (
+        [(stop, stop - 1, stop, ((698, 640), (698, 678)) if stop == 8 else (), red, None)
+         for stop in range(2, len(stops) + 1)]
+        if course is None else course.paths(red, jade)
+    )
+    for layer, origin, destination, bends, color, caption in paths:
+        draw = pens[layer - 1]
+        points = [pixels(point) for point in (pins[origin - 1], *bends, pins[destination - 1])]
+        end = points[-1]
         for leg, (a, b) in enumerate(zip(points, points[1:])):
             dx, dy = b[0] - a[0], b[1] - a[1]
             length = hypot(dx, dy)
@@ -227,12 +233,15 @@ def render(output, course=None):
             for offset in range(begin, finish, 31):
                 segment = tuple((a[0] + vx * t, a[1] + vy * t) for t in (offset, min(offset + 20, finish)))
                 draw.line(segment, fill=cream, width=15)
-                draw.line(segment, fill=red, width=9)
+                draw.line(segment, fill=color, width=9)
             if leg == 0:
                 angle = atan2(dy, dx)
                 tip = (a[0] + dx * .60, a[1] + dy * .60)
                 draw.polygon([tip, *[(tip[0] - 35 * cos(angle + side), tip[1] - 35 * sin(angle + side))
-                                     for side in (-.58, .58)]], fill=red, outline=cream, width=3)
+                                     for side in (-.58, .58)]], fill=color, outline=cream, width=3)
+        if caption:
+            point, text = caption
+            label(pixels(point), text, 'detail', outline=4)
 
     # Delicate ties point from each numbered pin to its nearby cartographic annotation.
     for number, ((pin, callout, _), (_, details, rolls)) in enumerate(zip(stops, track), 1):
@@ -270,7 +279,6 @@ def render(output, course=None):
         render_shortcut(output, image.size, label, cream)
 
     image = image.convert('RGBA')
-    reveal = REVEAL_WINDOWS if course is None else course.REVEAL_WINDOWS
     bounds = reveal_bounds if course is None else course.overlay_bounds
     art = reveal_art if course is None else course.overlay_art
     for stop, layer in enumerate(layers, 1):

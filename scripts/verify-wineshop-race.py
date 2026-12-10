@@ -33,7 +33,8 @@ for token, (x, y), name in zip(tokens, race.slots(1), ('Lu Bluecliff', 'Ling Xuc
     assert token['actorLink'] and not token['hidden'] and (token['x'], token['y']) == (x, y)
 
 tiles = scene['tiles']
-assert [t['flags'][module]['chaseStop'] for t in tiles] == [4, 5, 6]
+assert [t['flags'][module].get('chaseStop', 'shortcut') for t in tiles] == [4, 5, 6, 7, 8, 'shortcut']
+assert tiles[-1]['flags'][module] == {'chaseShortcut': True}
 for stop, tile in zip(race.REVEAL_WINDOWS, tiles):
     left, top, right, bottom = race.overlay_bounds(stop)
     assert 0 <= left < right <= race.WIDTH and 0 <= top < bottom <= race.HEIGHT
@@ -54,6 +55,12 @@ assert f'@UUID[Scene.{wineshop["_id"]}]' in notes
 stops = [notes.index(f'{name} ({details[0]})') for name, details, _ in race.TRACK]
 assert stops == sorted(stops)
 assert all(rule in notes for rule in (race.SPEED_CHECK, race.MOVEMENT, race.HAZARDS))
+assert {(a, b) for _, a, b, *_ in race.paths('red', 'jade')} == {
+    (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (3, 7), (7, 8), (8, 5), (3, 5),
+}
+assert all(route in notes for route in ('3 → 4 → 5', '3 → 7 → 8 → 5', '3 → 5'))
+assert 'Hard Jump. On failure, land on the awning and slide into 7 instead of 5' in notes
+assert all(trick in notes for trick in ('Rattle the jars', 'Cut in', 'Call for cheers', 'Spring off the beam'))
 finish = notes.split('<strong>End:</strong>', 1)[1].split('</p>', 1)[0]
 assert 'successful Jump at 6 lets the racer touch the pennant immediately' in finish
 assert 'end their turn without finishing' in finish
@@ -62,6 +69,7 @@ for name in race.MACROS.values():
     macro, = (m for m in adventure['macros'] if m['name'] == name)
     assert macro['ownership']['default'] == 0 and f'@UUID[Macro.{macro["_id"]}]{{{name}}}' in notes
 
-print('PASS: F6 follows F4, reuses both linked player characters, and starts with stops 4–6 hidden on anchored route tiles.')
+print('PASS: F6 follows F4, reuses both linked player characters, and starts with the fork and finish hidden on anchored route tiles.')
 print('PASS: Keeper-only notes match the numbered course, reuse the Autumn Chase movement and hazard rules, and link all four controls.')
+print('PASS: The course has three routes at the fork; Keeper notes cover shortcut failure and the four racing tricks.')
 print('PASS: A failed finish jump ends the current turn and requires the movement penalty before the racer may finish.')
