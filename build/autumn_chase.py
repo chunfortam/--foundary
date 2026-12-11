@@ -212,7 +212,7 @@ def render(output, course=None):
         draw.ellipse((px - 4, py - 8, px + 3, py - 2), fill='#493c31')
 
     if course is not None:
-        course.decorate(pens)
+        course.decorate(draw, pens)
 
     pins = [pin for pin, _, _ in stops]
     paths = (

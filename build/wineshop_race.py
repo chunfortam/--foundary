@@ -1,9 +1,18 @@
+from PIL import ImageFont
+
 from autumn_chase import HAZARDS, HEIGHT, MOVEMENT, SPEED_CHECK, TOKEN_SIZE, WIDTH, move_cost, pixel_bounds, pixels
 
 KEY = 'front:wineshop-race'
 NAME = 'F6 · Wineshop Rooftop Race 酒肆轻功赛'
 JOURNAL = 'GM: Wineshop Rooftop Race 酒肆轻功赛'
 HEADING = 'From the Wineshop to the red pennant'
+TRICKS_TITLE = 'Racing tricks 轻功技巧'
+TRICKS_REFERENCE = (
+    "Rattle the jars 惊瓮 is used from stop 2. Roll Throw against the rival's Dodge. A win makes the rival's next roll harder.",
+    'Cut in 抢道 is used when both share a stop on the roof. Roll DEX against DEX. A win makes the rival skip a turn.',
+    "Call for cheers 喝彩 is used on the detour when the rival is there too. Roll Charm against the rival's POW. A win makes the racer's own next roll easier.",
+    'Spring off the beam 借梁 is used right after a successful Climb. Roll a Hard Jump. A success moves the racer one extra stop, and a failure costs a turn.',
+)
 ART = 'wineshop_race.webp'
 TITLE = ('Wineshop Rooftop Race', 'FRONT STREET', '前街酒肆', 376, 'BLUECLIFF AND LING ON 1')
 INSET = ('wineshop.webp', (460, 512), (207, 138))
@@ -64,7 +73,29 @@ def overlay_bounds(stop):
     return pixel_bounds(REVEAL_WINDOWS[stop])
 
 
-def decorate(pens):
+def decorate(draw, pens):
+    left, top, right, bottom = 62, 1195, 1380, 1692
+    draw.rounded_rectangle((left, top, right, bottom), radius=16, fill='#362e27', outline='#e1bf87', width=4)
+    font_dir = '/usr/share/fonts/opentype/noto'
+    heading = ImageFont.truetype(f'{font_dir}/NotoSerifCJK-Bold.ttc', 45, index=2)
+    body = ImageFont.truetype(f'{font_dir}/NotoSansCJK-Regular.ttc', 34, index=2)
+    draw.text((left + 30, top + 20), TRICKS_TITLE, font=heading, fill='#e1bf87', anchor='lt')
+    y = top + 95
+    for number, reference in enumerate(TRICKS_REFERENCE, 1):
+        draw.text((left + 30, y), f'{number}.', font=body, fill='#e1bf87', anchor='lt')
+        line = ''
+        for word in reference.split():
+            candidate = f'{line} {word}' if line else word
+            if body.getlength(candidate) > right - left - 109:
+                draw.text((left + 79, y), line, font=body, fill='#fff0cc', anchor='lt')
+                y += 41
+                line = word
+            else:
+                line = candidate
+        draw.text((left + 79, y), line, font=body, fill='#fff0cc', anchor='lt')
+        y += 56
+    assert y <= bottom
+
     jars = pens[1]
     for point in ((554, 555), (559, 557), (564, 559)):
         x, y = pixels(point)
@@ -77,7 +108,30 @@ def decorate(pens):
                  fill='#913e2e', outline='#e3bf87', width=2)
 
 
-def keeper_notes(wineshop_id, macro_ids):
+def tricks_notes():
+    reference = ''.join(f'<li>{reference}</li>' for reference in TRICKS_REFERENCE)
+    return (
+        f'<h2>{TRICKS_TITLE}</h2>'
+        '<p><strong>Invented for this table:</strong> These are optional racing tricks, not scenario rules.</p>'
+        f'<ol>{reference}</ol>'
+        '<h3>Full rules</h3>'
+        '<p>Each racer may attempt each named trick once. A trick costs one movement action '
+        'instead of moving, except Spring off the beam. For an opposed roll, compare success levels (Critical, Extreme, Hard, Regular); '
+        'break equal successes with the higher tested rating. If both fail or are still tied, the trick has no effect. '
+        'Penalty dice from tricks do not stack. No tricks against a racer already recovering under the pennant.</p>'
+        '<ul><li><strong>Rattle the jars 惊瓮:</strong> From 2, rattle a lid if the rival is at 2 or 3. Oppose Throw with the '
+        'rival’s Dodge. If the thrower wins, the rival takes one penalty die on their next roll in the race.</li>'
+        '<li><strong>Cut in 抢道:</strong> While sharing a roof stop (3, 4, or 5), oppose DEX with DEX. If the cutter wins, '
+        'the rival skips their next turn. No contact or damage.</li>'
+        '<li><strong>Call for cheers 喝彩:</strong> From 7 or 8, if the rival is also on 7 or 8, oppose Charm with their POW. '
+        'If the performer wins, gain one bonus die on your own next roll in the race.</li>'
+        '<li><strong>Spring off the beam 借梁:</strong> Immediately after a successful Climb into 3 or 5, try a free Hard Jump. '
+        'On success, advance one extra stop along a marked route without spending a movement action; resolve any hazard on that leg as usual. '
+        'On failure, stay where you are and skip your next turn. This is a separate maneuver, not a pushed roll.</li></ul>'
+    )
+
+
+def keeper_notes(wineshop_id, macro_ids, tricks_uuid):
     controls = {key: f'@UUID[Macro.{macro_ids[key]}]{{{name}}}' for key, name in MACROS.items()}
     locations = ''.join(
         f'<li><strong>{name} ({details[0]}):</strong> {move_cost(rolls)}'
@@ -107,19 +161,7 @@ def keeper_notes(wineshop_id, macro_ids):
         '<li><strong>Long leap 飞跃:</strong> 3 → 5. One move and a Hard Jump. On failure, land on the awning and slide into '
         '7 instead of 5; lose 1D3 movement actions under the normal hazard rule, then proceed along the safe detour.</li></ul>'
         f'<ol>{locations}</ol>'
-        '<p><strong>Racing tricks 争先:</strong> Each racer may attempt each named trick once. A trick costs one movement action '
-        'instead of moving, except the springboard below. For an opposed roll, compare success levels (Critical, Extreme, Hard, Regular); '
-        'break equal successes with the higher tested rating. If both fail or are still tied, the trick has no effect. '
-        'Penalty dice from tricks do not stack. No tricks against a racer already recovering under the pennant.</p>'
-        '<ul><li><strong>Rattle the jars 惊瓮:</strong> From 2, rattle a lid if the rival is at 2 or 3. Oppose Throw with the '
-        'rival’s Dodge. If the thrower wins, the rival takes one penalty die on their next hazard check.</li>'
-        '<li><strong>Cut in 抢道:</strong> While sharing 3, 4, or 5, oppose DEX with DEX. If the cutter wins, the rival loses '
-        'one movement action on their next turn. No contact or damage.</li>'
-        '<li><strong>Call for cheers 喝彩:</strong> From 7 or 8, if the rival is also on 7 or 8, oppose Charm with their POW. '
-        'If the performer wins, gain one bonus die on your own next hazard check.</li>'
-        '<li><strong>Spring off the beam 借梁:</strong> Immediately after a successful Climb into 3 or 5, try a free Hard Jump. '
-        'On success gain one movement action this turn; on failure lose one, carrying any unpaid action into the next turn. '
-        'This is a separate maneuver, not a pushed roll.</li></ul>'
+        f'<p>Open @UUID[{tricks_uuid}]{{{TRICKS_TITLE}}} for the quick reference and full rules.</p>'
         '<p><strong>End:</strong> A successful Jump at 6 lets the racer touch the pennant immediately. '
         'On a failed Jump, put their token at 6 to mark the landing below the pennant, but end their turn without finishing. '
         'Starting on their next turn, pay the usual 1D3 movement-action penalty, carrying any deficit as usual. '
