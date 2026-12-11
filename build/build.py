@@ -371,6 +371,7 @@ for k in ACT:
 CHASE_JOURNAL = 'GM: The Autumn Chase 秋筠'
 CHASE_HEADING = 'From the theatre to the reeds'
 IDNAME[WR.HEADING] = 'The lightness contest'
+RACE_TRICKS_UUID = f"JournalEntry.{rid('journal:' + WR.JOURNAL)}.JournalEntryPage.{rid(f'journal:{WR.JOURNAL}:{WR.TRICKS_TITLE}')}"
 NIU_PLAN_JOURNAL = 'GM: General Niu’s rescue 牛富'
 NIU_PLAN_HEADING = 'Planning the rescue'
 NIU_RESCUE_KEY = 'crossing:niu-rescue'
@@ -386,7 +387,8 @@ JR = [
  journal(CHASE_JOURNAL, [(CHASE_HEADING, CP.H(CHASE_HEADING, '李家瓦子至芦苇荡') + AC.keeper_notes())], 0, FOLD['f_gm']['_id']),
  journal(NIU_PLAN_JOURNAL, [(NIU_PLAN_HEADING, CP.H(NIU_PLAN_HEADING, '救援牛富') + NP.keeper_notes(rid('scene:' + NIU_RESCUE_KEY)))], 0, FOLD['f_gm']['_id']),
  journal(WR.JOURNAL, [(WR.HEADING, CP.H(WR.HEADING, '轻功赛') + WR.keeper_notes(
-     rid('scene:front:wineshop'), {key: rid(f'macro:{WR.KEY}:{key}') for key in WR.MACROS}))], 0, FOLD['f_gm']['_id']),
+     rid('scene:front:wineshop'), {key: rid(f'macro:{WR.KEY}:{key}') for key in WR.MACROS}, RACE_TRICKS_UUID)),
+     (WR.TRICKS_TITLE, WR.tricks_notes())], 0, FOLD['f_gm']['_id']),
 ]
 # One page per person, so a name anywhere in the GM journals can link straight to who they are.
 PEOPLE = journal('主持人 · GM: People 人物卡', [(row[1], CP.dossier_block(row)) for _, rows in CP.DOSSIER for row in rows], 0, FOLD['f_gm']['_id'])
@@ -952,7 +954,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.32', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.33', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
