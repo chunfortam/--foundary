@@ -15,27 +15,18 @@ ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root, text=True)
                  .replace('Du Guanshan', 'Du Hillwatch'))
 new = json.loads((root / 'adventure.json').read_text())
-new_scenes = {scene['_id']: scene for scene in new['scenes']}
+TOGHAN_ID = '3LEbrX7jwD9sqwo2'
+new_scenes = {scene['_id']: dict(scene) for scene in new['scenes']}
 for before in old['scenes']:
     if before['name'].startswith('S1 · '):
         after = new_scenes[before['_id']]
-        for field in ('description', 'background'):
-            before[field] = after[field]
-        before['levels'][0]['background'] = after['levels'][0]['background']
-        assert not before['tiles']
-        before['tiles'] = after['tiles']
-        after_tokens = {token['_id']: token for token in after['tokens']}
+        before['description'] = after['description']
+        after_tokens = {token['_id']: token for token in after['tokens'] if token['actorId'] != TOGHAN_ID}
         assert {token['_id'] for token in before['tokens']} == set(after_tokens)
         for token in before['tokens']:
-            if 'General Niu' in token['name']:
-                fields = ('x', 'y', 'width', 'height', 'hidden')
-            elif 'Prisoner 2.2' in token['name']:
-                fields = ('x', 'y')
-            else:
-                continue
-            token.update({field: after_tokens[token['_id']][field] for field in fields})
-        before_tokens = {t['_id']: t for t in before['tokens']}
-        before['tokens'] = [before_tokens[t['_id']] for t in after['tokens']]
+            if token['name'].endswith('Escort horseman 1'):
+                token['x'] = after_tokens[token['_id']]['x']
+        after['tokens'] = list(after_tokens.values())
 new_journals = {j['_id']: j for j in new['journal']}
 for journal in old['journal']:
     for page in journal['pages']:
@@ -44,7 +35,7 @@ for journal in old['journal']:
             page['text']['content'] = current['text']['content']
 for key, before in old.items():
     if isinstance(before, list):
-        by_id = {doc['_id']: doc for doc in new[key]}
+        by_id = new_scenes if key == 'scenes' else {doc['_id']: doc for doc in new[key]}
         assert len(by_id) == len(new[key]), key
         for doc in before:
             assert by_id.get(doc['_id']) == doc, (key, doc['name'])
@@ -89,6 +80,9 @@ assert 'with the tower blocking the road, no reinforcements arrive' in scene['de
 assert 'Keep their group marker hidden' in scene['description']
 assert 'visible in the middle cart (cart 2)' in scene['description'] and '1D3 as in the book (p. 28)' in scene['description']
 assert 'secret 1D3 roll' in page['text']['content'] and 'starts visible in the middle cart' in page['text']['content']
+for notes in (scene['description'], page['text']['content']):
+    assert 'leads the convoy in addition to the escort on p. 28' in notes
+    assert 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.' in notes
 assert 'corner placement, galleries' in scene['description'] and 'invented staging' in scene['description']
 rules = next(j for j in new['journal'] if j['name'] == '规则卡与文书 · Rules cards & handouts')
 card = next(p for p in rules['pages'] if p['name'] == '规则卡 Set-piece rules')['text']['content']
@@ -148,6 +142,16 @@ for i in range(1, 4):
         assert cart['y'] <= p['y'] <= cart['y'] + (cart['height'] - p['height']) * grid
 assert len(named('Cage cart')) == len(named('Draught horse')) == 3
 assert len(named('Prisoner')) == 9
+(toghan,) = named('General Toghan')
+(lead_horseman,) = named('Escort horseman 1')
+assert toghan['actorId'] == TOGHAN_ID and not toghan['hidden']
+assert within(toghan, 1383, 420, 1536, 695)
+for follower in named('Escort ') + named('Draught horse') + named('Cage cart'):
+    assert toghan['x'] > follower['x']
+    if not follower['hidden']:
+        assert toghan['x'] >= follower['x'] + follower['width'] * grid
+assert not lead_horseman['hidden'] and toghan['y'] == lead_horseman['y']
+print('PASS: General Toghan is visible at the head of the convoy, ahead of its lead horseman.')
 for part, minimum, maximum, dex, hp, blade, armor in (
         ('Escort horseman', 3, 6, 50, 12, 45, 2), ('Escort foot soldier', 5, 8, 40, 11, 40, None)):
     group = named(part)

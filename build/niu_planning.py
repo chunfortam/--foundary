@@ -55,7 +55,8 @@ def keeper_notes(battle_scene):
         '<li><b>Front Street 前街 (pp. 24–25, 28).</b> There are three horse-drawn cage carts, with three '
         'shackled prisoners per cart. Roll 1D4+2 horsemen and 1D4+4 foot soldiers. The book calls for a '
         'secret 1D3 roll for Niu’s cart (p. 28); skip that roll at this table. Only Fang knows Niu’s face '
-        'and can scout and signal. The cart spacing and escort positions in the inset are invented.</li>'
+        'and can scout and signal. General Toghan 兀良哈·脱欢 leads the convoy by the GM’s table ruling, '
+        'not as part of the book’s escort (p. 28). The cart spacing and escort positions in the inset are invented.</li>'
         '<li><b>Corner ambush (invented placement).</b> The party waits just past the turn, '
         'on the far side of the painted gate-tower 彩楼. The exact corner is not fixed by the book.</li>'
         '<li><b>Fallen gate-tower (pp. 24–25, 28–29).</b> Du suggests toppling a timber-and-silk '
@@ -163,11 +164,16 @@ def render(source):
         disk(pt, 7, RED)
     for pt in ((1146, 222), (1170, 274), (1275, 274), (1351, 222), (1368, 274)):
         disk(pt, 5, MUTED)
-    arrow((1396, 249), (1445, 249), RED)
+    disk((1418, 249), 10, PLUM)
+    label((1418, 249), 'T', 13, PAPER, bold=True, anchor='mm')
+    arrow((1431, 249), (1457, 249), RED)
     disk((1064, 300), 7, RED)
     label((1078, 300), 'Horsemen', 16)
     disk((1218, 300), 5, MUTED)
     label((1230, 300), 'Foot guards', 16)
+    disk((1357, 300), 9, PLUM)
+    label((1357, 300), 'T', 12, PAPER, bold=True, anchor='mm')
+    label((1372, 300), 'Toghan', 16)
 
     box((52, 27, 1484, 833), None, MUTED, 3)
     line(((52, 125), (1484, 125)), MUTED, 2)

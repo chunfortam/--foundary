@@ -3,6 +3,8 @@
 # English first, Chinese on names and terms; condensed from the scenario by 江涔 (pp. 16–56).
 from content import LING_ADAPTATION, table
 
+TOGHAN_STATS = 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.'
+
 def H(en, zh='', lvl=2): return f'<h{lvl}>{en}' + (f' <span class="zh-tag">{zh}</span>' if zh else '') + f'</h{lvl}>'
 def P(t): return f'<p>{t}</p>'
 def R(t): return f'<blockquote class="read">{t}</blockquote>'            # read aloud / NPC line
@@ -137,7 +139,7 @@ def front_html():
       '牵机药 (bitter, strong scent, mask with strong wine or tea; 15–30 min) · 十香软经散 (colourless, instant; must be added to the wine in the room: ' + ROLL('Sleight of Hand') + ' under Mongol eyes).',
       'Afterwards Wang Wu closes the shop in terror and asks to cross the river with the party. The warship raid can no longer start from here.',
     ])
-    s += GM('Toghan: STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60. Bad Chinese, violent, moody; killed HO2\'s father; despises Duan.')
+    s += GM('Toghan: ' + TOGHAN_STATS + ' Bad Chinese, violent, moody; killed HO2\'s father; despises Duan.')
     s += H('The pharmacy (HO2\'s house)', '药铺')
     s += P('Shut, two clerks busy inside. This branch is grasping: sky-high prices, clerks who size up a customer\'s purse. The manager fawns on the young master/mistress: HO2 may use staff, stock and cash freely. He produces two old recipes found in the storeroom (handout "Two poisons"): <b>牵机药 Bowstring</b> (from ripe strychnine seeds; bitter, peculiar scent; stiffness after 15 min, the body arched like a bow after 30, grinning spasm, fully conscious, death by suffocation in about an hour) and <b>十香软经散 Ten-Scent Powder</b> (ten spices with datura and 软骨草; white, odourless, tasteless; instant collapse of the limbs, martial skill gone after some days). Making either: Hard ' + ROLL('Medicine') + ', once a day.')
     s += P('<b>"A plea for medicine"</b> (first visit): a girl in red with a long and a short curved sabre is arguing over prices: <b>Ling Xuchun 凌序春</b>. Her brother <b>Ling Daiqiu 凌代秋</b> is dying of a strange poison and this is the only pharmacy with stock. What poison: <i>Rainmaster\'s Ink 雨师墨</i>, they say — "雨师墨黑，刀饮即腐；天若垂泪，骨露生蛆". Why: their family heirloom, embroidery needles thin as ox-hair and hard as iron, the perfect Acupoint tool, coveted by every master. They sheltered a woman; three days ago she stabbed her brother and ran with the needles; the blade was inked. The killer: <b>Autumn</b>, slender, a face crossed with scars; her brother found her by the river and took her for an orphan. Her brother: open-handed, nicknamed "排空击浪穿云翻天龙", the man every fisherman on the Han follows; if you need the fishermen, he can ask them, if he lives. The herbs she lists are all damp-dispelling: the neighbour doctor\'s recipe only eases the attacks. Leave word for her at the Wineshop. Cure him and she is yours for life; avenge him and the needles are yours.')
@@ -204,6 +206,7 @@ def crossing_html():
     s += H('15 January, noon: the rescue of Niu', '一月十五日 · 劫法场')
     s += P('Niu is brought from the gaol: ' + ROLL('1D4+2') + ' horsemen, ' + ROLL('1D4+4') + ' foot soldiers, three cage carts with draught horses. <b>Show the players the rules card "The rescue".</b>')
     s += GM('The book calls for a secret 1D3 roll for Niu’s cart (p. 28). By the GM’s table ruling, Niu starts visible in the middle cart, as one of its three prisoners.')
+    s += GM('By the GM’s table ruling, General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. Use his stats from “Blood debt: killing Toghan”: ' + TOGHAN_STATS)
     s += GM('<b>Players’ plan:</b> ambush the carts as they round the corner shown on S2 (invented placement), then bring the painted gate-tower down behind the last cart. The GM rules on how the party brings it down. In S1, run “Collapse the gate-tower” when it falls and “Raise the gate-tower (reset)” to restore the starting view. The book’s reinforcements arrive after five rounds (pp. 28–29); by the GM’s table ruling, the reinforcements do not arrive with the tower blocking the road. Keep their marker hidden in S1.')
     s += UL([
       'All friendly NPCs except Fang are commanded by the players and rolled by the GM. Players act, then soldiers; no DEX order. Soldiers attack whoever approaches the carts first. Getting away with Niu is the win.',
