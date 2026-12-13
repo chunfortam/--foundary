@@ -221,7 +221,7 @@ def crossing_html():
       '<b>The carts</b>: one round to reach, one round of ' + ROLL('STR or Locksmith') + ' to open. Three shackled prisoners in each beg to be taken; one PC/NPC carries one prisoner; Niu tells you to take the others first, but is too wasted to resist being carried.',
       '<b>Leaving</b>: on horseback or into the lanes. Ranged PCs leave freely; melee PCs ' + ROLL('DEX') + ', fail and a wanderer covers them and dies doing it. Mounted: bonus die; carrying a prisoner: penalty die.',
     ])
-    s += GM('Foot: HP 11, DEX 40, Blade 40, Dodge 40. Horse: HP 12, DEX 50, Blade 45, Dodge 40, armour 2.')
+    s += GM('Use the kit’s Mongol soldier 蒙古士兵 block: both have DEX 45, HP 12, DB +1D4, Dodge 40, Bow 45 and Armour 2. Brawl: foot 40, horse 45.')
     s += P('<b>Niu rescued</b>: he tells all he knows and has Fang give the bow to the party ("I saw a young hero shoot like a god just now"); then he stays at the Wineshop and takes no further part. He knows Magistrate Fan meant to "invite a god into the Han to stop the Mongols", not what it was: "he said he would take it to his grave". Before that Magistrate Fan filled the death-cells with people whose crimes did not deserve it; a physician named Yue was nearly taken. The <b>God-Arm Bow 神臂弓</b>: 1D8+2, 400 paces; from the bank it reaches the middle of the river — the only bow in the scenario that does.')
     return s
 

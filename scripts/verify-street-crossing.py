@@ -11,12 +11,23 @@ from PIL import Image
 
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / 'build'))
+from print_sheets import db_build, skill_value
+
 ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root, text=True)
                  .replace('Du Guanshan', 'Du Hillwatch'))
 new = json.loads((root / 'adventure.json').read_text())
 LOCAL_MUSIC = 'assets/music/local/wu_wang_yi.ogg'
 TOGHAN_ID = '3LEbrX7jwD9sqwo2'
+actors = {a['_id']: a for a in new['actors']}
+for actor in old['actors']:
+    if actor['name'] in ('押送步兵 Escort foot soldier', '押送骑兵 Escort horseman'):
+        system = actor['system']
+        system['characteristics']['dex']['value'] = 45
+        system['attribs'].update(hp={'value': 12, 'max': 12, 'auto': False}, armor={'value': 2})
+        dodge = next(s for s in actor['items'] if s['type'] == 'skill' and s['name'] == 'Dodge')
+        dodge['system']['adjustments']['personal'] = 40 - 45 // 2
 new_scenes = {scene['_id']: scene for scene in new['scenes']}
 for before in old['scenes']:
     if before['name'].startswith('S1 · '):
@@ -110,6 +121,7 @@ assert 'with the tower blocking the road, no reinforcements arrive' in scene['de
 assert 'Keep their group marker hidden' in scene['description']
 assert 'visible in the middle cart (cart 2)' in scene['description'] and '1D3 as in the book (p. 28)' in scene['description']
 assert 'secret 1D3 roll' in page['text']['content'] and 'starts visible in the middle cart' in page['text']['content']
+assert 'DEX 45, HP 12, DB +1D4, Dodge 40, Bow 45 and Armour 2. Brawl: foot 40, horse 45.' in page['text']['content']
 for notes in (scene['description'], page['text']['content']):
     assert '吾往矣 (Wu Wang Yi)' in notes and LOCAL_MUSIC in notes and 'S1 has no music' in notes
     assert '“Collapse the gate-tower” starts' in notes and '“Raise the gate-tower (reset)” stops it' in notes
@@ -124,7 +136,6 @@ assert 'then Mongol reinforcements arrive' not in card
 print('PASS: S1 uses its namespaced ID, separate background, and the 15 January GM journal heading.')
 
 tokens = scene['tokens']
-actors = {a['_id']: a for a in new['actors']}
 assert len({t['name'] for t in tokens}) == len(tokens)
 all_ids = [t['_id'] for s in new['scenes'] for t in s['tokens']]
 assert len(set(all_ids)) == len(all_ids)
@@ -188,18 +199,28 @@ for follower in named('Escort ') + named('Draught horse') + named('Cage cart'):
                 or follower['y'] >= toghan['y'] + toghan['height'] * grid)
 assert not lead_horseman['hidden'] and toghan['y'] == lead_horseman['y']
 print('PASS: General Toghan is visible at the head of the convoy, ahead of its lead horseman.')
-for part, count, dex, hp, blade, armor in (
-        ('Escort horseman', 6, 50, 12, 45, 2), ('Escort foot soldier', 8, 40, 11, 40, None)):
+for part, count, base_name, brawl in (
+        ('Escort horseman', 6, '蒙古骑兵 Mongol horseman', 45),
+        ('Escort foot soldier', 8, '蒙古士兵 Mongol soldier', 40)):
     group = named(part)
     assert all(within(t, 500, 420, 1536, 695) for t in group)
     assert len(group) == count and all(not t['hidden'] for t in group)
     (actor_id,) = {t['actorId'] for t in group}
-    actor = actors[actor_id]
-    system = actor['system']
-    assert system['characteristics']['dex']['value'] == dex and system['attribs']['hp']['max'] == hp
-    assert system['attribs'].get('armor', {}).get('value') == armor
-    skills = {i['name']: i['system']['adjustments']['personal'] for i in actor['items'] if i['type'] == 'skill'}
-    assert dex // 2 + skills['Dodge'] == 40 and 20 + skills['Fighting (Sword)'] == blade
+    (base,) = [a for a in actors.values() if a['name'] == base_name]
+    for actor in (actors[actor_id], base):
+        system = actor['system']
+        ch = {k: v['value'] for k, v in system['characteristics'].items()}
+        assert ch == dict(str=60, con=60, siz=70, dex=45, app=45, int=45, pow=50, edu=40)
+        hp = system['attribs']['hp']
+        assert hp['value'] == hp['max'] == 12
+        if actor is not base:
+            assert hp['auto'] is False
+        assert system['attribs']['armor']['value'] == 2
+        assert db_build(ch['str'] + ch['siz'])[0] == '+1D4'
+        skills = {i['name']: skill_value(i, ch) for i in actor['items'] if i['type'] == 'skill'}
+        assert skills['Dodge'] == 40 and skills['Firearms (Bow)'] == 45
+        assert skills['Fighting (Brawl)'] == skills['Fighting (Sword)'] == brawl
+print('PASS: Both S1 escorts use the kit’s Mongol soldier stats, with fixed HP 12 and foot Brawl 40 / horse Brawl 45.')
 
 for part in ('Nameless Fang', 'Du Hillwatch', 'Winding Stream', 'Tower Jiang',
              'Loft Jiang', 'Ling Xuchun', 'Song Zeyi', 'reinforcements (group marker)', 'God-Arm Bow'):

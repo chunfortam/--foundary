@@ -685,21 +685,16 @@ for key, name, img, description in (
     prop(key, name, img, '', description)['folder'] = FOLD['f_prop']['_id']
 random.setstate(_state)
 
-for base, key, name, dex, hp in (
-        ('soldier', 'niu_foot', '押送步兵 Escort foot soldier', 40, 11),
-        ('rider', 'niu_rider', '押送骑兵 Escort horseman', 50, 12)):
+for base, key, name in (
+        ('soldier', 'niu_foot', '押送步兵 Escort foot soldier'),
+        ('rider', 'niu_rider', '押送骑兵 Escort horseman')):
     escort = copy.deepcopy(A[base])
     escort['_id'] = rid(f'actor:crossing:{key}')
     escort['name'] = escort['prototypeToken']['name'] = name
-    escort['system']['characteristics']['dex']['value'] = dex
-    escort['system']['attribs']['hp'] = {'value': hp, 'max': hp}
-    if base == 'soldier':
-        escort['system']['attribs'].pop('armor')
+    escort['system']['attribs']['hp']['auto'] = False
     escort['system']['biography']['personalDescription']['value'] = '<p>15 January · Street Crossing escort. See the rescue rules card.</p>'
     for item_ in escort['items']:
         item_['_id'] = rid(f"item:crossing:{key}:{item_['_id']}")
-        if _cid(item_) == 'i.skill.dodge':
-            item_['system']['adjustments']['personal'] = 40 - eval_base(item_['system']['base'], {'dex': dex})
     A[key] = escort
 
 def niu_token(key, x, y, **kwargs):
@@ -1005,7 +1000,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.43', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.44', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
