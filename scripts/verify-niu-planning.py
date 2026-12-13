@@ -32,10 +32,11 @@ html = page['text']['content']
 assert (f'data-uuid="Scene.{s1["_id"]}" data-id="{s1["_id"]}" data-type="Scene">'
         'S1: Niu’s cage carts</a>') in html
 for reference in ('pp. 24–25', 'pp. 28–29',
-                  '1D4+2', '1D4+4', '1D3', 'after five rounds', 'Market-yard fallback (invented)'):
+                  '1D4+2', '1D4+4', '1D3', 'after five rounds', 'Market-yard fallback (invented)',
+                  'Corner ambush (invented placement)', 'the reinforcements do not arrive'):
     assert reference in html, reference
-assert html.count('<li>') == 7
-for label in ('Gaol', 'Front Street', 'Teahouse gallery', 'Painted gate-tower',
+assert html.count('<li>') == 8
+for label in ('Gaol', 'Front Street', 'Corner ambush', 'Fallen gate-tower', 'Reinforcements stopped',
               'Street Crossing', 'Wineshop', 'Market-yard fallback'):
     assert f'<li><b>{label}' in html, label
-print('PASS: Keeper-only Scene Notes match the seven markers, cite the scenario, and link to S1.')
+print('PASS: Keeper-only Scene Notes match the eight markers, cite the scenario, state the blockade ruling, and link to S1.')
