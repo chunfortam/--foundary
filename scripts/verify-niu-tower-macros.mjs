@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 
 const adventure = JSON.parse(readFileSync(new URL('../adventure.json', import.meta.url), 'utf8'));
 const s1 = adventure.scenes.find(scene => scene.name.startsWith('S1 · '));
-const {niuBattleMusic: music, niuConvoy: route} = s1.flags['gongruo-session0'];
+const {niuBattleMusic: music, niuConvoy: route, niuReinforcements: reinforcementRoute} = s1.flags['gongruo-session0'];
 const tiles = s1.tiles.map(tile => ({...tile, id: tile._id})).reverse();
 const unrelated = {id: 'unrelated', flags: {}, hidden: false};
 const tokens = new Map(s1.tokens.map(token => [token._id, {...token, id: token._id}]));
@@ -51,7 +51,9 @@ const canvas = {scene};
 const warnings = [];
 const ui = {notifications: {warn: warning => warnings.push(warning)}};
 const AsyncFunction = (async () => {}).constructor;
-const [collapse, raise, march] = ['Collapse the gate-tower', 'Raise the gate-tower (reset)', '车队入场 Convoy rides in'].map(name => {
+const [collapse, raise, march, arrive] = [
+  'Collapse the gate-tower', 'Raise the gate-tower (reset)', '车队入场 Convoy rides in', '援军到 Reinforcements arrive',
+].map(name => {
   const macro = adventure.macros.find(m => m.name === name);
   assert.equal(macro.ownership.default, 0);
   return () => new AsyncFunction('game', 'canvas', 'ui', macro.command)(game, canvas, ui);
@@ -212,8 +214,52 @@ try {
   assert.deepEqual(stage(), original);
   assert.deepEqual(rest(), restOriginal);
   assert.ok(tokenUpdates.flat().every(update => convoy.includes(update._id)));
+
+  const riders = reinforcementRoute.riders.map(({id}) => tokens.get(id));
+  const home = () => riders.map(({x, y, hidden}) => ({x, y, hidden}));
+  const initial = home();
+  const nonRiders = () => [...tokens.values()].filter(token => !riders.includes(token)).map(token => ({...token}));
+  const beforeArrival = nonRiders();
+  const firstUpdate = tokenUpdates.length;
+  await collapse();
+  game.scenes.active = next;
+  await arrive();
+  assert.match(warnings.at(-1), /^Activate S1/);
+  game.scenes.active = scene;
+  game.user.isGM = false;
+  await arrive();
+  game.user.isGM = true;
+  assert.equal(timers.size, 0);
+  assert.deepEqual(home(), initial);
+
+  const entering = arrive();
+  await flush();
+  await arrive();
+  await tick();
+  assert.ok(riders.some(token => !token.hidden) && riders.some(token => token.hidden));
+  assert.ok(riders.filter(token => !token.hidden).every(token => token.x < reinforcementRoute.entryX));
+  await raise();
+  await entering;
+  assert.equal(timers.size, 0);
+  assert.deepEqual(home(), initial);
+
+  await collapse();
+  const secondArrival = arrive();
+  await flush();
+  for (let i = 0; timers.size && i < 30; i++) await tick();
+  await secondArrival;
+  assert.equal(timers.size, 0);
+  assert.deepEqual(home(), reinforcementRoute.riders.map(({x, y}) => ({x, y, hidden: false})));
+  assert.deepEqual(visible(), ['fallen']);
+  await arrive();
+  assert.match(warnings.at(-1), /^Reset the gate-tower/);
+  await raise();
+  assert.deepEqual(home(), initial);
+  assert.deepEqual(nonRiders(), beforeArrival);
+  assert.ok(tokenUpdates.slice(firstUpdate).flat().every(update => riders.some(token => token.id === update._id)));
 } finally {
   globalThis.setTimeout = nativeSetTimeout;
   globalThis.clearTimeout = nativeClearTimeout;
 }
 console.log('PASS: The full S1 convoy enters from the north, keeps Niu aboard around the corner, halts on collapse, and can replay to its staged positions.');
+console.log('PASS: S1 reinforcements enter from the east with the tower down; reset cancels their arrival and hides them back off-map.');

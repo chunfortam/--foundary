@@ -9,6 +9,8 @@ NIU_BATTLE_FILE = 'local/wu_wang_yi.ogg'
 NIU_BATTLE_NOTE = f'S1 starts silent. “Collapse the gate-tower” starts {NIU_BATTLE_MUSIC} on a loop; “Raise the gate-tower (reset)” stops it. Save your local Ogg audio as assets/music/{NIU_BATTLE_FILE} inside the module folder. Without the file, S1 has no music.'
 NIU_MARCH_MACRO = '车队入场 Convoy rides in'
 NIU_MARCH_NOTE = f'In active S1, run “{NIU_MARCH_MACRO}” to bring the whole convoy in from the north and around the corner. “Collapse the gate-tower” halts it in place. To replay, run “Raise the gate-tower (reset)”, then “{NIU_MARCH_MACRO}” again. Skip the march macro to play with the convoy already staged beyond the bend.'
+NIU_REINFORCEMENT_MACRO = '援军到 Reinforcements arrive'
+NIU_REINFORCEMENT_NOTE = f'The book’s reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: no automatic reinforcements; the fallen tower cuts off the north approach. If the Keeper chooses, run “{NIU_REINFORCEMENT_MACRO}” in active S1 to bring twelve Mongol horsemen in from the open east end ahead of the convoy, where they block the road. “Raise the gate-tower (reset)” sends those riders back off-map and hides them.'
 
 def H(en, zh='', lvl=2): return f'<h{lvl}>{en}' + (f' <span class="zh-tag">{zh}</span>' if zh else '') + f'</h{lvl}>'
 def P(t): return f'<p>{t}</p>'
@@ -213,10 +215,11 @@ def crossing_html():
     s += H('15 January, noon: the rescue of Niu', '一月十五日 · 劫法场')
     s += GM(NIU_BATTLE_NOTE)
     s += GM(NIU_MARCH_NOTE)
+    s += GM(NIU_REINFORCEMENT_NOTE)
     s += P('Niu is brought from the gaol in one of three horse-drawn cage carts. The book rolls ' + ROLL('1D4+2') + ' horsemen and ' + ROLL('1D4+4') + ' foot soldiers (p. 28). <b>Show the players the rules card "The rescue".</b>')
     s += GM('The book calls for a secret 1D3 roll for Niu’s cart (p. 28). By the GM’s table ruling, Niu starts visible in the middle cart, as one of its three prisoners. All eight other prisoners and all six horsemen and eight foot soldiers are visible at the start.')
     s += GM('By the GM’s table ruling, General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. Use his stats from “Blood debt: killing Toghan”: ' + TOGHAN_STATS)
-    s += GM('<b>Players’ plan:</b> ambush the carts as they round the corner shown on S2 (invented placement), then bring the painted gate-tower down behind the last cart. The GM rules on how the party brings it down. The book’s reinforcements arrive after five rounds (pp. 28–29); by the GM’s table ruling, the reinforcements do not arrive with the tower blocking the road. Keep their marker hidden in S1.')
+    s += GM('<b>Players’ plan:</b> ambush the carts as they round the corner shown on S2 (invented placement), then bring the painted gate-tower down behind the last cart. The GM rules on how the party brings it down. Keep the old reinforcement group marker hidden in S1.')
     s += UL([
       'All friendly NPCs except Fang are commanded by the players and rolled by the GM. Players act, then soldiers; no DEX order. Soldiers attack whoever approaches the carts first. Getting away with Niu is the win.',
       '<b>From the galleries</b>: anyone up high can attack any target with any ranged skill; a failure may hit a friend or a bystander.',
@@ -418,7 +421,7 @@ def rules_cards_html():
       'You command every friendly wanderer except Nameless Fang; the GM rolls for them.',
       'Your side acts, then the soldiers. No DEX order. Soldiers go for whoever is nearest the carts.',
       '<b>The plan:</b> ambush the carts around the corner and bring the painted gate-tower down behind them.',
-      '<b>GM’s table ruling:</b> with the tower blocking the road, no reinforcements arrive. Leave with Niu = win.',
+      '<b>GM’s table ruling:</b> the fallen tower cuts off reinforcements on the north approach. Leave with Niu = win.',
       'Anyone up in a gallery can shoot at any target with any ranged skill; a miss may hit a friend or a bystander.',
       'Closing with a horseman or a cart horse: DEX (or Dodge) and your fighting skill together; fail and a hoof does 2+1D3.',
       'One round to reach a cart; one round and STR or Locksmith to open it. Three shackled prisoners per cart; one person carries one prisoner. Only Fang knows Niu\'s face.',

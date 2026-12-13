@@ -2,7 +2,7 @@
 // The adventure ships as plain JSON (adventure.json) rather than a LevelDB pack: Foundry rewrites pack
 // databases on every launch, which left pulled packs pointing at stale local files.
 // Document IDs are stable, so the import updates existing world documents in place.
-import {startConvoy, stopConvoy} from "./niu-convoy.mjs";
+import {startConvoy, stopConvoy, startReinforcements, resetReinforcements} from "./niu-convoy.mjs";
 
 const MOD = "gongruo-session0";
 
@@ -132,7 +132,7 @@ if (typeof Hooks !== "undefined") {
   Hooks.once("init", () => {
     game.settings.register(MOD, "importedVersion", { scope: "world", config: false, type: String, default: "" });
     game.settings.register(MOD, "kitTokenIds", { scope: "world", config: false, type: Array, default: [] });
-    game.gongruo = { reimport, places, sceneJournal, startConvoy, stopConvoy };
+    game.gongruo = { reimport, places, sceneJournal, startConvoy, stopConvoy, startReinforcements, resetReinforcements };
   });
 
   Hooks.once("ready", async () => {

@@ -1,7 +1,9 @@
 const MOD = "gongruo-session0";
 const FRAME_MS = 125;
 const STEP = 10;
-const marches = new Map();
+const convoyMarches = new Map();
+const reinforcementMarches = new Map();
+const reinforcementResets = new Set();
 
 function roadPose({northX, eastY, radius}, distance) {
   const exitX = northX + radius;
@@ -63,13 +65,18 @@ export async function startConvoy(scene) {
   if (!game.user.isGM || game.scenes.active?.id !== scene.id) return;
   const route = scene.flags?.[MOD]?.niuConvoy;
   if (!route) return;
-  if (marches.has(scene.id)) return;
+  if (convoyMarches.has(scene.id)) return;
   if (!towerIsStanding(scene)) return ui.notifications.warn("Raise the gate-tower before starting the convoy.");
   const members = Object.values(route.groups).flat();
   if (members.some(({id}) => !scene.tokens.get(id))) return ui.notifications.warn("Some S1 convoy tokens are missing. Re-import the adventure to restore them.");
   const {northX, eastY, radius, entryY} = route;
   const start = Math.ceil(Math.max(...members.map(member => member.x)) - northX - radius
     + Math.PI * radius / 2 + eastY - radius - entryY + scene.grid.size);
+  await runMarch(scene, convoyMarches, start, remaining => frame(scene, route, remaining),
+    () => towerIsStanding(scene));
+}
+
+async function runMarch(scene, marches, start, getUpdates, canContinue = () => true) {
   const controller = new AbortController();
   const {signal} = controller;
   const march = {controller};
@@ -77,8 +84,8 @@ export async function startConvoy(scene) {
   try {
     march.done = (async () => {
       for (let remaining = start; ; remaining = Math.max(0, remaining - STEP)) {
-        if (signal.aborted || game.scenes.active?.id !== scene.id || !towerIsStanding(scene)) break;
-        const updates = frame(scene, route, remaining);
+        if (signal.aborted || game.scenes.active?.id !== scene.id || !canContinue()) break;
+        const updates = getUpdates(remaining);
         if (updates.length) await scene.updateEmbeddedDocuments("Token", updates, {animate: false});
         if (signal.aborted || remaining === 0) break;
         await waitFrame(signal);
@@ -90,9 +97,48 @@ export async function startConvoy(scene) {
   }
 }
 
-export async function stopConvoy(scene) {
+async function stopMarch(scene, marches) {
   const march = marches.get(scene.id);
   if (!march) return;
   march.controller.abort();
   await march.done;
+}
+
+export async function stopConvoy(scene) {
+  await stopMarch(scene, convoyMarches);
+}
+
+function reinforcementFrame(scene, {entryX, riders}, remaining) {
+  return riders.flatMap(({id, x, homeX, y}) => {
+    const token = scene.tokens.get(id);
+    if (!token) return [];
+    const nextX = Math.min(homeX, x + remaining);
+    const hidden = nextX >= entryX;
+    if (token.x === nextX && token.y === y && token.hidden === hidden) return [];
+    return [{_id: id, x: nextX, y, hidden}];
+  });
+}
+
+export async function startReinforcements(scene) {
+  if (!game.user.isGM || game.scenes.active?.id !== scene.id) return;
+  const route = scene.flags?.[MOD]?.niuReinforcements;
+  if (!route || reinforcementMarches.has(scene.id) || reinforcementResets.has(scene.id)) return;
+  const tokens = route.riders.map(({id}) => scene.tokens.get(id));
+  if (tokens.some(token => !token)) return ui.notifications.warn("Some S1 reinforcements are missing. Re-import the adventure to restore them.");
+  if (tokens.some(token => !token.hidden)) return ui.notifications.warn("Reset the gate-tower before replaying the reinforcements.");
+  const start = route.entryX - Math.min(...route.riders.map(rider => rider.x));
+  await runMarch(scene, reinforcementMarches, start, remaining => reinforcementFrame(scene, route, remaining));
+}
+
+export async function resetReinforcements(scene) {
+  const route = scene.flags?.[MOD]?.niuReinforcements;
+  if (!game.user.isGM || !route || reinforcementResets.has(scene.id)) return;
+  reinforcementResets.add(scene.id);
+  try {
+    await stopMarch(scene, reinforcementMarches);
+    const updates = reinforcementFrame(scene, route, Infinity);
+    if (updates.length) await scene.updateEmbeddedDocuments("Token", updates, {animate: false});
+  } finally {
+    reinforcementResets.delete(scene.id);
+  }
 }

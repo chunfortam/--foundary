@@ -36,6 +36,10 @@ for before in old['scenes']:
         before.update(playlist=None, playlistSound=None)
         before['flags']['gongruo-session0']['niuBattleMusic'] = after['flags']['gongruo-session0']['niuBattleMusic']
         before['flags']['gongruo-session0']['niuConvoy'] = after['flags']['gongruo-session0']['niuConvoy']
+        before['flags']['gongruo-session0']['niuReinforcements'] = after['flags']['gongruo-session0']['niuReinforcements']
+        old_token_ids = {token['_id'] for token in before['tokens']}
+        before['tokens'].extend(t for t in after['tokens'] if 'Mongol reinforcement horseman' in t['name']
+                                and t['_id'] not in old_token_ids)
         for token in before['tokens']:
             name = token['name']
             if 'General Niu' in name or ('Prisoner ' in name and 'Prisoner 2.2' not in name):
@@ -48,6 +52,10 @@ for journal in old['journal']:
         if page['name'] in ('街口 Street Crossing', 'Planning the rescue'):
             current = next(p for p in new_journals[journal['_id']]['pages'] if p['_id'] == page['_id'])
             page['text']['content'] = current['text']['content']
+        elif page['name'] == '规则卡 Set-piece rules':
+            page['text']['content'] = page['text']['content'].replace(
+                'with the tower blocking the road, no reinforcements arrive.',
+                'the fallen tower cuts off reinforcements on the north approach.')
 playlists = {p['_id']: p for p in new['playlists']}
 for playlist in old['playlists']:
     if playlist['name'] == '公若渡河 · Music':
@@ -114,12 +122,10 @@ page = next(p for p in journal['pages'] if p['_id'] == scene['journalEntryPage']
 flags = scene['flags']['gongruo-session0']
 assert page['name'] == '街口 Street Crossing'
 assert flags == {'journal': journal['_id'], 'page': page['_id'], 'heading': '15 January, noon: the rescue of Niu',
-                 'niuBattleMusic': music, 'niuConvoy': flags['niuConvoy']}
+                 'niuBattleMusic': music, 'niuConvoy': flags['niuConvoy'], 'niuReinforcements': flags['niuReinforcements']}
 assert flags['heading'] in page['text']['content']
 assert 'reinforcements arrive after five rounds (pp. 28–29)' in page['text']['content']
-assert 'the reinforcements do not arrive with the tower blocking the road' in page['text']['content']
-assert 'with the tower blocking the road, no reinforcements arrive' in scene['description']
-assert 'Keep their group marker hidden' in scene['description']
+assert 'old reinforcement group marker hidden' in scene['description']
 assert 'visible in the middle cart (cart 2)' in scene['description'] and '1D3 as in the book (p. 28)' in scene['description']
 assert 'secret 1D3 roll' in page['text']['content'] and 'starts visible in the middle cart' in page['text']['content']
 assert 'DEX 45, HP 12, DB +1D4, Dodge 40, Bow 45 and Armour 2. Brawl: foot 40, horse 45.' in page['text']['content']
@@ -127,13 +133,14 @@ for notes in (scene['description'], page['text']['content']):
     assert '吾往矣 (Wu Wang Yi)' in notes and LOCAL_MUSIC in notes and 'S1 has no music' in notes
     assert '“Collapse the gate-tower” starts' in notes and '“Raise the gate-tower (reset)” stops it' in notes
     assert '车队入场 Convoy rides in' in notes and 'halts it in place' in notes
+    assert 'no automatic reinforcements' in notes and '援军到 Reinforcements arrive' in notes
     assert 'all six horsemen and eight foot soldiers are visible' in notes
     assert 'leads the convoy in addition to the escort on p. 28' in notes
     assert 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.' in notes
 assert 'corner placement, galleries' in scene['description'] and 'invented staging' in scene['description']
 rules = next(j for j in new['journal'] if j['name'] == '规则卡与文书 · Rules cards & handouts')
 card = next(p for p in rules['pages'] if p['name'] == '规则卡 Set-piece rules')['text']['content']
-assert 'with the tower blocking the road, no reinforcements arrive' in card
+assert 'the fallen tower cuts off reinforcements on the north approach' in card
 assert 'then Mongol reinforcements arrive' not in card
 print('PASS: S1 uses its namespaced ID, separate background, and the 15 January GM journal heading.')
 
@@ -157,7 +164,11 @@ for state, tile in tiles.items():
 print('PASS: Standing and fallen tower tiles align on the approach; only the standing tile starts visible.')
 for token in tokens:
     assert token['actorId'] in actors and (root / token['texture']['src'].split('/', 2)[2]).is_file()
-    assert left <= token['x'] <= left + width - token['width'] * grid, token['name']
+    right = left + width
+    if 'Mongol reinforcement horseman' in token['name']:
+        assert token['hidden'] and right <= token['x'] <= right + left - token['width'] * grid, token['name']
+    else:
+        assert left <= token['x'] <= right - token['width'] * grid, token['name']
     assert top <= token['y'] <= top + height - token['height'] * grid, token['name']
 
 
@@ -237,6 +248,25 @@ assert tower['hidden'] and within(tower, 300, 215, 635, 380)
 assert within(reinforcements, 310, 0, 635, 220)
 assert reinforcements['y'] < tower['y'] < min(t['y'] for t in named('Cage cart'))
 assert tower['x'] <= reinforcements['x'] <= tower['x'] + tower['width'] * grid
+reinforcement_route = flags['niuReinforcements']
+assert reinforcement_route['entryX'] == left + width
+riders = {t['_id']: t for t in named('Mongol reinforcement horseman')}
+assert len(riders) == len(reinforcement_route['riders']) == 12
+assert set(riders) == {rider['id'] for rider in reinforcement_route['riders']}
+blockers = [t for t in tokens if not t['hidden']]
+for point in reinforcement_route['riders']:
+    rider = riders[point['id']]
+    assert rider['actorId'] == named('Escort horseman')[0]['actorId']
+    assert (point['homeX'], point['y']) == (rider['x'], rider['y'])
+    slot = dict(rider, x=point['x'])
+    assert within(slot, 1300, 400, width, 696)
+    for blocker in blockers:
+        assert (slot['x'] + slot['width'] * grid <= blocker['x'] or
+                blocker['x'] + blocker['width'] * grid <= slot['x'] or
+                slot['y'] + slot['height'] * grid <= blocker['y'] or
+                blocker['y'] + blocker['height'] * grid <= slot['y']), (slot['name'], blocker['name'])
+    blockers.append(slot)
+print('PASS: Twelve kit horsemen start hidden beyond the east edge and block the road without overlapping staged tokens.')
 assert sum(actors[t['actorId']]['type'] == 'character' for t in tokens) == 4
 for name, position in (('Lu Bluecliff', (340, 400, 575, 525)),
                        ('Shen Pearl', (635, 220, 1000, 385)),
