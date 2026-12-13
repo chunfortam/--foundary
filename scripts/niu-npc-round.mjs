@@ -84,7 +84,7 @@ async function chooseWeapon(actor, distance) {
       if (extreme > 0 && yards <= extreme) return {...weapon, difficulty: yards <= base ? 1 : yards <= long ? 2 : 3};
     }
   }
-  return melee && {...melee, difficulty: 1};
+  if (melee && distance <= canvas.grid.distance) return {...melee, difficulty: 1};
 }
 
 async function attackRoll(chance, rolls) {
@@ -134,7 +134,17 @@ async function resolveAttack(scene, attacker) {
   if (!enemy) return;
   const {token: target, distance} = enemy;
   const weapon = await chooseWeapon(attacker.actor, distance);
-  if (!weapon || !eligibleScene(scene)) return;
+  if (!eligibleScene(scene)) return;
+  const whisper = ChatMessage.getWhisperRecipients("GM").map(user => user.id);
+  if (!whisper.length) throw new Error("No GM recipients for S1 NPC turn");
+  const speaker = ChatMessage.getSpeaker({scene, token: attacker});
+  if (!weapon) {
+    await ChatMessage.create({
+      speaker, whisper,
+      content: `<p>${esc(attacker.name)} closes in on ${esc(target.name)} — no attack (out of reach). Move the token manually.</p>`,
+    });
+    return;
+  }
   const rolls = [];
   const attack = await attackRoll(weapon.chance, rolls);
   let outcome = `Miss. Target: ${hp(target)} HP.`;
@@ -165,12 +175,8 @@ async function resolveAttack(scene, attacker) {
   const difficulty = weapon.difficulty > 1 ? `; needs ${levels[weapon.difficulty]} success` : "";
   const content = result => `<p><strong>${esc(attacker.name)} → ${esc(target.name)}</strong></p>`
     + `<p>${esc(weapon.item.name)}: ${attack.text}${difficulty}. ${defence}</p><p>${prefix}${result}${suffix}</p>`;
-  const whisper = ChatMessage.getWhisperRecipients("GM").map(user => user.id);
-  if (!whisper.length) throw new Error("No GM recipients for S1 NPC turn");
   const message = await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({scene, token: attacker}),
-    whisper,
-    rolls,
+    speaker, whisper, rolls,
     content: content(hit?.text ?? outcome),
   });
   if (message && hit?.apply) await message.update({content: content(await hit.apply())});
