@@ -9792,7 +9792,7 @@
      },
      {
       "title": "Background 背景",
-      "value": "<p>Ling Xuchun 凌序春 is the red-clad sister of Ling Daiqiu 凌代秋. Autumn 秋筠 is dead, the Green Rot 绿腐 has lifted, and Ling has already given the family embroidery needles 绣花针 to the party. Table adaptation (invented): with her brother recovering, she joins the people who stood by her family. She can scout a roofline, open a lock, or talk her way past a watchman.</p><p>Book (p. 53): characteristics, Luck 幸运, and five listed skills.</p><p>Table additions (invented): rogue training, extra gear and untrained Acupoint Strike 点穴 (10%).</p>"
+      "value": "<p>Ling Xuchun 凌序春 is the red-clad sister of Ling Daiqiu 凌代秋. Autumn 秋筠 is dead, the Green Rot 绿腐 has lifted, and Ling has already given the family embroidery needles 绣花针 to the party. Table adaptation (invented): with her brother recovering, she joins the people who stood by her family. She can scout a roofline, open a lock, or talk her way past a watchman.</p><p>Book (p. 53): characteristics, Luck 幸运, and five listed skills.</p><p>Table additions (invented): rogue training (including Disguise and Locksmith), extra gear and untrained Acupoint Strike 点穴 (10%).</p>"
      }
     ]
    },
@@ -10253,7 +10253,7 @@
       "specialization": "",
       "adjustments": {
        "base": 5,
-       "personal": 0
+       "personal": 45
       }
      },
      "flags": {
@@ -10673,7 +10673,7 @@
       "specialization": "",
       "adjustments": {
        "base": 1,
-       "personal": 34
+       "personal": 59
       }
      },
      "flags": {
