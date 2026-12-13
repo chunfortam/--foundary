@@ -6,7 +6,7 @@ from content import LING_ADAPTATION, LING_BOOK_DODGE, LING_BOOK_SWIM, LING_DISGU
 TOGHAN_STATS = 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.'
 NIU_BATTLE_MUSIC = '吾往矣 (Wu Wang Yi)'
 NIU_BATTLE_FILE = 'local/wu_wang_yi.ogg'
-NIU_BATTLE_NOTE = f'Battle music: {NIU_BATTLE_MUSIC}. Save your local Ogg audio as assets/music/{NIU_BATTLE_FILE} inside the module folder. Without the file, S1 has no music.'
+NIU_BATTLE_NOTE = f'S1 starts silent. “Collapse the gate-tower” starts {NIU_BATTLE_MUSIC} on a loop; “Raise the gate-tower (reset)” stops it. Save your local Ogg audio as assets/music/{NIU_BATTLE_FILE} inside the module folder. Without the file, S1 has no music.'
 
 def H(en, zh='', lvl=2): return f'<h{lvl}>{en}' + (f' <span class="zh-tag">{zh}</span>' if zh else '') + f'</h{lvl}>'
 def P(t): return f'<p>{t}</p>'
@@ -210,8 +210,8 @@ def crossing_html():
     s += P('A crowd, a strange heavy mood. Today\'s body is a white-haired old man with one arm, a spear through his throat holding him in the air: the <b>Hermit of Mount Crag 山阳道人</b>. His face is calm, as if he had long expected this. HO1: SAN 1/1D3 if he mattered. From the crowd: Ashu went up Mount Crag to repay the pupil\'s sword-cut and took the seventy-year-old hermit, "and gave him a cut back — the hermit\'s famous Stillwater is three feet long, and Ashu\'s horse-cutting sabre took him in half". And: Ashu will behead the Song officials who refuse to submit, Niu among them, in a few days, "lucky young Commander Fan surrendered so fast".')
     s += H('15 January, noon: the rescue of Niu', '一月十五日 · 劫法场')
     s += GM(NIU_BATTLE_NOTE)
-    s += P('Niu is brought from the gaol: ' + ROLL('1D4+2') + ' horsemen, ' + ROLL('1D4+4') + ' foot soldiers, three cage carts with draught horses. <b>Show the players the rules card "The rescue".</b>')
-    s += GM('The book calls for a secret 1D3 roll for Niu’s cart (p. 28). By the GM’s table ruling, Niu starts visible in the middle cart, as one of its three prisoners.')
+    s += P('Niu is brought from the gaol in one of three horse-drawn cage carts. The book rolls ' + ROLL('1D4+2') + ' horsemen and ' + ROLL('1D4+4') + ' foot soldiers (p. 28). <b>Show the players the rules card "The rescue".</b>')
+    s += GM('The book calls for a secret 1D3 roll for Niu’s cart (p. 28). By the GM’s table ruling, Niu starts visible in the middle cart, as one of its three prisoners. All eight other prisoners and all six horsemen and eight foot soldiers are visible at the start.')
     s += GM('By the GM’s table ruling, General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. Use his stats from “Blood debt: killing Toghan”: ' + TOGHAN_STATS)
     s += GM('<b>Players’ plan:</b> ambush the carts as they round the corner shown on S2 (invented placement), then bring the painted gate-tower down behind the last cart. The GM rules on how the party brings it down. In S1, run “Collapse the gate-tower” when it falls and “Raise the gate-tower (reset)” to restore the starting view. The book’s reinforcements arrive after five rounds (pp. 28–29); by the GM’s table ruling, the reinforcements do not arrive with the tower blocking the road. Keep their marker hidden in S1.')
     s += UL([
