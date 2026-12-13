@@ -705,13 +705,12 @@ def niu_token(key, x, y, **kwargs):
 
 
 NIU_CARTS = [(590, 526), (866, 526), (1142, 526)]
-SC.append(scene(NIU_RESCUE, NC.ART, 64,
+RESCUE = scene(NIU_RESCUE, NC.ART, 64,
     [niu_token('pc1', 448, 420), niu_token('pc2', 668, 280), niu_token('pc3', 600, 752),
      niu_token('fang', 746, 280, hidden=True), niu_token('du', 826, 278, hidden=True),
      niu_token('qu', 114, 579, hidden=True), niu_token('jiang_tower', 400, 753, hidden=True),
      niu_token('jiang_loft', 487, 752, hidden=True), niu_token('ling_xuchun', 708, 750, hidden=True),
      niu_token('song', 911, 231, hidden=True),
-     niu_token('niu', 320, 802, hidden=True),
      niu_token('god_arm_bow', 752, 349, hidden=True, w=0.75, h=0.75),
      niu_token('gate_tower', 310, 220, hidden=True, w=5, h=2.25)] +
     [niu_token('cage_cart', x, y, name=f'囚车 Cage cart {i}', w=2.1, h=1.15)
@@ -720,7 +719,9 @@ SC.append(scene(NIU_RESCUE, NC.ART, 64,
      for i, (x, y) in enumerate(NIU_CARTS, 1)] +
     [niu_token('cage_prisoner', x + 11 + 40 * j, y + 20,
        name=f'戴镣囚犯 Prisoner {i}.{j+1}', hidden=True, w=0.55, h=0.55)
-     for i, (x, y) in enumerate(NIU_CARTS, 1) for j in range(3)] +
+     for i, (x, y) in enumerate(NIU_CARTS, 1) for j in range(3) if (i, j) != (2, 1)] +
+    [niu_token('cage_prisoner', 320, 802, name='戴镣囚犯 Prisoner 2.2', hidden=True, w=0.55, h=0.55),
+     niu_token('niu', NIU_CARTS[1][0] + 51, NIU_CARTS[1][1] + 20, w=0.55, h=0.55)] +
     [niu_token('niu_rider', x, y, name=f'押送骑兵 Escort horseman {i}', hidden=i > 3)
      for i, (x, y) in enumerate([(1440, 515), (524, 550), (997, 452), (1430, 616), (550, 454), (1047, 615)], 1)] +
     [niu_token('niu_foot', x, y, name=f'押送步兵 Escort foot soldier {i}', hidden=i > 5)
@@ -731,10 +732,18 @@ SC.append(scene(NIU_RESCUE, NC.ART, 64,
     [niu_token('soldier', 443, 111, name='蒙古援军 Mongol reinforcements (group marker)', hidden=True)],
     notes='<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p>'
           '<p>15 January · book p.28. Show the players the rescue rules card. Roll 1D4+2 horsemen and 1D4+4 foot soldiers; the minimum is visible, and the extras start hidden. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p>'
-          '<p>Secretly roll 1D3 for Niu’s cart. Keep the three anonymous prisoner markers per cart concealed until needed; one marker stands for Niu in the chosen cart. When he is identified, swap that marker for the hidden General Niu token at the south gallery. Never add him as a tenth prisoner.</p>'
-          '<p>The carts have turned east. The painted gate-tower lies across the north approach behind them; its wreckage is painted into the map, with the tower token hidden over it. The GM rules on how the party brings it down. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
+          '<p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces. The eight anonymous prisoners aboard start hidden. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p>'
+          '<p>The carts have turned east. The painted gate-tower starts upright over the north approach behind them. The GM rules on how the party brings it down; run <b>Collapse the gate-tower</b> in S1 to show the wreckage, or <b>Raise the gate-tower (reset)</b> to restore the starting view. Leave the old tower token hidden; the tiles show the tower. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
           '<p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>',
-    w=NC.SIZE[0], h=NC.SIZE[1]))
+    w=NC.SIZE[0], h=NC.SIZE[1])
+left, top, right, bottom = NC.TOWER_BOUNDS
+RESCUE['tiles'] = [
+    chase_overlay(f'{NIU_RESCUE_KEY}:tower:{state}', art,
+                  (left + 192, top + 128, right + 192, bottom + 128), 0, {'niuTower': state})
+    | {'hidden': state == 'fallen'}
+    for state, art in NC.TOWERS.items()
+]
+SC.append(RESCUE)
 AUTUMN_CHASE = 'F5 · The Autumn Chase 秋筠'
 IDNAME[AUTUMN_CHASE] = 'front:autumn-chase'
 CHASE = scene(AUTUMN_CHASE, 'autumn_chase.webp', AC.TOKEN_SIZE,
@@ -905,6 +914,25 @@ def race_macro(key, name):
 
 
 MACROS.extend(race_macro(key, name) for key, name in WR.MACROS.items())
+
+
+def niu_tower_macro(state, name):
+    command = chase_guard(RESCUE, 'Open S1: Niu’s cage carts first.') + (
+        f'const towerState = tile => tile.flags["{MOD}"]?.niuTower;\n'
+        'const standing = scene.tiles.filter(tile => towerState(tile) === "standing");\n'
+        'const fallen = scene.tiles.filter(tile => towerState(tile) === "fallen");\n'
+        'if (standing.length !== 1 || fallen.length !== 1) return ui.notifications.warn("Expected one standing and one fallen gate-tower tile in S1.");\n'
+        'await scene.updateEmbeddedDocuments("Tile", [\n'
+        f'  {{_id: standing[0].id, hidden: {str(state == "fallen").lower()}}},\n'
+        f'  {{_id: fallen[0].id, hidden: {str(state == "standing").lower()}}}\n'
+        ']);')
+    return {'_id': rid(f'macro:{NIU_RESCUE_KEY}:tower:{state}'), 'name': name, 'type': 'script', 'author': None,
+            'img': 'icons/svg/village.svg', 'scope': 'global', 'command': command,
+            'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {}}
+
+
+MACROS.extend([niu_tower_macro('fallen', 'Collapse the gate-tower'),
+               niu_tower_macro('standing', 'Raise the gate-tower (reset)')])
 SFX_FILES = [('slash', '斩 Slash — the father\'s head (HO2 intro)', '54427377-sword-slash-476148.mp3', False),
              ('arrow', '箭 Arrows — the volley from the bank (Night Crossing)', 'dennish18-arrow-146420.mp3', False),
              ('battle', '战 Battle — sword on sword, loop (fights)', 'freesound_community-sword-against-sword-6341.mp3', True)]

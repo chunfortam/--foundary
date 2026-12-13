@@ -9,7 +9,9 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 MAPS = ROOT / 'assets/maps'
-ART = 'street_niu_corner.webp'
+ART = 'street_niu_approach.webp'
+TOWERS = {'standing': 'street_niu_tower_standing.webp', 'fallen': 'street_niu_tower_fallen.webp'}
+TOWER_BOUNDS = (282, 63, 660, 398)
 SIZE = (1536, 1024)
 RESAMPLE = Image.Resampling.LANCZOS
 
@@ -60,6 +62,25 @@ def fallen_tower(canvas, source):
         canvas.alpha_composite(fragment, (x, y))
 
 
+def standing_tower(canvas, source):
+    fragment = source.crop((581, 40, 955, 308)).convert('RGBA')
+    mask = Image.new('L', fragment.size)
+    ImageDraw.Draw(mask).polygon([
+        (8, 54), (26, 65), (47, 38), (48, 15), (69, 0), (82, 23), (140, 16),
+        (288, 16), (312, 8), (327, 1), (330, 25), (321, 46), (353, 61),
+        (370, 57), (355, 85), (339, 92), (341, 126), (323, 156), (326, 227),
+        (336, 234), (335, 257), (306, 260), (294, 245), (294, 151), (280, 124),
+        (259, 139), (227, 137), (197, 129), (164, 139), (128, 130), (111, 154),
+        (93, 171), (93, 241), (86, 255), (58, 250), (55, 234), (61, 218),
+        (59, 151), (43, 131), (44, 108), (24, 98), (21, 79)], fill=255)
+    fragment.putalpha(mask.filter(ImageFilter.GaussianBlur(1.1)))
+    fragment = fragment.resize((352, 252), RESAMPLE)
+    shadow = Image.new('RGBA', fragment.size, (39, 25, 19, 0))
+    shadow.putalpha(fragment.getchannel('A').filter(ImageFilter.GaussianBlur(6)).point(lambda a: a * 0.40))
+    canvas.alpha_composite(shadow, (300, 99))
+    canvas.alpha_composite(fragment, (294, 91))
+
+
 def render():
     with Image.open(MAPS / 'street_niu.webp') as image:
         source = image.convert('RGB')
@@ -80,9 +101,11 @@ def render():
     patch(canvas, source, (1045, 549, 1495, 1024), (305, 676, 602, 348),
           [(318, 714), (366, 717), (415, 705), (507, 705), (590, 703), (691, 693),
            (782, 689), (880, 693), (904, 723), (906, 1023), (315, 1023)], 13)
-    canvas = canvas.convert('RGBA')
-    fallen_tower(canvas, source)
-    canvas.convert('RGB').save(MAPS / ART, 'WEBP', quality=93, method=6)
+    canvas.save(MAPS / ART, 'WEBP', quality=93, method=6)
+    for state, painter in (('standing', standing_tower), ('fallen', fallen_tower)):
+        overlay = Image.new('RGBA', SIZE)
+        painter(overlay, source)
+        overlay.crop(TOWER_BOUNDS).save(MAPS / TOWERS[state], 'WEBP', lossless=True, method=6)
 
 
 def previews(directory):
@@ -90,9 +113,9 @@ def previews(directory):
     (scene,) = [s for s in adventure['scenes'] if s['background']['src'].endswith('/' + ART)]
     with Image.open(MAPS / ART) as art:
         stage = art.convert('RGBA')
-    stage.save(directory / 'niu-s1-corner-art.png')
     grid = scene['grid']['size']
     left, top = (grid * math.ceil(d * scene['padding'] / grid) for d in stage.size)
+    tokens = Image.new('RGBA', stage.size)
     for token in scene['tokens']:
         if token['hidden']:
             continue
@@ -100,9 +123,15 @@ def previews(directory):
             token_art = art.convert('RGBA')
         w, h = (round(token[side] * grid) for side in ('width', 'height'))
         token_art.thumbnail((w, h), RESAMPLE)
-        stage.alpha_composite(token_art, (token['x'] - left + (w-token_art.width)//2,
-                                          token['y'] - top + (h-token_art.height)//2))
-    stage.save(directory / 'niu-s1-corner-staged.png')
+        tokens.alpha_composite(token_art, (token['x'] - left + (w-token_art.width)//2,
+                                           token['y'] - top + (h-token_art.height)//2))
+    for tile in scene['tiles']:
+        state = tile['flags']['gongruo-session0']['niuTower']
+        with Image.open(ROOT / tile['texture']['src'].split('/', 2)[2]) as art:
+            view = stage.copy()
+            view.alpha_composite(art.convert('RGBA'), (tile['x'] - left, tile['y'] - top))
+        view.alpha_composite(tokens)
+        view.save(directory / f'niu-s1-tower-{state}.png')
 
 
 if __name__ == '__main__':
