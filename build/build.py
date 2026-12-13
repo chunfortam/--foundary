@@ -471,7 +471,7 @@ SC = [
        [T(A['pc1'], 5.2, 1.4), T(A['pc2'], 7.3, 1.8), T(A['pc3'], 9.4, 1.4), T(A['qu'], 2.6, 4.6), T(A['jiang_tower'], 4.6, 5.2), T(A['jiang_loft'], 7.2, 5.6), T(A['yue'], 3.4, 3.2, hidden=True), T(A['liu'], 9.2, 2.6, hidden=True)], 0.3,
        '<p>越南柯（十二日晚）与刘卿堂（十三日晨）为隐藏标记，加时用。Doctor Yue (evening of the 12th) and Captain Liu (dawn of the 13th) are hidden tokens for the extended Day One.</p>'),
 ]
-# ---------------- music (Kevin MacLeod, incompetech.com, CC BY 4.0) ----------------
+# ---------------- music (bundled Kevin MacLeod tracks and optional local S1 audio) ----------------
 # One track per scene: (title, file, scene number, what it is for). Lightless Dawn is a spare for any Gla'aki moment.
 TRACKS = [('Eastern Thought', 'Eastern_Thought.ogg', ('0', '0a', '1'), '标题·庆功宴 Title, idle screen, Banquet'),
           ('River Flute', 'River_Flute.ogg', ('0c', 'R1'), '汉江两岸·渔民棚屋 Regional map, fishermen\'s huts'),
@@ -491,9 +491,11 @@ TRACKS = [('Eastern Thought', 'Eastern_Thought.ogg', ('0', '0a', '1'), '标题·
           ('Mountain Emperor', 'Mountain_Emperor.ogg', ('15',), '东码头 Warship raid'),
           ('Ripples', 'Ripples.ogg', ('16',), '解佩亭 Ruined Pavilion'),
           ('Clash Defiant', 'Clash_Defiant.ogg', ('17',), '塔楼 Watchtower, the last night'),
-          ('Lightless Dawn', 'Lightless_Dawn.ogg', ('R2',), '芦苇荡 · 格拉基 The reeds, Gla\'aki dread')]
-PL = {'_id': rid('playlist:session0'), 'name': '公若渡河 · Music', 'description': 'Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0', 'mode': 0, 'playing': False, 'fade': 2000, 'channel': 'music', 'sort': 0, 'seed': 0, 'flags': {}, 'folder': None,
-      'sounds': [{'_id': rid('sound:' + f), 'name': f'{t} — {use}', 'path': f'modules/{MOD}/assets/music/{f}', 'channel': 'music', 'playing': False, 'repeat': True, 'volume': 0.5, 'fade': 2000, 'sort': i, 'flags': {}, 'description': f'{t} Kevin MacLeod (incompetech.com) CC BY 4.0'} for i, (t, f, nums, use) in enumerate(TRACKS)]}
+          ('Lightless Dawn', 'Lightless_Dawn.ogg', ('R2',), '芦苇荡 · 格拉基 The reeds, Gla\'aki dread'),
+          (CP.NIU_BATTLE_MUSIC, CP.NIU_BATTLE_FILE, ('S1',), '救援牛富 Rescue of Niu (local audio)')]
+PL = {'_id': rid('playlist:session0'), 'name': '公若渡河 · Music', 'description': 'Bundled tracks: Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0. S1 uses optional local audio, not included.', 'mode': 0, 'playing': False, 'fade': 2000, 'channel': 'music', 'sort': 0, 'seed': 0, 'flags': {}, 'folder': None,
+      'sounds': [{'_id': rid('sound:' + f), 'name': f'{t} — {use}', 'path': f'modules/{MOD}/assets/music/{f}', 'channel': 'music', 'playing': False, 'repeat': True, 'volume': 0.5, 'fade': 2000, 'sort': i, 'flags': {},
+                  'description': CP.NIU_BATTLE_NOTE if f == CP.NIU_BATTLE_FILE else f'{t} Kevin MacLeod (incompetech.com) CC BY 4.0'} for i, (t, f, nums, use) in enumerate(TRACKS)]}
 # Extended session 0: the Street Crossing at noon on the 12th (1536x1024 map, 24x16 squares).
 STREET = scene('6 · 街口 The Street Crossing (Day One, noon)', 'street.webp', 64,
                [T(A['pc1'], 6.4, 12.8), T(A['pc2'], 10.2, 12.4), T(A['pc3'], 14, 12.8)] +
@@ -734,6 +736,7 @@ RESCUE = scene(NIU_RESCUE, NC.ART, 64,
     [niu_token('soldier', 443, 111, name='蒙古援军 Mongol reinforcements (group marker)', hidden=True)],
     notes='<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p>'
           '<p>15 January · book p.28. Show the players the rescue rules card. Roll 1D4+2 horsemen and 1D4+4 foot soldiers; the minimum is visible, and the extras start hidden. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p>'
+          f'<p>{CP.NIU_BATTLE_NOTE}</p>'
           '<p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: ' + CP.TOGHAN_STATS + '</p>'
           '<p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces. The eight anonymous prisoners aboard start hidden. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p>'
           '<p>The carts have turned east. The painted gate-tower starts upright over the north approach behind them. The GM rules on how the party brings it down; run <b>Collapse the gate-tower</b> in S1 to show the wreckage, or <b>Raise the gate-tower (reset)</b> to restore the starting view. Leave the old tower token hidden; the tiles show the tower. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
@@ -789,7 +792,7 @@ SC.insert(2, TWIN)
 # Music: every scene plays its own track when activated (scene number -> track, from TRACKS).
 SOUND = {n: PL['sounds'][i]['_id'] for i, (t, f, nums, use) in enumerate(TRACKS) for n in nums}
 SOUND.update({n: next(s['_id'] for s in PL['sounds'] if s['name'].startswith(track + ' — ')) for n, track in
-              [('F1', 'Guzheng City'), ('F2', 'Guzheng City'), ('F3', 'Decline'), ('F4', 'Eastminster'), ('F6', 'Eastminster'), ('S1', 'Asian Drums'), ('S2', 'Eastminster')]})
+              [('F1', 'Guzheng City'), ('F2', 'Guzheng City'), ('F3', 'Decline'), ('F4', 'Eastminster'), ('F6', 'Eastminster'), ('S2', 'Eastminster')]})
 for sc_ in SC + [RACE]:
     sc_['playlist'] = PL['_id']; sc_['playlistSound'] = SOUND[sc_['name'].split(' · ')[0]]
 # Hotbar macros: one click opens an HO portrait full-screen for the GM and pushes it to every player (the TV).
@@ -991,7 +994,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.40', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.41', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

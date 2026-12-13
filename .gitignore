@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 /ai/
 *.zip
+/assets/music/local/*
+!/assets/music/local/README.md

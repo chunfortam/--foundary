@@ -53,7 +53,7 @@ Ling uses the book's characteristics, Luck 65, and three of its five skill ratin
 - General Niu has no stats in the original; the sheet uses GM estimates.
 - Portraits and round tokens for all 16 actors are AI-generated (OpenAI gpt-image) in a Chinese ink-wash style.
 - Sound effects: playlist 音效 Sound effects — 斩 Slash (HO2 intro), 箭 Arrows (Night Crossing volley), 战 Battle (sword-on-sword loop for fights); mp3s from pixabay.com under the Pixabay Content License.
-- Music: one Kevin MacLeod track per scene, 19 in the playlist (18 linked to the 21 scenes, plus Lightless Dawn as a spare for Gla'aki). Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+- Music: 19 bundled Kevin MacLeod tracks (incompetech.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). S1 instead loops [吾往矣 (Wu Wang Yi)](https://www.youtube.com/watch?v=X1YEIbBTd28) if you supply `assets/music/local/wu_wang_yi.ogg` in the module folder. The audio is not included; without it, S1 has no music. See [local audio setup](assets/music/local/README.md).
 - Maps are AI-generated (OpenAI gpt-image) for this kit, 3072x2048, gridless art with the Foundry grid set per scene (128 px = 1.5 m; coffin shop 256 px). Nudge the grid in Scene Configuration if squares feel off.
 
 

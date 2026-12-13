@@ -15,24 +15,26 @@ ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root, text=True)
                  .replace('Du Guanshan', 'Du Hillwatch'))
 new = json.loads((root / 'adventure.json').read_text())
+LOCAL_MUSIC = 'assets/music/local/wu_wang_yi.ogg'
 TOGHAN_ID = '3LEbrX7jwD9sqwo2'
-new_scenes = {scene['_id']: dict(scene) for scene in new['scenes']}
+new_scenes = {scene['_id']: scene for scene in new['scenes']}
 for before in old['scenes']:
     if before['name'].startswith('S1 · '):
         after = new_scenes[before['_id']]
         before['description'] = after['description']
-        after_tokens = {token['_id']: token for token in after['tokens'] if token['actorId'] != TOGHAN_ID}
-        assert {token['_id'] for token in before['tokens']} == set(after_tokens)
-        for token in before['tokens']:
-            if token['name'].endswith('Escort horseman 1'):
-                token['x'] = after_tokens[token['_id']]['x']
-        after['tokens'] = list(after_tokens.values())
+        before['playlistSound'] = after['playlistSound']
 new_journals = {j['_id']: j for j in new['journal']}
 for journal in old['journal']:
     for page in journal['pages']:
-        if page['name'] in ('街口 Street Crossing', 'Planning the rescue'):
+        if page['name'] == '街口 Street Crossing':
             current = next(p for p in new_journals[journal['_id']]['pages'] if p['_id'] == page['_id'])
             page['text']['content'] = current['text']['content']
+playlists = {p['_id']: p for p in new['playlists']}
+for playlist in old['playlists']:
+    if playlist['name'] == '公若渡河 · Music':
+        playlist['description'] = playlists[playlist['_id']]['description']
+        (local_sound,) = [s for s in playlists[playlist['_id']]['sounds'] if s['path'].split('/', 2)[2] == LOCAL_MUSIC]
+        playlist['sounds'].append(local_sound)
 for key, before in old.items():
     if isinstance(before, list):
         by_id = new_scenes if key == 'scenes' else {doc['_id']: doc for doc in new[key]}
@@ -59,6 +61,17 @@ print('PASS: Du Hillwatch’s actor, prototype token, and journal link use the b
 
 (scene,) = [s for s in new['scenes'] if s['name'].startswith('S1 · ')]
 alphabet = string.ascii_letters + string.digits
+assert scene['playlist'] in playlists
+assert scene['playlistSound'] == local_sound['_id']
+assert local_sound in playlists[scene['playlist']]['sounds']
+assert local_sound['name'].startswith('吾往矣 (Wu Wang Yi)') and local_sound['repeat']
+sound_digest = hashlib.sha256(b'sound:local/wu_wang_yi.ogg').digest()
+assert local_sound['_id'] == ''.join(alphabet[b % len(alphabet)] for b in sound_digest[:16])
+for playlist in playlists.values():
+    for sound in playlist['sounds']:
+        asset = sound['path'].split('/', 2)[2]
+        assert asset == LOCAL_MUSIC or (root / asset).is_file(), asset
+print('PASS: S1 alone loops Wu Wang Yi; only its explicit local audio path may be absent.')
 digest = hashlib.sha256(b'scene:crossing:niu-rescue').digest()
 assert scene['_id'] == ''.join(alphabet[b % len(alphabet)] for b in digest[:16])
 assert (scene['width'], scene['height'], scene['grid']['size']) == (1536, 1024, 64)
@@ -81,6 +94,7 @@ assert 'Keep their group marker hidden' in scene['description']
 assert 'visible in the middle cart (cart 2)' in scene['description'] and '1D3 as in the book (p. 28)' in scene['description']
 assert 'secret 1D3 roll' in page['text']['content'] and 'starts visible in the middle cart' in page['text']['content']
 for notes in (scene['description'], page['text']['content']):
+    assert '吾往矣 (Wu Wang Yi)' in notes and LOCAL_MUSIC in notes and 'S1 has no music' in notes
     assert 'leads the convoy in addition to the escort on p. 28' in notes
     assert 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.' in notes
 assert 'corner placement, galleries' in scene['description'] and 'invented staging' in scene['description']
