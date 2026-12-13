@@ -52,6 +52,7 @@ let currentAdventurePayload = adventureJson;
 let failImportContent = false;
 
 globalThis.Hooks = {
+  on(name, fn) { hookCallbacks[name] = fn; },
   once(name, fn) { hookCallbacks[name] = fn; },
 };
 globalThis.fetch = async () => ({
