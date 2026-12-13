@@ -231,9 +231,9 @@ npc('fang', '方未名 Nameless Fang', dict(str=70, con=55, siz=60, dex=70, app=
 ch_ling = dict(str=65, con=60, siz=65, dex=70, app=65, int=60, pow=50, edu=45)
 ling = npc('ling_xuchun', C.LING_NAME, ch_ling, [('i.skill.fighting-sword', 70), ('i.skill.dodge', 70), ('i.skill.spot-hidden', 65), ('i.skill.climb', 60), ('i.skill.swim', C.LING_SWIM)], [weapon('Twin sabres 双弯刀', '1D8', 'i.skill.fighting-sword', addb=True, img='icons/weapons/swords/scimitar-worn-blue.webp'), FIST()], '凌', (170, 40, 40, 255),
     '<p>' + C.PC_PUBLIC[4]['looks_en'] + '</p>', '<p>' + C.PC_PUBLIC[4]['en'] + '</p>'
-    '<p>Book (p. 53): characteristics, Luck 幸运, Large Blades, Dodge, Spot Hidden and Climb. '
-    f'{C.LING_SWIM_RULING}</p>'
-    '<p>Table additions (invented): rogue training (including Disguise and Locksmith), extra gear and untrained Acupoint Strike 点穴 (10%).</p>',
+    '<p><small>Book (p. 53): characteristics, Luck 幸运, Large Blades, Dodge, Spot Hidden and Climb. '
+    f'{C.LING_SWIM_RULING} Table additions (invented): rogue training (including Disguise and Locksmith), '
+    'extra gear and untrained Acupoint Strike 点穴 (10%). Background per GM.</small></p>',
     disposition=1, link=True, atype='character', idkey=LING_LEGACY_NAME, luck=65)
 ling['system']['infos']['occupation'] = C.LING_OCCUPATION
 ling_rogue = {'i.skill.stealth': 70, 'i.skill.sleight-of-hand': 45, 'i.skill.disguise': 50, 'i.skill.locksmith': 60,
