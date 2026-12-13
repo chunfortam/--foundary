@@ -56,18 +56,24 @@ assert {a['_id']: a for a in old['actors'] if a['type'] == 'character' and a['_i
     a['_id']: a for a in new['actors'] if a['type'] == 'character' and a['_id'] != ling['_id']}
 skills = {item['name']: item for item in ling['items'] if item['type'] == 'skill'}
 for name, rating in {
-    'Fighting (Sword)': 70, 'Dodge': 70, 'Spot Hidden': 65, 'Climb': 60, 'Swim': 60,
-    'Stealth': 55, 'Sleight of Hand': 45, 'Disguise': 50, 'Locksmith': 60, 'Jump': 35, 'Listen': 40, 'Fast Talk': 35,
+    'Fighting (Sword)': 70, 'Dodge': 70, 'Spot Hidden': 65, 'Climb': 60, 'Swim': 40,
+    'Stealth': 70, 'Sleight of Hand': 45, 'Disguise': 50, 'Locksmith': 60, 'Jump': 35, 'Listen': 40, 'Fast Talk': 35,
 }.items():
     adjustments = skills[name]['system']['adjustments']
     base = 35 if name == 'Dodge' else int(adjustments['base'])
     assert base + adjustments['personal'] == rating, name
-print('PASS: Ling has Disguise 50 and Locksmith 60; her book skill ratings are unchanged.')
+background, = [bio['value'] for bio in ling['system']['biography'] if bio['title'] == 'Background 背景']
+assert 'Swim lowered to 40 by GM ruling (book 60).' in background
+assert 'The investigators defeated Autumn 秋筠 and saved Ling Daiqiu 凌代秋 from the Green Rot 绿腐.' in background
+assert 'To repay them for saving her brother, Ling Xuchun 凌序春 now rides with them.' in background
+assert 'Background per GM.</small>' in background
+print('PASS: Ling has Stealth 70 and Swim 40 by GM ruling (book 60); her other skill ratings are unchanged.')
 assert skills['Acupoint Strike 点穴']['system']['adjustments'] == {'base': 10, 'personal': 0}
 assert not any('绣花针' in item['name'] for item in ling['items'])
 letter, = [j for j in new['journal'] if j['name'] == 'Letter from Ling Xuchun 凌序春']
 text = letter['pages'][0]['text']['content']
-assert 'Autumn 秋筠 is dead' in text and '绣花针</span> I gave you' in text
+assert 'You defeated Autumn 秋筠 and saved my brother, Ling Daiqiu 凌代秋, from the Green Rot 绿腐.' in text
+assert '绣花针</span> I gave you' in text
 town = next(s for s in new['scenes'] if s['name'].startswith('7 · '))
 town_ling, = [t for t in town['tokens'] if t['actorId'] == ling['_id']]
 assert town_ling['hidden'] and town_ling['actorLink']
