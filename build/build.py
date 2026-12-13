@@ -742,6 +742,7 @@ RESCUE = scene(NIU_RESCUE, NC.ART, 64,
           f'<p>{CP.NIU_BATTLE_NOTE}</p>'
           f'<p>{CP.NIU_MARCH_NOTE}</p>'
           f'<p>{CP.NIU_REINFORCEMENT_NOTE}</p>'
+          f'<p>{CP.NIU_MARCH_SPEED_NOTE}</p>'
           '<p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: ' + CP.TOGHAN_STATS + '</p>'
           '<p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces, and all eight other prisoners are visible. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p>'
           '<p>The painted gate-tower starts upright over the north approach. The GM rules on how the party brings it down. Leave the old tower token and the old reinforcement group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'

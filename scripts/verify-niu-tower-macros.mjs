@@ -102,9 +102,22 @@ globalThis.game = game;
 globalThis.ui = ui;
 const register = (event, callback) => hooks.set(event, callback);
 globalThis.Hooks = {on: register, once: register};
-game.settings = {register() {}};
+const settings = new Map();
+let speed;
+game.settings = {
+  register(mod, key, config) { settings.set(`${mod}.${key}`, config); },
+  get(mod, key) {
+    assert.equal(key, 'marchSpeed');
+    return speed ?? settings.get(`${mod}.${key}`).default;
+  },
+};
 await import('./update.mjs');
 hooks.get('init')();
+const marchSettings = settings.get('gongruo-session0.marchSpeed');
+assert.equal(marchSettings.scope, 'world');
+assert.equal(marchSettings.config, true);
+assert.equal(marchSettings.type, Number);
+assert.equal(marchSettings.default, 0.625);
 const updateScene = hooks.get('updateScene');
 await updateScene(scene, {active: true}, {}, 'gm');
 assert.equal(track.playing, false);
@@ -182,8 +195,10 @@ try {
   const passenger = memberPos(niu.id);
   const aboard = Math.hypot(passenger.x - anchor.x, passenger.y - anchor.y);
   let sawNorth = false;
-  for (let i = 0; i < 180; i++) {
+  for (let i = 0; i < 360; i++) {
+    const northY = !cart.hidden && cart.rotation === 90 ? cart.y : null;
     await tick();
+    if (northY !== null && cart.rotation === 90) assert.equal(cart.y - northY, 5);
     sawNorth ||= !niu.hidden && !cart.hidden && cart.rotation === 90;
     if (!niu.hidden && !cart.hidden) assert.ok(Math.abs(distance() - aboard) < 1.5);
     if (!cart.hidden && cart.rotation > 0 && cart.rotation < 90) break;
@@ -205,10 +220,20 @@ try {
   await march();
   assert.deepEqual(stage(), stopped);
   await raise();
+  speed = 1.25;
   const replay = march();
   await flush();
   assert.deepEqual(stage(), atEntry);
-  for (let i = 0; timers.size && i < 180; i++) await tick();
+  let measuredConvoySpeed = false;
+  for (let i = 0; timers.size && i < 180; i++) {
+    const northY = !cart.hidden && cart.rotation === 90 ? cart.y : null;
+    await tick();
+    if (northY !== null && cart.rotation === 90) {
+      assert.equal(cart.y - northY, 10);
+      measuredConvoySpeed = true;
+    }
+  }
+  assert.ok(measuredConvoySpeed);
   assert.equal(timers.size, 0);
   await replay;
   assert.deepEqual(stage(), original);
@@ -232,20 +257,25 @@ try {
   assert.equal(timers.size, 0);
   assert.deepEqual(home(), initial);
 
+  speed = undefined;
   const entering = arrive();
   await flush();
   await arrive();
   await tick();
   assert.ok(riders.some(token => !token.hidden) && riders.some(token => token.hidden));
   assert.ok(riders.filter(token => !token.hidden).every(token => token.x < reinforcementRoute.entryX));
+  assert.equal(Math.min(...riders.map(token => token.x)), reinforcementRoute.entryX - 5);
   await raise();
   await entering;
   assert.equal(timers.size, 0);
   assert.deepEqual(home(), initial);
 
   await collapse();
+  speed = 1.25;
   const secondArrival = arrive();
   await flush();
+  await tick();
+  assert.equal(Math.min(...riders.map(token => token.x)), reinforcementRoute.entryX - 10);
   for (let i = 0; timers.size && i < 30; i++) await tick();
   await secondArrival;
   assert.equal(timers.size, 0);
@@ -263,3 +293,4 @@ try {
 }
 console.log('PASS: The full S1 convoy enters from the north, keeps Niu aboard around the corner, halts on collapse, and can replay to its staged positions.');
 console.log('PASS: S1 reinforcements enter from the east with the tower down; reset cancels their arrival and hides them back off-map.');
+console.log('PASS: Both S1 marches use the 0.625 squares/s world default and read the changed speed on replay.');

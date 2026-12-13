@@ -18,6 +18,7 @@ ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root, text=True)
                  .replace('Du Guanshan', 'Du Hillwatch'))
 new = json.loads((root / 'adventure.json').read_text())
+unchanged_adventure = old == new
 LOCAL_MUSIC = 'assets/music/local/wu_wang_yi.ogg'
 TOGHAN_ID = '3LEbrX7jwD9sqwo2'
 actors = {a['_id']: a for a in new['actors']}
@@ -81,8 +82,11 @@ for key, before in old.items():
 
 before_module = json.loads(subprocess.check_output(['git', 'show', f'{ref}:module.json'], cwd=root))
 after_module = json.loads((root / 'module.json').read_text())
-assert tuple(map(int, after_module['version'].split('.'))) > tuple(map(int, before_module['version'].split('.')))
-print('PASS: Existing document IDs are stable and the module version increased.')
+if unchanged_adventure and before_module == after_module:
+    print('PASS: Adventure documents and module version match the reference.')
+else:
+    assert tuple(map(int, after_module['version'].split('.'))) > tuple(map(int, before_module['version'].split('.')))
+    print('PASS: Existing document IDs are stable and the module version increased.')
 
 (du,) = [a for a in new['actors'] if a['name'] == '杜观山 Du Hillwatch']
 assert du['prototypeToken']['name'] == du['name']
@@ -134,6 +138,7 @@ for notes in (scene['description'], page['text']['content']):
     assert '“Collapse the gate-tower” starts' in notes and '“Raise the gate-tower (reset)” stops it' in notes
     assert '车队入场 Convoy rides in' in notes and 'halts it in place' in notes
     assert 'no automatic reinforcements' in notes and '援军到 Reinforcements arrive' in notes
+    assert 'March speed (grid squares per second)' in notes and '0.625' in notes
     assert 'all six horsemen and eight foot soldiers are visible' in notes
     assert 'leads the convoy in addition to the escort on p. 28' in notes
     assert 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.' in notes

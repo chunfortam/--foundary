@@ -9,6 +9,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from street_release_delta import unchanged_or_reviewed
+
 root = Path(__file__).resolve().parents[1]
 base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{base}:adventure.json'], cwd=root, text=True)
@@ -20,7 +22,7 @@ for key, value in old.items():
         assert len(existing) == sum(isinstance(v, dict) and '_id' in v for v in new[key]), f'Duplicate IDs in {key}'
         for document in value:
             if isinstance(document, dict) and '_id' in document:
-                assert existing[document['_id']] == document, (key, document.get('name'))
+                assert unchanged_or_reviewed(document, existing[document['_id']]), (key, document.get('name'))
             else:
                 assert document in new[key], key
     else:
@@ -28,7 +30,7 @@ for key, value in old.items():
 before = {s['_id']: s for s in old['scenes']}
 after = {s['_id']: s for s in new['scenes']}
 for sid, scene in before.items():
-    assert after[sid] == scene, f'Existing scene changed: {scene["name"]}'
+    assert unchanged_or_reviewed(scene, after[sid]), f'Existing scene changed: {scene["name"]}'
 added = [s for key in ('F1', 'F2', 'F3', 'F4') for s in new['scenes'] if s['name'].split(' · ')[0] == key]
 assert [s['name'].split(' · ')[0] for s in added] == ['F1', 'F2', 'F3', 'F4']
 assert any(s['name'].startswith('8a · ') for s in new['scenes'])

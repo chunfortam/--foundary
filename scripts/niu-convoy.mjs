@@ -1,9 +1,21 @@
 const MOD = "gongruo-session0";
 const FRAME_MS = 125;
-const STEP = 10;
+const MARCH_SPEED = "marchSpeed";
 const convoyMarches = new Map();
 const reinforcementMarches = new Map();
 const reinforcementResets = new Set();
+
+export function registerMarchSettings() {
+  game.settings.register(MOD, MARCH_SPEED, {
+    name: "March speed (grid squares per second)",
+    hint: "Applies to the S1 convoy and reinforcements the next time they march.",
+    scope: "world",
+    config: true,
+    type: Number,
+    range: {min: 0.1, max: 3, step: 0.025},
+    default: 0.625,
+  });
+}
 
 function roadPose({northX, eastY, radius}, distance) {
   const exitX = northX + radius;
@@ -77,13 +89,14 @@ export async function startConvoy(scene) {
 }
 
 async function runMarch(scene, marches, start, getUpdates, canContinue = () => true) {
+  const step = game.settings.get(MOD, MARCH_SPEED) * scene.grid.size * FRAME_MS / 1000;
   const controller = new AbortController();
   const {signal} = controller;
   const march = {controller};
   marches.set(scene.id, march);
   try {
     march.done = (async () => {
-      for (let remaining = start; ; remaining = Math.max(0, remaining - STEP)) {
+      for (let remaining = start; ; remaining = Math.max(0, remaining - step)) {
         if (signal.aborted || game.scenes.active?.id !== scene.id || !canContinue()) break;
         const updates = getUpdates(remaining);
         if (updates.length) await scene.updateEmbeddedDocuments("Token", updates, {animate: false});
@@ -112,7 +125,7 @@ function reinforcementFrame(scene, {entryX, riders}, remaining) {
   return riders.flatMap(({id, x, homeX, y}) => {
     const token = scene.tokens.get(id);
     if (!token) return [];
-    const nextX = Math.min(homeX, x + remaining);
+    const nextX = Math.min(homeX, x + Math.round(remaining));
     const hidden = nextX >= entryX;
     if (token.x === nextX && token.y === y && token.hidden === hidden) return [];
     return [{_id: id, x: nextX, y, hidden}];
