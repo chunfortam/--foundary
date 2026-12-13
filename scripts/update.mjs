@@ -118,10 +118,10 @@ async function confirm(title, content) {
 }
 
 if (typeof Hooks !== "undefined") {
-  Hooks.on("updateScene", async (scene, changed, _options, userId) => {
+  Hooks.on("updateScene", async (_scene, changed, _options, userId) => {
     if (changed.active !== true || !game.user.isGM || game.user.id !== userId) return;
     const rescue = game.scenes.find(s => s.flags?.[MOD]?.niuBattleMusic);
-    if (!rescue || rescue.id === scene.id) return;
+    if (!rescue) return;
     const {playlist, sound} = rescue.flags[MOD].niuBattleMusic;
     const track = game.playlists.get(playlist)?.sounds.get(sound);
     if (track?.playing) await track.update({playing: false, pausedTime: null});

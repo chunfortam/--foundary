@@ -940,7 +940,7 @@ def niu_tower_macro(state, name):
         ']);\n'
         f'const music = scene.flags["{MOD}"]?.niuBattleMusic;\n'
         'const sound = music && game.playlists.get(music.playlist)?.sounds.get(music.sound);\n'
-        + ('if (sound && !sound.playing) await sound.update({playing: true});' if state == 'fallen' else
+        + ('if (game.scenes.active?.id === scene.id && sound && !sound.playing) await sound.update({playing: true});' if state == 'fallen' else
            'if (sound?.playing) await sound.update({playing: false, pausedTime: null});'))
     return {'_id': rid(f'macro:{NIU_RESCUE_KEY}:tower:{state}'), 'name': name, 'type': 'script', 'author': None,
             'img': 'icons/svg/village.svg', 'scope': 'global', 'command': command,
