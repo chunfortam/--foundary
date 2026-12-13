@@ -35,6 +35,7 @@ for before in old['scenes']:
         before['description'] = after['description']
         before.update(playlist=None, playlistSound=None)
         before['flags']['gongruo-session0']['niuBattleMusic'] = after['flags']['gongruo-session0']['niuBattleMusic']
+        before['flags']['gongruo-session0']['niuConvoy'] = after['flags']['gongruo-session0']['niuConvoy']
         for token in before['tokens']:
             name = token['name']
             if 'General Niu' in name or ('Prisoner ' in name and 'Prisoner 2.2' not in name):
@@ -113,7 +114,7 @@ page = next(p for p in journal['pages'] if p['_id'] == scene['journalEntryPage']
 flags = scene['flags']['gongruo-session0']
 assert page['name'] == '街口 Street Crossing'
 assert flags == {'journal': journal['_id'], 'page': page['_id'], 'heading': '15 January, noon: the rescue of Niu',
-                 'niuBattleMusic': music}
+                 'niuBattleMusic': music, 'niuConvoy': flags['niuConvoy']}
 assert flags['heading'] in page['text']['content']
 assert 'reinforcements arrive after five rounds (pp. 28–29)' in page['text']['content']
 assert 'the reinforcements do not arrive with the tower blocking the road' in page['text']['content']
@@ -125,6 +126,7 @@ assert 'DEX 45, HP 12, DB +1D4, Dodge 40, Bow 45 and Armour 2. Brawl: foot 40, h
 for notes in (scene['description'], page['text']['content']):
     assert '吾往矣 (Wu Wang Yi)' in notes and LOCAL_MUSIC in notes and 'S1 has no music' in notes
     assert '“Collapse the gate-tower” starts' in notes and '“Raise the gate-tower (reset)” stops it' in notes
+    assert '车队入场 Convoy rides in' in notes and 'halts it in place' in notes
     assert 'all six horsemen and eight foot soldiers are visible' in notes
     assert 'leads the convoy in addition to the escort on p. 28' in notes
     assert 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.' in notes
