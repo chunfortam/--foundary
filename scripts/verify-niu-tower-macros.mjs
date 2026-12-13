@@ -521,9 +521,15 @@ console.log('PASS: S1 uses actor sides despite flipped dispositions, skips hidde
 console.log('PASS: NPC rounds re-pick after defeat, select sabres or bows, apply armour and HP to NPCs, and only whisper potential investigator damage.');
 
 const flags = {};
+const rearguard = combatToken('Escort horseman 2', -128);
+const trackerTurns = [
+  {id: 'c-foot', token: foot}, {id: 'c-pc', token: pc}, {id: 'c-rearguard', token: rearguard},
+];
 const combat = {
-  active: true, started: true, round: 1, turn: 0, previous: {round: 0, turn: null},
-  combatant: {id: 'c-foot', token: foot},
+  active: true, round: 0, turn: null,
+  turns: trackerTurns, combatants: new Map(trackerTurns.map(c => [c.id, c])),
+  settings: {skipDefeated: false},
+  get started() { return this.round > 0; },
   getFlag: (_mod, key) => flags[key],
   async update(changes) {
     const [[path, value]] = Object.entries(changes);
@@ -533,41 +539,57 @@ const combat = {
   },
 };
 const updateTurn = npcHooks.get('updateCombat');
+function advance(round, turn, direction = 1) {
+  combat.previous = {round: combat.round, turn: combat.turn, combatantId: combat.turns[combat.turn]?.id};
+  const changed = {...(round !== combat.round && {round}), ...(turn !== combat.turn && {turn})};
+  Object.assign(combat, changed);
+  return updateTurn(combat, changed, {direction});
+}
 npcGame.combat = combat;
-const rearguard = combatToken('General Toghan', 100);
-npcScene.tokens = [foot, pc, rearguard];
-dice.push(4, 11);
-await Promise.all([updateTurn(combat, {round: 1, turn: 0}), updateTurn(combat, {turn: 0})]);
-assert.match(messages[4].content, /Bow.*extreme.*Potential damage: 11 \(8 \+ \(1D6\)\)/i);
+const shen = combatToken('Shen Pearl', 0);
+npcScene.tokens = [foot, pc, shen, rearguard];
+await advance(1, 0, null);
+assert.equal(messages.length, 4);
+foot.x = 128;
+dice.push(35, 7);
+await Promise.all([advance(1, 1), updateTurn(combat, {turn: 1}, {direction: 1})]);
+assert.match(messages[4].content, /Escort foot soldier 1 → Lu Bluecliff.*Sabre.*Potential damage: 7/);
 assert.equal(messages.length, 5);
 await runRound();
 assert.match(warnings.at(-1), /Combat Tracker/);
-combat.turn = 1;
-combat.combatant = {id: 'c-pc', token: pc};
-await updateTurn(combat, {turn: 1});
-combat.turn = 0;
-combat.combatant = {id: 'c-rearguard', token: rearguard};
-combat.previous = {round: 1, turn: 1};
-await updateTurn(combat, {turn: 0}, {direction: -1});
-combat.turn = 2;
-combat.combatant = {id: 'c-rearguard', token: rearguard};
-npcSettings.set('autoNpcTurns', false);
-await updateTurn(combat, {turn: 2});
-npcSettings.set('autoNpcTurns', true);
-npcGame.users.activeGM.id = 'other';
-await updateTurn(combat, {turn: 2});
-npcGame.users.activeGM.id = 'gm';
-rearguard.actor.system.attribs.hp.value = 0;
-await updateTurn(combat, {turn: 2});
+await advance(1, 0, -1);
+await advance(1, 1);
+await advance(1, 2);
 assert.equal(messages.length, 5);
-combat.round = 2;
-combat.turn = 0;
-combat.combatant = {id: 'c-foot', token: foot};
-dice.push(88);
-await updateTurn(combat, {round: 2, turn: 0});
+npcScene.tokens = [foot, pc, rearguard];
+dice.push(4, 11);
+await advance(2, 0);
+assert.match(messages[5].content, /Escort horseman 2 → Lu Bluecliff.*Bow.*extreme.*Potential damage: 11 \(8 \+ \(1D6\)\)/i);
+assert.ok(flags.resolvedNiuTurns[1]['c-rearguard']);
+assert.equal(flags.resolvedNiuTurns[2], undefined);
+npcSettings.set('autoNpcTurns', false);
+await advance(2, 1);
+npcSettings.set('autoNpcTurns', true);
+await advance(2, 0, -1);
+npcGame.users.activeGM.id = 'other';
+await advance(2, 1);
+npcGame.users.activeGM.id = 'gm';
+await advance(2, 0, -1);
+await advance(2, 1, null);
+await advance(2, 0, -1);
+await advance(2, 2);
+await advance(2, 0, -1);
+await advance(3, 0);
+await advance(2, 2, -1);
+rearguard.actor.system.attribs.hp.value = 0;
+await advance(3, 0);
+await advance(4, 0);
+await advance(0, null, null);
 assert.equal(dice.length, 0);
 assert.equal(messages.length, 6);
-console.log('PASS: The registered Combat Tracker hook fires once per NPC turn on the active GM; PC, backward, disabled, and dead turns do nothing.');
+foot.x = 0;
+console.log('PASS: Next Turn resolves the outgoing NPC once from its new position, including the last turn at round rollover.');
+console.log('PASS: Combat start, PC turns, rewind, jumps, reset, disabled automation, dead turns, and non-active GMs do not resolve an attack.');
 npcGame.combat = null;
 const general = combatToken('General Toghan', 0, {name: '<Toghan> & allies'});
 npcScene.tokens = [general, pc];
