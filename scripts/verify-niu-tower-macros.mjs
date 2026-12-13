@@ -9,6 +9,8 @@ const unrelated = {id: 'unrelated', flags: {}, hidden: false};
 const tokens = new Map(s1.tokens.map(token => [token._id, {...token, id: token._id}]));
 const tokenUpdates = [];
 let blockFrame;
+let clock = 0;
+let nextSaveMs = 0;
 const scene = {
   id: s1._id,
   flags: s1.flags,
@@ -19,6 +21,8 @@ const scene = {
     if (kind === 'Token') {
       assert.deepEqual(options, {animate: false});
       if (blockFrame) await blockFrame;
+      clock += nextSaveMs;
+      nextSaveMs = 0;
       tokenUpdates.push(updates);
       for (const update of updates) Object.assign(tokens.get(update._id), update);
       return;
@@ -151,16 +155,19 @@ const timers = new Map();
 let timerId = 0;
 const nativeSetTimeout = globalThis.setTimeout;
 const nativeClearTimeout = globalThis.clearTimeout;
+const nativePerformance = globalThis.performance;
+globalThis.performance = {now: () => clock};
 globalThis.setTimeout = (callback, delay) => {
-  assert.equal(delay, 125);
-  timers.set(++timerId, callback);
+  assert.ok(delay > 0 && delay <= 125);
+  timers.set(++timerId, {callback, delay});
   return timerId;
 };
 globalThis.clearTimeout = id => timers.delete(id);
 const flush = () => new Promise(setImmediate);
 const tick = async () => {
   assert.equal(timers.size, 1);
-  const [[, callback]] = timers;
+  const [{callback, delay}] = timers.values();
+  clock += delay;
   callback();
   await flush();
 };
@@ -274,8 +281,13 @@ try {
   speed = 1.25;
   const secondArrival = arrive();
   await flush();
+  nextSaveMs = 50;
   await tick();
   assert.equal(Math.min(...riders.map(token => token.x)), reinforcementRoute.entryX - 10);
+  assert.equal([...timers.values()][0].delay, 75);
+  nextSaveMs = 175;
+  await tick();
+  assert.equal(Math.min(...riders.map(token => token.x)), reinforcementRoute.entryX - 34);
   for (let i = 0; timers.size && i < 30; i++) await tick();
   await secondArrival;
   assert.equal(timers.size, 0);
@@ -290,7 +302,9 @@ try {
 } finally {
   globalThis.setTimeout = nativeSetTimeout;
   globalThis.clearTimeout = nativeClearTimeout;
+  globalThis.performance = nativePerformance;
 }
 console.log('PASS: The full S1 convoy enters from the north, keeps Niu aboard around the corner, halts on collapse, and can replay to its staged positions.');
 console.log('PASS: S1 reinforcements enter from the east with the tower down; reset cancels their arrival and hides them back off-map.');
 console.log('PASS: Both S1 marches use the 0.625 squares/s world default and read the changed speed on replay.');
+console.log('PASS: Token save latency counts toward frame time, and an over-budget save does not slow the route clock.');

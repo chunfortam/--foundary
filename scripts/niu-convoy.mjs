@@ -27,14 +27,14 @@ function roadPose({northX, eastY, radius}, distance) {
   return {x: exitX - radius * Math.sin(angle), y: curveY + radius * Math.cos(angle), angle};
 }
 
-function waitFrame(signal) {
+function waitFrame(signal, delay) {
   return new Promise(resolve => {
     const finish = () => {
       clearTimeout(timer);
       signal.removeEventListener("abort", finish);
       resolve();
     };
-    const timer = setTimeout(finish, FRAME_MS);
+    const timer = setTimeout(finish, delay);
     signal.addEventListener("abort", finish, {once: true});
   });
 }
@@ -89,19 +89,23 @@ export async function startConvoy(scene) {
 }
 
 async function runMarch(scene, marches, start, getUpdates, canContinue = () => true) {
-  const step = game.settings.get(MOD, MARCH_SPEED) * scene.grid.size * FRAME_MS / 1000;
+  const pixelsPerMs = game.settings.get(MOD, MARCH_SPEED) * scene.grid.size / 1000;
   const controller = new AbortController();
   const {signal} = controller;
   const march = {controller};
   marches.set(scene.id, march);
   try {
     march.done = (async () => {
-      for (let remaining = start; ; remaining = Math.max(0, remaining - step)) {
+      const startedAt = performance.now();
+      for (;;) {
         if (signal.aborted || game.scenes.active?.id !== scene.id || !canContinue()) break;
+        const frameStartedAt = performance.now();
+        const remaining = Math.max(0, start - (frameStartedAt - startedAt) * pixelsPerMs);
         const updates = getUpdates(remaining);
         if (updates.length) await scene.updateEmbeddedDocuments("Token", updates, {animate: false});
         if (signal.aborted || remaining === 0) break;
-        await waitFrame(signal);
+        const delay = FRAME_MS - (performance.now() - frameStartedAt);
+        if (delay > 0) await waitFrame(signal, delay);
       }
     })();
     await march.done;
