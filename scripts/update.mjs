@@ -118,6 +118,15 @@ async function confirm(title, content) {
 }
 
 if (typeof Hooks !== "undefined") {
+  Hooks.on("updateScene", async (scene, changed, _options, userId) => {
+    if (changed.active !== true || !game.user.isGM || game.user.id !== userId) return;
+    const rescue = game.scenes.find(s => s.flags?.[MOD]?.niuBattleMusic);
+    if (!rescue || rescue.id === scene.id) return;
+    const {playlist, sound} = rescue.flags[MOD].niuBattleMusic;
+    const track = game.playlists.get(playlist)?.sounds.get(sound);
+    if (track?.playing) await track.update({playing: false, pausedTime: null});
+  });
+
   Hooks.once("init", () => {
     game.settings.register(MOD, "importedVersion", { scope: "world", config: false, type: String, default: "" });
     game.settings.register(MOD, "kitTokenIds", { scope: "world", config: false, type: Array, default: [] });

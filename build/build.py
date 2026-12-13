@@ -492,7 +492,7 @@ TRACKS = [('Eastern Thought', 'Eastern_Thought.ogg', ('0', '0a', '1'), '标题·
           ('Ripples', 'Ripples.ogg', ('16',), '解佩亭 Ruined Pavilion'),
           ('Clash Defiant', 'Clash_Defiant.ogg', ('17',), '塔楼 Watchtower, the last night'),
           ('Lightless Dawn', 'Lightless_Dawn.ogg', ('R2',), '芦苇荡 · 格拉基 The reeds, Gla\'aki dread'),
-          (CP.NIU_BATTLE_MUSIC, CP.NIU_BATTLE_FILE, ('S1',), '救援牛富 Rescue of Niu (local audio)')]
+          (CP.NIU_BATTLE_MUSIC, CP.NIU_BATTLE_FILE, (), '救援牛富 Rescue of Niu (local audio)')]
 PL = {'_id': rid('playlist:session0'), 'name': '公若渡河 · Music', 'description': 'Bundled tracks: Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0. S1 uses optional local audio, not included.', 'mode': 0, 'playing': False, 'fade': 2000, 'channel': 'music', 'sort': 0, 'seed': 0, 'flags': {}, 'folder': None,
       'sounds': [{'_id': rid('sound:' + f), 'name': f'{t} — {use}', 'path': f'modules/{MOD}/assets/music/{f}', 'channel': 'music', 'playing': False, 'repeat': True, 'volume': 0.5, 'fade': 2000, 'sort': i, 'flags': {},
                   'description': CP.NIU_BATTLE_NOTE if f == CP.NIU_BATTLE_FILE else f'{t} Kevin MacLeod (incompetech.com) CC BY 4.0'} for i, (t, f, nums, use) in enumerate(TRACKS)]}
@@ -721,27 +721,30 @@ RESCUE = scene(NIU_RESCUE, NC.ART, 64,
     [niu_token('draught_horse', x + 141, y, name=f'挽马 Draught horse {i}', w=1.55, h=1.15)
      for i, (x, y) in enumerate(NIU_CARTS, 1)] +
     [niu_token('cage_prisoner', x + 11 + 40 * j, y + 20,
-       name=f'戴镣囚犯 Prisoner {i}.{j+1}', hidden=True, w=0.55, h=0.55)
+       name=f'戴镣囚犯 Prisoner {i}.{j+1}', w=0.55, h=0.55)
      for i, (x, y) in enumerate(NIU_CARTS, 1) for j in range(3) if (i, j) != (2, 1)] +
     [niu_token('cage_prisoner', 320, 802, name='戴镣囚犯 Prisoner 2.2', hidden=True, w=0.55, h=0.55),
      niu_token('niu', NIU_CARTS[1][0] + 51, NIU_CARTS[1][1] + 20, w=0.55, h=0.55)] +
     [niu_token('toghan', 1464, 515)] +
-    [niu_token('niu_rider', x, y, name=f'押送骑兵 Escort horseman {i}', hidden=i > 3)
+    [niu_token('niu_rider', x, y, name=f'押送骑兵 Escort horseman {i}')
      for i, (x, y) in enumerate([(1396, 515), (524, 550), (997, 452), (1430, 616), (550, 454), (1047, 615)], 1)] +
-    [niu_token('niu_foot', x, y, name=f'押送步兵 Escort foot soldier {i}', hidden=i > 5)
+    [niu_token('niu_foot', x, y, name=f'押送步兵 Escort foot soldier {i}')
      for i, (x, y) in enumerate([(662, 448), (711, 616), (851, 452), (1192, 615),
                                (1211, 450), (605, 610), (897, 617), (1373, 448)], 1)] +
     [niu_token('crossing_bystander', x, y, name=f'路人 Bystander {i}', w=0.8, h=0.8)
      for i, (x, y) in enumerate([(110, 633), (1230, 390), (1414, 793)], 1)] +
     [niu_token('soldier', 443, 111, name='蒙古援军 Mongol reinforcements (group marker)', hidden=True)],
     notes='<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p>'
-          '<p>15 January · book p.28. Show the players the rescue rules card. Roll 1D4+2 horsemen and 1D4+4 foot soldiers; the minimum is visible, and the extras start hidden. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p>'
+          '<p>15 January · book p.28. Show the players the rescue rules card. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; by the GM’s table ruling, all six horsemen and eight foot soldiers are visible at the start. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p>'
           f'<p>{CP.NIU_BATTLE_NOTE}</p>'
           '<p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: ' + CP.TOGHAN_STATS + '</p>'
-          '<p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces. The eight anonymous prisoners aboard start hidden. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p>'
+          '<p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces, and all eight other prisoners are visible. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p>'
           '<p>The carts have turned east. The painted gate-tower starts upright over the north approach behind them. The GM rules on how the party brings it down; run <b>Collapse the gate-tower</b> in S1 to show the wreckage, or <b>Raise the gate-tower (reset)</b> to restore the starting view. Leave the old tower token hidden; the tiles show the tower. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
           '<p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>',
     w=NC.SIZE[0], h=NC.SIZE[1])
+for token in RESCUE['tokens']:
+    if not token['hidden'] and token['actorId'] in (A['niu']['_id'], A['cage_prisoner']['_id']):
+        token['sort'] = 1
 left, top, right, bottom = NC.TOWER_BOUNDS
 RESCUE['tiles'] = [
     chase_overlay(f'{NIU_RESCUE_KEY}:tower:{state}', art,
@@ -789,12 +792,15 @@ TWIN = scene('0c · 汉江两岸 The Han and the twin cities (map)', '../cover.w
              notes='<p>地图 / Regional map: Fencewall 樊城 on the north bank, Southbright 襄阳 on the south, the cut pontoon bridge, Ashu\'s camps, the jetty. Show it while reading the Primer or whenever players ask where they are; the title track (Eastern Thought) plays.</p>')
 TWIN['background']['src'] = TWIN['levels'][0]['background']['src'] = f'modules/{MOD}/assets/map_twin_cities.webp'; TWIN['grid']['alpha'] = 0; TWIN['padding'] = 0
 SC.insert(2, TWIN)
-# Music: every scene plays its own track when activated (scene number -> track, from TRACKS).
+# Music: S1 starts silent; the tower macros control its track.
 SOUND = {n: PL['sounds'][i]['_id'] for i, (t, f, nums, use) in enumerate(TRACKS) for n in nums}
 SOUND.update({n: next(s['_id'] for s in PL['sounds'] if s['name'].startswith(track + ' — ')) for n, track in
               [('F1', 'Guzheng City'), ('F2', 'Guzheng City'), ('F3', 'Decline'), ('F4', 'Eastminster'), ('F6', 'Eastminster'), ('S2', 'Eastminster')]})
 for sc_ in SC + [RACE]:
-    sc_['playlist'] = PL['_id']; sc_['playlistSound'] = SOUND[sc_['name'].split(' · ')[0]]
+    if sc_ is RESCUE:
+        sc_.update(playlist=None, playlistSound=None)
+    else:
+        sc_['playlist'] = PL['_id']; sc_['playlistSound'] = SOUND[sc_['name'].split(' · ')[0]]
 # Hotbar macros: one click opens an HO portrait full-screen for the GM and pushes it to every player (the TV).
 def portrait_macro(key, img, title):
     src = f'modules/{MOD}/assets/portraits/{img}'
@@ -931,7 +937,11 @@ def niu_tower_macro(state, name):
         'await scene.updateEmbeddedDocuments("Tile", [\n'
         f'  {{_id: standing[0].id, hidden: {str(state == "fallen").lower()}}},\n'
         f'  {{_id: fallen[0].id, hidden: {str(state == "standing").lower()}}}\n'
-        ']);')
+        ']);\n'
+        f'const music = scene.flags["{MOD}"]?.niuBattleMusic;\n'
+        'const sound = music && game.playlists.get(music.playlist)?.sounds.get(music.sound);\n'
+        + ('if (sound && !sound.playing) await sound.update({playing: true});' if state == 'fallen' else
+           'if (sound?.playing) await sound.update({playing: false, pausedTime: null});'))
     return {'_id': rid(f'macro:{NIU_RESCUE_KEY}:tower:{state}'), 'name': name, 'type': 'script', 'author': None,
             'img': 'icons/svg/village.svg', 'scope': 'global', 'command': command,
             'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {}}
@@ -985,6 +995,7 @@ for sc_ in SC:
     assert not hd_ or re.search(r'<h[1-3][^>]*>[^<]*' + re.escape(hd_), pg_['text']['content']), (sc_['name'], hd_)
     sc_['journal'], sc_['journalEntryPage'] = j_['_id'], pg_['_id']
     sc_['flags'][MOD] = {'journal': j_['_id'], 'page': pg_['_id'], 'heading': hd_}
+RESCUE['flags'][MOD]['niuBattleMusic'] = {'playlist': PL['_id'], 'sound': rid('sound:' + CP.NIU_BATTLE_FILE)}
 for key, a in ACT.items():
     link_weapon_skills(a, add_missing=key != 'pc1')
 adv = {'_id': rid('adventure:session0'), 'name': '公若渡河 · 第零次聚会 / Session 0: Crossing the Han', 'img': f'modules/{MOD}/assets/cover.webp',
@@ -994,7 +1005,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.42', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.43', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

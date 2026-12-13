@@ -22,11 +22,18 @@ for before in old['scenes']:
     if before['name'].startswith('S1 · '):
         after = new_scenes[before['_id']]
         before['description'] = after['description']
-        before['playlistSound'] = after['playlistSound']
+        before.update(playlist=None, playlistSound=None)
+        before['flags']['gongruo-session0']['niuBattleMusic'] = after['flags']['gongruo-session0']['niuBattleMusic']
+        for token in before['tokens']:
+            name = token['name']
+            if 'General Niu' in name or ('Prisoner ' in name and 'Prisoner 2.2' not in name):
+                token.update(hidden=False, sort=1)
+            elif 'Escort horseman' in name or 'Escort foot soldier' in name:
+                token['hidden'] = False
 new_journals = {j['_id']: j for j in new['journal']}
 for journal in old['journal']:
     for page in journal['pages']:
-        if page['name'] == '街口 Street Crossing':
+        if page['name'] in ('街口 Street Crossing', 'Planning the rescue'):
             current = next(p for p in new_journals[journal['_id']]['pages'] if p['_id'] == page['_id'])
             page['text']['content'] = current['text']['content']
 playlists = {p['_id']: p for p in new['playlists']}
@@ -34,7 +41,15 @@ for playlist in old['playlists']:
     if playlist['name'] == '公若渡河 · Music':
         playlist['description'] = playlists[playlist['_id']]['description']
         (local_sound,) = [s for s in playlists[playlist['_id']]['sounds'] if s['path'].split('/', 2)[2] == LOCAL_MUSIC]
-        playlist['sounds'].append(local_sound)
+        previous_sound = next((s for s in playlist['sounds'] if s['_id'] == local_sound['_id']), None)
+        if previous_sound is None:
+            playlist['sounds'].append(local_sound)
+        else:
+            previous_sound['description'] = local_sound['description']
+new_macros = {m['_id']: m for m in new['macros']}
+for macro in old['macros']:
+    if macro['name'] in ('Collapse the gate-tower', 'Raise the gate-tower (reset)'):
+        macro['command'] = new_macros[macro['_id']]['command']
 for key, before in old.items():
     if isinstance(before, list):
         by_id = new_scenes if key == 'scenes' else {doc['_id']: doc for doc in new[key]}
@@ -61,9 +76,10 @@ print('PASS: Du Hillwatch’s actor, prototype token, and journal link use the b
 
 (scene,) = [s for s in new['scenes'] if s['name'].startswith('S1 · ')]
 alphabet = string.ascii_letters + string.digits
-assert scene['playlist'] in playlists
-assert scene['playlistSound'] == local_sound['_id']
-assert local_sound in playlists[scene['playlist']]['sounds']
+assert scene['playlist'] is None and scene['playlistSound'] is None
+music = scene['flags']['gongruo-session0']['niuBattleMusic']
+assert music['sound'] == local_sound['_id'] and local_sound in playlists[music['playlist']]['sounds']
+assert all(s['playlistSound'] != local_sound['_id'] for s in new['scenes'])
 assert local_sound['name'].startswith('吾往矣 (Wu Wang Yi)') and local_sound['repeat']
 sound_digest = hashlib.sha256(b'sound:local/wu_wang_yi.ogg').digest()
 assert local_sound['_id'] == ''.join(alphabet[b % len(alphabet)] for b in sound_digest[:16])
@@ -71,7 +87,7 @@ for playlist in playlists.values():
     for sound in playlist['sounds']:
         asset = sound['path'].split('/', 2)[2]
         assert asset == LOCAL_MUSIC or (root / asset).is_file(), asset
-print('PASS: S1 alone loops Wu Wang Yi; only its explicit local audio path may be absent.')
+print('PASS: S1 starts without a playlist or sound; Wu Wang Yi is reserved for the tower macros.')
 digest = hashlib.sha256(b'scene:crossing:niu-rescue').digest()
 assert scene['_id'] == ''.join(alphabet[b % len(alphabet)] for b in digest[:16])
 assert (scene['width'], scene['height'], scene['grid']['size']) == (1536, 1024, 64)
@@ -85,7 +101,8 @@ journal = next(j for j in new['journal'] if j['_id'] == scene['journal'])
 page = next(p for p in journal['pages'] if p['_id'] == scene['journalEntryPage'])
 flags = scene['flags']['gongruo-session0']
 assert page['name'] == '街口 Street Crossing'
-assert flags == {'journal': journal['_id'], 'page': page['_id'], 'heading': '15 January, noon: the rescue of Niu'}
+assert flags == {'journal': journal['_id'], 'page': page['_id'], 'heading': '15 January, noon: the rescue of Niu',
+                 'niuBattleMusic': music}
 assert flags['heading'] in page['text']['content']
 assert 'reinforcements arrive after five rounds (pp. 28–29)' in page['text']['content']
 assert 'the reinforcements do not arrive with the tower blocking the road' in page['text']['content']
@@ -95,6 +112,8 @@ assert 'visible in the middle cart (cart 2)' in scene['description'] and '1D3 as
 assert 'secret 1D3 roll' in page['text']['content'] and 'starts visible in the middle cart' in page['text']['content']
 for notes in (scene['description'], page['text']['content']):
     assert '吾往矣 (Wu Wang Yi)' in notes and LOCAL_MUSIC in notes and 'S1 has no music' in notes
+    assert '“Collapse the gate-tower” starts' in notes and '“Raise the gate-tower (reset)” stops it' in notes
+    assert 'all six horsemen and eight foot soldiers are visible' in notes
     assert 'leads the convoy in addition to the escort on p. 28' in notes
     assert 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.' in notes
 assert 'corner placement, galleries' in scene['description'] and 'invented staging' in scene['description']
@@ -147,11 +166,12 @@ for i in range(1, 4):
     assert not cart['hidden'] and not horse['hidden'] and horse['x'] > cart['x']
     assert within(cart, 580, 420, 1536, 695) and within(horse, 580, 420, 1536, 695)
     prisoners = [p for p in named(f'Prisoner {i}.') if p != spare]
-    assert all(p['hidden'] for p in prisoners)
     if i == 2:
         prisoners.append(niu)
     assert len(prisoners) == 3
     for p in prisoners:
+        assert not p['hidden']
+        assert (p['elevation'], p['sort']) > (cart['elevation'], cart.get('sort', 0))
         assert cart['x'] <= p['x'] <= cart['x'] + (cart['width'] - p['width']) * grid
         assert cart['y'] <= p['y'] <= cart['y'] + (cart['height'] - p['height']) * grid
 assert len(named('Cage cart')) == len(named('Draught horse')) == 3
@@ -163,14 +183,16 @@ assert within(toghan, 1383, 420, 1536, 695)
 for follower in named('Escort ') + named('Draught horse') + named('Cage cart'):
     assert toghan['x'] > follower['x']
     if not follower['hidden']:
-        assert toghan['x'] >= follower['x'] + follower['width'] * grid
+        assert (toghan['x'] >= follower['x'] + follower['width'] * grid
+                or toghan['y'] >= follower['y'] + follower['height'] * grid
+                or follower['y'] >= toghan['y'] + toghan['height'] * grid)
 assert not lead_horseman['hidden'] and toghan['y'] == lead_horseman['y']
 print('PASS: General Toghan is visible at the head of the convoy, ahead of its lead horseman.')
-for part, minimum, maximum, dex, hp, blade, armor in (
-        ('Escort horseman', 3, 6, 50, 12, 45, 2), ('Escort foot soldier', 5, 8, 40, 11, 40, None)):
+for part, count, dex, hp, blade, armor in (
+        ('Escort horseman', 6, 50, 12, 45, 2), ('Escort foot soldier', 8, 40, 11, 40, None)):
     group = named(part)
     assert all(within(t, 500, 420, 1536, 695) for t in group)
-    assert len(group) == maximum and [t['hidden'] for t in group] == [False] * minimum + [True] * (maximum - minimum)
+    assert len(group) == count and all(not t['hidden'] for t in group)
     (actor_id,) = {t['actorId'] for t in group}
     actor = actors[actor_id]
     system = actor['system']
@@ -201,4 +223,4 @@ for name, position in (('Lu Bluecliff', (340, 400, 575, 525)),
     assert within(pc, *position), name
 assert not named('Hermit') and not named('Sentry')
 print('PASS: The carts and escort fit past the bend, the party covers the corner and galleries, and reinforcements stay hidden beyond the wreckage.')
-print('PASS: Niu is visible in a prisoner space in cart 2; each cart has only three prisoners.')
+print('PASS: All nine prisoners render above their carts, including Niu in cart 2; all 14 escort soldiers start visible.')
