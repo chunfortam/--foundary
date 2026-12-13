@@ -139,6 +139,7 @@ for notes in (scene['description'], page['text']['content']):
     assert '车队入场 Convoy rides in' in notes and 'halts it in place' in notes
     assert 'no automatic reinforcements' in notes and '援军到 Reinforcements arrive' in notes
     assert 'March speed (grid squares per second)' in notes and '0.625' in notes
+    assert 'Time Stop freezes both groups; unpause to resume from the same spot' in notes
     assert 'all six horsemen and eight foot soldiers are visible' in notes
     assert 'leads the convoy in addition to the escort on p. 28' in notes
     assert 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.' in notes

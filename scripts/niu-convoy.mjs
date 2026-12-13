@@ -92,13 +92,26 @@ async function runMarch(scene, marches, start, getUpdates, canContinue = () => t
   const pixelsPerMs = game.settings.get(MOD, MARCH_SPEED) * scene.grid.size / 1000;
   const controller = new AbortController();
   const {signal} = controller;
+  let startedAt = performance.now();
+  let pausedAt = game.paused ? startedAt : null;
+  const onPause = paused => {
+    if (paused) pausedAt ??= performance.now();
+    else if (pausedAt !== null) {
+      startedAt += performance.now() - pausedAt;
+      pausedAt = null;
+    }
+  };
+  Hooks.on("pauseGame", onPause);
   const march = {controller};
   marches.set(scene.id, march);
   try {
     march.done = (async () => {
-      const startedAt = performance.now();
       for (;;) {
         if (signal.aborted || game.scenes.active?.id !== scene.id || !canContinue()) break;
+        if (game.paused) {
+          await waitFrame(signal, FRAME_MS);
+          continue;
+        }
         const frameStartedAt = performance.now();
         const remaining = Math.max(0, start - (frameStartedAt - startedAt) * pixelsPerMs);
         const updates = getUpdates(remaining);
@@ -110,6 +123,7 @@ async function runMarch(scene, marches, start, getUpdates, canContinue = () => t
     })();
     await march.done;
   } finally {
+    Hooks.off("pauseGame", onPause);
     marches.delete(scene.id);
   }
 }

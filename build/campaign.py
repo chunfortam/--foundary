@@ -9,7 +9,7 @@ NIU_BATTLE_FILE = 'local/wu_wang_yi.ogg'
 NIU_BATTLE_NOTE = f'S1 starts silent. “Collapse the gate-tower” starts {NIU_BATTLE_MUSIC} on a loop; “Raise the gate-tower (reset)” stops it. Save your local Ogg audio as assets/music/{NIU_BATTLE_FILE} inside the module folder. Without the file, S1 has no music.'
 NIU_MARCH_MACRO = '车队入场 Convoy rides in'
 NIU_MARCH_NOTE = f'In active S1, run “{NIU_MARCH_MACRO}” to bring the whole convoy in from the north and around the corner. “Collapse the gate-tower” halts it in place. To replay, run “Raise the gate-tower (reset)”, then “{NIU_MARCH_MACRO}” again. Skip the march macro to play with the convoy already staged beyond the bend.'
-NIU_MARCH_SPEED_NOTE = 'In the module settings, the Keeper can change “March speed (grid squares per second)” for both the convoy and reinforcements. The default is 0.625; changes apply the next time either group starts moving.'
+NIU_MARCH_SPEED_NOTE = 'In the module settings, the Keeper can change “March speed (grid squares per second)” for both the convoy and reinforcements. The default is 0.625; changes apply the next time either group starts moving. Foundry’s Time Stop freezes both groups; unpause to resume from the same spot.'
 NIU_REINFORCEMENT_MACRO = '援军到 Reinforcements arrive'
 NIU_REINFORCEMENT_NOTE = f'The book’s reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: no automatic reinforcements; the fallen tower cuts off the north approach. If the Keeper chooses, run “{NIU_REINFORCEMENT_MACRO}” in active S1 to bring twelve Mongol horsemen in from the open east end ahead of the convoy, where they block the road. “Raise the gate-tower (reset)” sends those riders back off-map and hides them.'
 
