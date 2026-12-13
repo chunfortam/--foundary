@@ -703,6 +703,12 @@ def niu_token(key, x, y, **kwargs):
 
 
 NIU_CARTS = [(590, 526), (866, 526), (1142, 526)]
+NIU_EAST_EDGE = NC.SIZE[0] + 192
+NIU_RIDER_ROWS = ((406, (1320, 1364, 1408, 1452, 1496)), (464, (1320, 1452, 1496)),
+                 (580, (1390, 1496)), (644, (1390, 1496)))
+NIU_RIDER_BLOCK = {f'蒙古援军 Mongol reinforcement horseman {i}': (x, y)
+                   for i, (x, y) in enumerate(((x, y) for y, row in NIU_RIDER_ROWS for x in row), 1)}
+NIU_RIDER_START = NC.SIZE[0] - min(x for x, y in NIU_RIDER_BLOCK.values())
 RESCUE = scene(NIU_RESCUE, NC.ART, 64,
     [niu_token('pc1', 448, 420), niu_token('pc2', 668, 280), niu_token('pc3', 600, 752),
      niu_token('fang', 746, 280, hidden=True), niu_token('du', 826, 278, hidden=True),
@@ -728,14 +734,18 @@ RESCUE = scene(NIU_RESCUE, NC.ART, 64,
                                (1211, 450), (605, 610), (897, 617), (1373, 448)], 1)] +
     [niu_token('crossing_bystander', x, y, name=f'路人 Bystander {i}', w=0.8, h=0.8)
      for i, (x, y) in enumerate([(110, 633), (1230, 390), (1414, 793)], 1)] +
-    [niu_token('soldier', 443, 111, name='蒙古援军 Mongol reinforcements (group marker)', hidden=True)],
+    [niu_token('soldier', 443, 111, name='蒙古援军 Mongol reinforcements (group marker)', hidden=True)] +
+    [niu_token('niu_rider', min(x + NIU_RIDER_START, NC.SIZE[0] + 128), y,
+               name=name, hidden=True, w=0.625, h=0.625) for name, (x, y) in NIU_RIDER_BLOCK.items()],
     notes='<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p>'
           '<p>15 January · book p.28. Show the players the rescue rules card. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; by the GM’s table ruling, all six horsemen and eight foot soldiers are visible at the start. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p>'
           f'<p>{CP.NIU_BATTLE_NOTE}</p>'
           f'<p>{CP.NIU_MARCH_NOTE}</p>'
+          f'<p>{CP.NIU_REINFORCEMENT_NOTE}</p>'
+          f'<p>{CP.NIU_MARCH_SPEED_NOTE}</p>'
           '<p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: ' + CP.TOGHAN_STATS + '</p>'
           '<p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces, and all eight other prisoners are visible. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p>'
-          '<p>The painted gate-tower starts upright over the north approach. The GM rules on how the party brings it down. Leave the old tower token hidden; the tiles show the tower. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
+          '<p>The painted gate-tower starts upright over the north approach. The GM rules on how the party brings it down. Leave the old tower token and the old reinforcement group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
           '<p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>',
     w=NC.SIZE[0], h=NC.SIZE[1])
 for token in RESCUE['tokens']:
@@ -945,7 +955,8 @@ def niu_tower_macro(state, name):
         'const standing = scene.tiles.filter(tile => towerState(tile) === "standing");\n'
         'const fallen = scene.tiles.filter(tile => towerState(tile) === "fallen");\n'
         'if (standing.length !== 1 || fallen.length !== 1) return ui.notifications.warn("Expected one standing and one fallen gate-tower tile in S1.");\n'
-        + ('await game.gongruo?.stopConvoy(scene);\n' if state == 'fallen' else '') +
+        + ('await game.gongruo?.stopConvoy(scene);\n' if state == 'fallen' else
+           'await game.gongruo?.resetReinforcements(scene);\n') +
         'await scene.updateEmbeddedDocuments("Tile", [\n'
         f'  {{_id: standing[0].id, hidden: {str(state == "fallen").lower()}}},\n'
         f'  {{_id: fallen[0].id, hidden: {str(state == "standing").lower()}}}\n'
@@ -961,14 +972,17 @@ def niu_tower_macro(state, name):
 
 MACROS.extend([niu_tower_macro('fallen', 'Collapse the gate-tower'),
                niu_tower_macro('standing', 'Raise the gate-tower (reset)')])
-MACROS.append({
-    '_id': rid(f'macro:{NIU_RESCUE_KEY}:convoy'), 'name': CP.NIU_MARCH_MACRO, 'type': 'script', 'author': None,
+MACROS.extend({
+    '_id': rid(f'macro:{NIU_RESCUE_KEY}:{key}'), 'name': name, 'type': 'script', 'author': None,
     'img': f'modules/{MOD}/assets/tokens/draught_horse.webp', 'scope': 'global',
     'command': chase_guard(RESCUE, 'Open S1: Niu’s cage carts first.') +
-               'if (game.scenes.active?.id !== scene.id) return ui.notifications.warn("Activate S1 before starting the convoy.");\n'
-               'await game.gongruo.startConvoy(scene);',
+               f'if (game.scenes.active?.id !== scene.id) return ui.notifications.warn("Activate S1 before starting {group}.");\n'
+               f'await game.gongruo.{method}(scene);',
     'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
-})
+} for key, name, group, method in (
+    ('convoy', CP.NIU_MARCH_MACRO, 'the convoy', 'startConvoy'),
+    ('reinforcements', CP.NIU_REINFORCEMENT_MACRO, 'the reinforcements', 'startReinforcements'),
+))
 SFX_FILES = [('slash', '斩 Slash — the father\'s head (HO2 intro)', '54427377-sword-slash-476148.mp3', False),
              ('arrow', '箭 Arrows — the volley from the bank (Night Crossing)', 'dennish18-arrow-146420.mp3', False),
              ('battle', '战 Battle — sword on sword, loop (fights)', 'freesound_community-sword-against-sword-6341.mp3', True)]
@@ -1018,6 +1032,11 @@ for sc_ in SC:
 RESCUE['flags'][MOD]['niuBattleMusic'] = {'playlist': PL['_id'], 'sound': rid('sound:' + CP.NIU_BATTLE_FILE)}
 RESCUE['flags'][MOD]['niuConvoy'] = {'northX': 438 + 192, 'eastY': 563 + 128, 'entryY': 128,
                                    'radius': 115, 'groups': convoy_groups}
+RESCUE['flags'][MOD]['niuReinforcements'] = {
+    'entryX': NIU_EAST_EDGE,
+    'riders': [{'id': rider['_id'], 'x': NIU_RIDER_BLOCK[rider['name']][0] + 192, 'homeX': rider['x'], 'y': rider['y']}
+               for rider in RESCUE['tokens'] if rider['name'] in NIU_RIDER_BLOCK],
+}
 for key, a in ACT.items():
     link_weapon_skills(a, add_missing=key != 'pc1')
 adv = {'_id': rid('adventure:session0'), 'name': '公若渡河 · 第零次聚会 / Session 0: Crossing the Han', 'img': f'modules/{MOD}/assets/cover.webp',
@@ -1027,7 +1046,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.45', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.46', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

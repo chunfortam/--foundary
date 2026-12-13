@@ -3,12 +3,14 @@ import {readFileSync} from 'node:fs';
 
 const adventure = JSON.parse(readFileSync(new URL('../adventure.json', import.meta.url), 'utf8'));
 const s1 = adventure.scenes.find(scene => scene.name.startsWith('S1 · '));
-const {niuBattleMusic: music, niuConvoy: route} = s1.flags['gongruo-session0'];
+const {niuBattleMusic: music, niuConvoy: route, niuReinforcements: reinforcementRoute} = s1.flags['gongruo-session0'];
 const tiles = s1.tiles.map(tile => ({...tile, id: tile._id})).reverse();
 const unrelated = {id: 'unrelated', flags: {}, hidden: false};
 const tokens = new Map(s1.tokens.map(token => [token._id, {...token, id: token._id}]));
 const tokenUpdates = [];
 let blockFrame;
+let clock = 0;
+let nextSaveMs = 0;
 const scene = {
   id: s1._id,
   flags: s1.flags,
@@ -19,6 +21,8 @@ const scene = {
     if (kind === 'Token') {
       assert.deepEqual(options, {animate: false});
       if (blockFrame) await blockFrame;
+      clock += nextSaveMs;
+      nextSaveMs = 0;
       tokenUpdates.push(updates);
       for (const update of updates) Object.assign(tokens.get(update._id), update);
       return;
@@ -51,7 +55,9 @@ const canvas = {scene};
 const warnings = [];
 const ui = {notifications: {warn: warning => warnings.push(warning)}};
 const AsyncFunction = (async () => {}).constructor;
-const [collapse, raise, march] = ['Collapse the gate-tower', 'Raise the gate-tower (reset)', '车队入场 Convoy rides in'].map(name => {
+const [collapse, raise, march, arrive] = [
+  'Collapse the gate-tower', 'Raise the gate-tower (reset)', '车队入场 Convoy rides in', '援军到 Reinforcements arrive',
+].map(name => {
   const macro = adventure.macros.find(m => m.name === name);
   assert.equal(macro.ownership.default, 0);
   return () => new AsyncFunction('game', 'canvas', 'ui', macro.command)(game, canvas, ui);
@@ -100,9 +106,22 @@ globalThis.game = game;
 globalThis.ui = ui;
 const register = (event, callback) => hooks.set(event, callback);
 globalThis.Hooks = {on: register, once: register};
-game.settings = {register() {}};
+const settings = new Map();
+let speed;
+game.settings = {
+  register(mod, key, config) { settings.set(`${mod}.${key}`, config); },
+  get(mod, key) {
+    assert.equal(key, 'marchSpeed');
+    return speed ?? settings.get(`${mod}.${key}`).default;
+  },
+};
 await import('./update.mjs');
 hooks.get('init')();
+const marchSettings = settings.get('gongruo-session0.marchSpeed');
+assert.equal(marchSettings.scope, 'world');
+assert.equal(marchSettings.config, true);
+assert.equal(marchSettings.type, Number);
+assert.equal(marchSettings.default, 0.625);
 const updateScene = hooks.get('updateScene');
 await updateScene(scene, {active: true}, {}, 'gm');
 assert.equal(track.playing, false);
@@ -136,16 +155,19 @@ const timers = new Map();
 let timerId = 0;
 const nativeSetTimeout = globalThis.setTimeout;
 const nativeClearTimeout = globalThis.clearTimeout;
+const nativePerformance = globalThis.performance;
+globalThis.performance = {now: () => clock};
 globalThis.setTimeout = (callback, delay) => {
-  assert.equal(delay, 125);
-  timers.set(++timerId, callback);
+  assert.ok(delay > 0 && delay <= 125);
+  timers.set(++timerId, {callback, delay});
   return timerId;
 };
 globalThis.clearTimeout = id => timers.delete(id);
 const flush = () => new Promise(setImmediate);
 const tick = async () => {
   assert.equal(timers.size, 1);
-  const [[, callback]] = timers;
+  const [{callback, delay}] = timers.values();
+  clock += delay;
   callback();
   await flush();
 };
@@ -180,8 +202,10 @@ try {
   const passenger = memberPos(niu.id);
   const aboard = Math.hypot(passenger.x - anchor.x, passenger.y - anchor.y);
   let sawNorth = false;
-  for (let i = 0; i < 180; i++) {
+  for (let i = 0; i < 360; i++) {
+    const northY = !cart.hidden && cart.rotation === 90 ? cart.y : null;
     await tick();
+    if (northY !== null && cart.rotation === 90) assert.equal(cart.y - northY, 5);
     sawNorth ||= !niu.hidden && !cart.hidden && cart.rotation === 90;
     if (!niu.hidden && !cart.hidden) assert.ok(Math.abs(distance() - aboard) < 1.5);
     if (!cart.hidden && cart.rotation > 0 && cart.rotation < 90) break;
@@ -203,17 +227,84 @@ try {
   await march();
   assert.deepEqual(stage(), stopped);
   await raise();
+  speed = 1.25;
   const replay = march();
   await flush();
   assert.deepEqual(stage(), atEntry);
-  for (let i = 0; timers.size && i < 180; i++) await tick();
+  let measuredConvoySpeed = false;
+  for (let i = 0; timers.size && i < 180; i++) {
+    const northY = !cart.hidden && cart.rotation === 90 ? cart.y : null;
+    await tick();
+    if (northY !== null && cart.rotation === 90) {
+      assert.equal(cart.y - northY, 10);
+      measuredConvoySpeed = true;
+    }
+  }
+  assert.ok(measuredConvoySpeed);
   assert.equal(timers.size, 0);
   await replay;
   assert.deepEqual(stage(), original);
   assert.deepEqual(rest(), restOriginal);
   assert.ok(tokenUpdates.flat().every(update => convoy.includes(update._id)));
+
+  const riders = reinforcementRoute.riders.map(({id}) => tokens.get(id));
+  const home = () => riders.map(({x, y, hidden}) => ({x, y, hidden}));
+  const initial = home();
+  const nonRiders = () => [...tokens.values()].filter(token => !riders.includes(token)).map(token => ({...token}));
+  const beforeArrival = nonRiders();
+  const firstUpdate = tokenUpdates.length;
+  await collapse();
+  game.scenes.active = next;
+  await arrive();
+  assert.match(warnings.at(-1), /^Activate S1/);
+  game.scenes.active = scene;
+  game.user.isGM = false;
+  await arrive();
+  game.user.isGM = true;
+  assert.equal(timers.size, 0);
+  assert.deepEqual(home(), initial);
+
+  speed = undefined;
+  const entering = arrive();
+  await flush();
+  await arrive();
+  await tick();
+  assert.ok(riders.some(token => !token.hidden) && riders.some(token => token.hidden));
+  assert.ok(riders.filter(token => !token.hidden).every(token => token.x < reinforcementRoute.entryX));
+  assert.equal(Math.min(...riders.map(token => token.x)), reinforcementRoute.entryX - 5);
+  await raise();
+  await entering;
+  assert.equal(timers.size, 0);
+  assert.deepEqual(home(), initial);
+
+  await collapse();
+  speed = 1.25;
+  const secondArrival = arrive();
+  await flush();
+  nextSaveMs = 50;
+  await tick();
+  assert.equal(Math.min(...riders.map(token => token.x)), reinforcementRoute.entryX - 10);
+  assert.equal([...timers.values()][0].delay, 75);
+  nextSaveMs = 175;
+  await tick();
+  assert.equal(Math.min(...riders.map(token => token.x)), reinforcementRoute.entryX - 34);
+  for (let i = 0; timers.size && i < 30; i++) await tick();
+  await secondArrival;
+  assert.equal(timers.size, 0);
+  assert.deepEqual(home(), reinforcementRoute.riders.map(({x, y}) => ({x, y, hidden: false})));
+  assert.deepEqual(visible(), ['fallen']);
+  await arrive();
+  assert.match(warnings.at(-1), /^Reset the gate-tower/);
+  await raise();
+  assert.deepEqual(home(), initial);
+  assert.deepEqual(nonRiders(), beforeArrival);
+  assert.ok(tokenUpdates.slice(firstUpdate).flat().every(update => riders.some(token => token.id === update._id)));
 } finally {
   globalThis.setTimeout = nativeSetTimeout;
   globalThis.clearTimeout = nativeClearTimeout;
+  globalThis.performance = nativePerformance;
 }
 console.log('PASS: The full S1 convoy enters from the north, keeps Niu aboard around the corner, halts on collapse, and can replay to its staged positions.');
+console.log('PASS: S1 reinforcements enter from the east with the tower down; reset cancels their arrival and hides them back off-map.');
+console.log('PASS: Both S1 marches use the 0.625 squares/s world default and read the changed speed on replay.');
+console.log('PASS: Token save latency counts toward frame time, and an over-budget save does not slow the route clock.');

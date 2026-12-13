@@ -33,7 +33,7 @@ assert (f'data-uuid="Scene.{s1["_id"]}" data-id="{s1["_id"]}" data-type="Scene">
         'S1: Niu’s cage carts</a>') in html
 for reference in ('pp. 24–25', 'pp. 28–29',
                   '1D4+2', '1D4+4', '1D3', 'after five rounds', 'Market-yard fallback (invented)',
-                  'Corner ambush (invented placement)', 'the reinforcements do not arrive',
+                  'Corner ambush (invented placement)', 'No reinforcements arrive automatically', 'open east end in S1',
                   'starts visible in the middle cart', 'skip that roll at this table',
                   'leads the convoy by the GM’s table ruling', 'all six horsemen and eight foot soldiers visible'):
     assert reference in html, reference

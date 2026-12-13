@@ -18246,7 +18246,7 @@
      },
      "text": {
       "format": 1,
-      "content": "<h1>Set-piece rules <span class=\"zh-tag\">规则卡</span></h1><p>Show each card to the players before its scene.</p><h2>The rescue of General Niu (15 January, noon) <span class=\"zh-tag\">劫法场</span></h2><div class=\"card\"><ul><li>You command every friendly wanderer except Nameless Fang; the GM rolls for them.</li><li>Your side acts, then the soldiers. No DEX order. Soldiers go for whoever is nearest the carts.</li><li><b>The plan:</b> ambush the carts around the corner and bring the painted gate-tower down behind them.</li><li><b>GM’s table ruling:</b> with the tower blocking the road, no reinforcements arrive. Leave with Niu = win.</li><li>Anyone up in a gallery can shoot at any target with any ranged skill; a miss may hit a friend or a bystander.</li><li>Closing with a horseman or a cart horse: DEX (or Dodge) and your fighting skill together; fail and a hoof does 2+1D3.</li><li>One round to reach a cart; one round and STR or Locksmith to open it. Three shackled prisoners per cart; one person carries one prisoner. Only Fang knows Niu's face.</li><li>Leaving: ranged fighters get away free; melee fighters roll DEX, and if they fail a wanderer covers them and dies. On a horse: bonus die. Carrying a prisoner: penalty die.</li></ul></div><h2>The Watchtower (the last night) <span class=\"zh-tag\">塔楼</span></h2><div class=\"card\"><ul><li><b>The Wanderer</b> goes out on the river with the boatman to draw the thing up, and shows the bank where it is with fire. Bring a boat, a boatman and a way to make light. Each round: signal, or attack the spine. Gunpowder may be too damp (Luck).</li><li><b>The Merchant Heir</b> holds the foot of the tower against the Undying; other wanderers may help; Doctor Yue will not be there. She acts first each round: DEX — fail / success / Extreme / critical = 1 / 2 / 3 / 4 actions; each action is an Acupoint Strike (+10% with the Ling needles) that kills one of them outright.</li><li><b>The Commissioner</b> shoots from the top of the tower with a bow that can reach mid-river, only in a round the Wanderer signals. Captain Liu watches the water: if he spots it, bonus die.</li><li>The tower is 50 m of timber: CON to climb. Two guards below, one above.</li></ul></div>"
+      "content": "<h1>Set-piece rules <span class=\"zh-tag\">规则卡</span></h1><p>Show each card to the players before its scene.</p><h2>The rescue of General Niu (15 January, noon) <span class=\"zh-tag\">劫法场</span></h2><div class=\"card\"><ul><li>You command every friendly wanderer except Nameless Fang; the GM rolls for them.</li><li>Your side acts, then the soldiers. No DEX order. Soldiers go for whoever is nearest the carts.</li><li><b>The plan:</b> ambush the carts around the corner and bring the painted gate-tower down behind them.</li><li><b>GM’s table ruling:</b> the fallen tower cuts off reinforcements on the north approach. Leave with Niu = win.</li><li>Anyone up in a gallery can shoot at any target with any ranged skill; a miss may hit a friend or a bystander.</li><li>Closing with a horseman or a cart horse: DEX (or Dodge) and your fighting skill together; fail and a hoof does 2+1D3.</li><li>One round to reach a cart; one round and STR or Locksmith to open it. Three shackled prisoners per cart; one person carries one prisoner. Only Fang knows Niu's face.</li><li>Leaving: ranged fighters get away free; melee fighters roll DEX, and if they fail a wanderer covers them and dies. On a horse: bonus die. Carrying a prisoner: penalty die.</li></ul></div><h2>The Watchtower (the last night) <span class=\"zh-tag\">塔楼</span></h2><div class=\"card\"><ul><li><b>The Wanderer</b> goes out on the river with the boatman to draw the thing up, and shows the bank where it is with fire. Bring a boat, a boatman and a way to make light. Each round: signal, or attack the spine. Gunpowder may be too damp (Luck).</li><li><b>The Merchant Heir</b> holds the foot of the tower against the Undying; other wanderers may help; Doctor Yue will not be there. She acts first each round: DEX — fail / success / Extreme / critical = 1 / 2 / 3 / 4 actions; each action is an Acupoint Strike (+10% with the Ling needles) that kills one of them outright.</li><li><b>The Commissioner</b> shoots from the top of the tower with a bow that can reach mid-river, only in a round the Wanderer signals. Captain Liu watches the water: if he spots it, bonus die.</li><li>The tower is 50 m of timber: CON to climb. Two guards below, one above.</li></ul></div>"
      },
      "ownership": {
       "default": -1
@@ -18547,7 +18547,7 @@
      },
      "text": {
       "format": 1,
-      "content": "<h1>The Street Crossing <span class=\"zh-tag\">街口</span></h1><p>Where Front and Back Street meet; you pass it going between them. Inns, tea stalls, and the execution ground: beheadings at noon-and-three-quarters, bodies hung until midnight.</p><h2>12 January, noon: the Hermit <span class=\"zh-tag\">一月十二日</span></h2><p>A crowd, a strange heavy mood. Today's body is a white-haired old man with one arm, a spear through his throat holding him in the air: the <b><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.R7KBbizxJ101dszm\" data-id=\"R7KBbizxJ101dszm\" data-type=\"JournalEntryPage\" data-tooltip=\"HO1&#x27;s sword teacher, over 70, with one arm. A famous hermit.\">Hermit of Mount Crag 山阳道人</a></b>. His face is calm, as if he had long expected this. HO1: SAN 1/1D3 if he mattered. From the crowd: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> went up Mount Crag to repay the pupil's sword-cut and took the seventy-year-old hermit, \"and gave him a cut back — the hermit's famous Stillwater is three feet long, and <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a>'s horse-cutting sabre took him in half\". And: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> will behead the Song officials who refuse to submit, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> among them, in a few days, \"lucky young <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.iRyQyeK7dNJr8dJf\" data-id=\"iRyQyeK7dNJr8dJf\" data-type=\"JournalEntryPage\" data-tooltip=\"Magistrate Fan&#x27;s nephew, about 28, a scholar. He opened the gates to the Mongols and now runs the town for them. He looks like a traitor.\">Commander Fan</a> surrendered so fast\".</p><h2>15 January, noon: the rescue of Niu <span class=\"zh-tag\">一月十五日 · 劫法场</span></h2><p class=\"gmnote\">S1 starts silent. “Collapse the gate-tower” starts 吾往矣 (Wu Wang Yi) on a loop; “Raise the gate-tower (reset)” stops it. Save your local Ogg audio as assets/music/local/wu_wang_yi.ogg inside the module folder. Without the file, S1 has no music.</p><p class=\"gmnote\">In active S1, run “车队入场 Convoy rides in” to bring the whole convoy in from the north and around the corner. “Collapse the gate-tower” halts it in place. To replay, run “Raise the gate-tower (reset)”, then “车队入场 Convoy rides in” again. Skip the march macro to play with the convoy already staged beyond the bend.</p><p><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> is brought from the gaol in one of three horse-drawn cage carts. The book rolls <b class=\"roll\">1D4+2</b> horsemen and <b class=\"roll\">1D4+4</b> foot soldiers (p. 28). <b>Show the players the rules card \"The rescue\".</b></p><p class=\"gmnote\">The book calls for a secret 1D3 roll for <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a>’s cart (p. 28). By the GM’s table ruling, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> starts visible in the middle cart, as one of its three prisoners. All eight other prisoners and all six horsemen and eight foot soldiers are visible at the start.</p><p class=\"gmnote\">By the GM’s table ruling, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YOaN2PszeOEz32Kv\" data-id=\"YOaN2PszeOEz32Kv\" data-type=\"JournalEntryPage\" data-tooltip=\"Ashu&#x27;s deputy. Cruel, bad-tempered, speaks little Chinese. He killed HO2&#x27;s father.\">General Toghan 兀良哈·脱欢</a> leads the convoy in addition to the escort on p. 28. Use his stats from “Blood debt: killing <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YOaN2PszeOEz32Kv\" data-id=\"YOaN2PszeOEz32Kv\" data-type=\"JournalEntryPage\" data-tooltip=\"Ashu&#x27;s deputy. Cruel, bad-tempered, speaks little Chinese. He killed HO2&#x27;s father.\">Toghan</a>”: STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.</p><p class=\"gmnote\"><b>Players’ plan:</b> ambush the carts as they round the corner shown on S2 (invented placement), then bring the painted gate-tower down behind the last cart. The GM rules on how the party brings it down. The book’s reinforcements arrive after five rounds (pp. 28–29); by the GM’s table ruling, the reinforcements do not arrive with the tower blocking the road. Keep their marker hidden in S1.</p><ul><li>All friendly NPCs except <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Fang</a> are commanded by the players and rolled by the GM. Players act, then soldiers; no DEX order. Soldiers attack whoever approaches the carts first. Getting away with <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> is the win.</li><li><b>From the galleries</b>: anyone up high can attack any target with any ranged skill; a failure may hit a friend or a bystander.</li><li><b>Closing with horsemen or horses</b>: combined <b class=\"roll\">DEX or Dodge + fighting skill</b>; fail and a hoof does 2+1D3.</li><li><b>The carts</b>: one round to reach, one round of <b class=\"roll\">STR or Locksmith</b> to open. Three shackled prisoners in each beg to be taken; one PC/NPC carries one prisoner; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> tells you to take the others first, but is too wasted to resist being carried.</li><li><b>Leaving</b>: on horseback or into the lanes. Ranged PCs leave freely; melee PCs <b class=\"roll\">DEX</b>, fail and a wanderer covers them and dies doing it. Mounted: bonus die; carrying a prisoner: penalty die.</li></ul><p class=\"gmnote\">Use the kit’s Mongol soldier 蒙古士兵 block: both have DEX 45, HP 12, DB +1D4, Dodge 40, Bow 45 and Armour 2. Brawl: foot 40, horse 45.</p><p><b><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> rescued</b>: he tells all he knows and has <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Fang</a> give the bow to the party (\"I saw a young hero shoot like a god just now\"); then he stays at the Wineshop and takes no further part. He knows <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.VVe68vSiigWxjBs9\" data-id=\"VVe68vSiigWxjBs9\" data-type=\"JournalEntryPage\" data-tooltip=\"The Chinese magistrate who led the defence of Fencewall. He is dead: he hanged himself the night the city fell. People loved him.\">Magistrate Fan</a> meant to \"invite a god into the Han to stop the Mongols\", not what it was: \"he said he would take it to his grave\". Before that <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.VVe68vSiigWxjBs9\" data-id=\"VVe68vSiigWxjBs9\" data-type=\"JournalEntryPage\" data-tooltip=\"The Chinese magistrate who led the defence of Fencewall. He is dead: he hanged himself the night the city fell. People loved him.\">Magistrate Fan</a> filled the death-cells with people whose crimes did not deserve it; a physician named <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.ZheI0Mq8zL30UzFy\" data-id=\"ZheI0Mq8zL30UzFy\" data-type=\"JournalEntryPage\" data-tooltip=\"HO2&#x27;s foster brother. He pretends to be a doctor. He cannot heal and cannot fight. He sells fake medicine to rich people, steals from them, and gives the money to the poor.\">Yue</a> was nearly taken. The <b>God-Arm Bow 神臂弓</b>: 1D8+2, 400 paces; from the bank it reaches the middle of the river — the only bow in the scenario that does.</p>"
+      "content": "<h1>The Street Crossing <span class=\"zh-tag\">街口</span></h1><p>Where Front and Back Street meet; you pass it going between them. Inns, tea stalls, and the execution ground: beheadings at noon-and-three-quarters, bodies hung until midnight.</p><h2>12 January, noon: the Hermit <span class=\"zh-tag\">一月十二日</span></h2><p>A crowd, a strange heavy mood. Today's body is a white-haired old man with one arm, a spear through his throat holding him in the air: the <b><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.R7KBbizxJ101dszm\" data-id=\"R7KBbizxJ101dszm\" data-type=\"JournalEntryPage\" data-tooltip=\"HO1&#x27;s sword teacher, over 70, with one arm. A famous hermit.\">Hermit of Mount Crag 山阳道人</a></b>. His face is calm, as if he had long expected this. HO1: SAN 1/1D3 if he mattered. From the crowd: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> went up Mount Crag to repay the pupil's sword-cut and took the seventy-year-old hermit, \"and gave him a cut back — the hermit's famous Stillwater is three feet long, and <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a>'s horse-cutting sabre took him in half\". And: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> will behead the Song officials who refuse to submit, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> among them, in a few days, \"lucky young <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.iRyQyeK7dNJr8dJf\" data-id=\"iRyQyeK7dNJr8dJf\" data-type=\"JournalEntryPage\" data-tooltip=\"Magistrate Fan&#x27;s nephew, about 28, a scholar. He opened the gates to the Mongols and now runs the town for them. He looks like a traitor.\">Commander Fan</a> surrendered so fast\".</p><h2>15 January, noon: the rescue of Niu <span class=\"zh-tag\">一月十五日 · 劫法场</span></h2><p class=\"gmnote\">S1 starts silent. “Collapse the gate-tower” starts 吾往矣 (Wu Wang Yi) on a loop; “Raise the gate-tower (reset)” stops it. Save your local Ogg audio as assets/music/local/wu_wang_yi.ogg inside the module folder. Without the file, S1 has no music.</p><p class=\"gmnote\">In active S1, run “车队入场 Convoy rides in” to bring the whole convoy in from the north and around the corner. “Collapse the gate-tower” halts it in place. To replay, run “Raise the gate-tower (reset)”, then “车队入场 Convoy rides in” again. Skip the march macro to play with the convoy already staged beyond the bend.</p><p class=\"gmnote\">The book’s reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: no automatic reinforcements; the fallen tower cuts off the north approach. If the Keeper chooses, run “援军到 Reinforcements arrive” in active S1 to bring twelve Mongol horsemen in from the open east end ahead of the convoy, where they block the road. “Raise the gate-tower (reset)” sends those riders back off-map and hides them.</p><p class=\"gmnote\">In the module settings, the Keeper can change “March speed (grid squares per second)” for both the convoy and reinforcements. The default is 0.625; changes apply the next time either group starts moving.</p><p><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> is brought from the gaol in one of three horse-drawn cage carts. The book rolls <b class=\"roll\">1D4+2</b> horsemen and <b class=\"roll\">1D4+4</b> foot soldiers (p. 28). <b>Show the players the rules card \"The rescue\".</b></p><p class=\"gmnote\">The book calls for a secret 1D3 roll for <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a>’s cart (p. 28). By the GM’s table ruling, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> starts visible in the middle cart, as one of its three prisoners. All eight other prisoners and all six horsemen and eight foot soldiers are visible at the start.</p><p class=\"gmnote\">By the GM’s table ruling, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YOaN2PszeOEz32Kv\" data-id=\"YOaN2PszeOEz32Kv\" data-type=\"JournalEntryPage\" data-tooltip=\"Ashu&#x27;s deputy. Cruel, bad-tempered, speaks little Chinese. He killed HO2&#x27;s father.\">General Toghan 兀良哈·脱欢</a> leads the convoy in addition to the escort on p. 28. Use his stats from “Blood debt: killing <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YOaN2PszeOEz32Kv\" data-id=\"YOaN2PszeOEz32Kv\" data-type=\"JournalEntryPage\" data-tooltip=\"Ashu&#x27;s deputy. Cruel, bad-tempered, speaks little Chinese. He killed HO2&#x27;s father.\">Toghan</a>”: STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.</p><p class=\"gmnote\"><b>Players’ plan:</b> ambush the carts as they round the corner shown on S2 (invented placement), then bring the painted gate-tower down behind the last cart. The GM rules on how the party brings it down. Keep the old reinforcement group marker hidden in S1.</p><ul><li>All friendly NPCs except <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Fang</a> are commanded by the players and rolled by the GM. Players act, then soldiers; no DEX order. Soldiers attack whoever approaches the carts first. Getting away with <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> is the win.</li><li><b>From the galleries</b>: anyone up high can attack any target with any ranged skill; a failure may hit a friend or a bystander.</li><li><b>Closing with horsemen or horses</b>: combined <b class=\"roll\">DEX or Dodge + fighting skill</b>; fail and a hoof does 2+1D3.</li><li><b>The carts</b>: one round to reach, one round of <b class=\"roll\">STR or Locksmith</b> to open. Three shackled prisoners in each beg to be taken; one PC/NPC carries one prisoner; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> tells you to take the others first, but is too wasted to resist being carried.</li><li><b>Leaving</b>: on horseback or into the lanes. Ranged PCs leave freely; melee PCs <b class=\"roll\">DEX</b>, fail and a wanderer covers them and dies doing it. Mounted: bonus die; carrying a prisoner: penalty die.</li></ul><p class=\"gmnote\">Use the kit’s Mongol soldier 蒙古士兵 block: both have DEX 45, HP 12, DB +1D4, Dodge 40, Bow 45 and Armour 2. Brawl: foot 40, horse 45.</p><p><b><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> rescued</b>: he tells all he knows and has <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Fang</a> give the bow to the party (\"I saw a young hero shoot like a god just now\"); then he stays at the Wineshop and takes no further part. He knows <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.VVe68vSiigWxjBs9\" data-id=\"VVe68vSiigWxjBs9\" data-type=\"JournalEntryPage\" data-tooltip=\"The Chinese magistrate who led the defence of Fencewall. He is dead: he hanged himself the night the city fell. People loved him.\">Magistrate Fan</a> meant to \"invite a god into the Han to stop the Mongols\", not what it was: \"he said he would take it to his grave\". Before that <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.VVe68vSiigWxjBs9\" data-id=\"VVe68vSiigWxjBs9\" data-type=\"JournalEntryPage\" data-tooltip=\"The Chinese magistrate who led the defence of Fencewall. He is dead: he hanged himself the night the city fell. People loved him.\">Magistrate Fan</a> filled the death-cells with people whose crimes did not deserve it; a physician named <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.ZheI0Mq8zL30UzFy\" data-id=\"ZheI0Mq8zL30UzFy\" data-type=\"JournalEntryPage\" data-tooltip=\"HO2&#x27;s foster brother. He pretends to be a doctor. He cannot heal and cannot fight. He sells fake medicine to rich people, steals from them, and gives the money to the poor.\">Yue</a> was nearly taken. The <b>God-Arm Bow 神臂弓</b>: 1D8+2, 400 paces; from the bank it reaches the middle of the river — the only bow in the scenario that does.</p>"
      },
      "ownership": {
       "default": -1
@@ -18855,7 +18855,7 @@
      },
      "text": {
       "format": 1,
-      "content": "<h2>Planning the rescue <span class=\"zh-tag\">救援牛富</span></h2><p>Show <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.nDIY17KOPyebfuAc\" data-id=\"nDIY17KOPyebfuAc\" data-type=\"JournalEntryPage\" data-tooltip=\"Owner of a small hidden wine shop where the town&#x27;s fighters meet. Friendly, knows everyone.\">Du Hillwatch 杜观山</a>’s sketch of the players’ plan. Wait for all three carts to pass the gate-tower, then ambush them as they round the corner. Bring the tower down behind them. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">General Niu 牛富</a> starts visible in the middle cart under the GM’s table ruling. Confirm how <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Nameless Fang 方未名</a> will signal the ambush, and who will carry him and cover the getaway. Then switch to <a class=\"content-link\" draggable=\"true\" data-link data-uuid=\"Scene.V1ABzvNY8FCgL3hr\" data-id=\"V1ABzvNY8FCgL3hr\" data-type=\"Scene\">S1: Niu’s cage carts</a> for the rescue itself.</p><p><b>Source:</b> Jiang Cen 江涔, <i>Crossing the Han 公若渡河</i>, Front Street (pp. 24–25) and Street Crossing (pp. 28–29). The book gives the sequence of landmarks, not a fixed street-by-street plan or escort formation.</p><ol><li><b>Gaol 监牢 (pp. 24–25, 28).</b> The gaol is hard to get into and out of. The condemned are taken from there along Front Street to the Street Crossing. The road traced between those places is invented.</li><li><b>Front Street 前街 (pp. 24–25, 28).</b> There are three horse-drawn cage carts, with three shackled prisoners per cart. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; S1 starts with all six horsemen and eight foot soldiers visible by the GM’s table ruling. The book calls for a secret 1D3 roll for <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a>’s cart (p. 28); skip that roll at this table. Only <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Fang</a> knows <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a>’s face and can scout and signal. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YOaN2PszeOEz32Kv\" data-id=\"YOaN2PszeOEz32Kv\" data-type=\"JournalEntryPage\" data-tooltip=\"Ashu&#x27;s deputy. Cruel, bad-tempered, speaks little Chinese. He killed HO2&#x27;s father.\">General Toghan 兀良哈·脱欢</a> leads the convoy by the GM’s table ruling, not as part of the book’s escort (p. 28). The cart spacing and escort positions in the inset are invented.</li><li><b>Corner ambush (invented placement).</b> The party waits just past the turn, on the far side of the painted gate-tower 彩楼. The exact corner is not fixed by the book.</li><li><b>Fallen gate-tower (pp. 24–25, 28–29).</b> Du suggests toppling a timber-and-silk gate-tower. This tower’s exact site is invented. Drop it across the road behind the last cart; the GM rules on how the party brings it down.</li><li><b>Reinforcements stopped (GM’s table ruling).</b> The book brings in Mongol reinforcements after five rounds (pp. 28–29). With the tower blocking the road, the reinforcements do not arrive. Their approach as drawn is invented.</li><li><b>Street Crossing 街口 (p. 28).</b> This is the execution ground and the meeting point on 15 January, and the carts’ destination if they are not stopped.</li><li><b>Wineshop 酒肆 (pp. 24–25, 29).</b> The book allows flight through lanes or on horseback. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> stays at the Wineshop afterward; the green approach and exact site are invented. Use the sketch after the party learns the Wineshop’s location.</li><li><b>Market-yard fallback (invented).</b> The blue route and the covered yard as a temporary rally point are both invented. Neither is a guaranteed refuge or a new keyed encounter. Let the players change the plan.</li></ol>"
+      "content": "<h2>Planning the rescue <span class=\"zh-tag\">救援牛富</span></h2><p>Show <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.nDIY17KOPyebfuAc\" data-id=\"nDIY17KOPyebfuAc\" data-type=\"JournalEntryPage\" data-tooltip=\"Owner of a small hidden wine shop where the town&#x27;s fighters meet. Friendly, knows everyone.\">Du Hillwatch 杜观山</a>’s sketch of the players’ plan. Wait for all three carts to pass the gate-tower, then ambush them as they round the corner. Bring the tower down behind them. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">General Niu 牛富</a> starts visible in the middle cart under the GM’s table ruling. Confirm how <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Nameless Fang 方未名</a> will signal the ambush, and who will carry him and cover the getaway. Then switch to <a class=\"content-link\" draggable=\"true\" data-link data-uuid=\"Scene.V1ABzvNY8FCgL3hr\" data-id=\"V1ABzvNY8FCgL3hr\" data-type=\"Scene\">S1: Niu’s cage carts</a> for the rescue itself.</p><p><b>Source:</b> Jiang Cen 江涔, <i>Crossing the Han 公若渡河</i>, Front Street (pp. 24–25) and Street Crossing (pp. 28–29). The book gives the sequence of landmarks, not a fixed street-by-street plan or escort formation.</p><ol><li><b>Gaol 监牢 (pp. 24–25, 28).</b> The gaol is hard to get into and out of. The condemned are taken from there along Front Street to the Street Crossing. The road traced between those places is invented.</li><li><b>Front Street 前街 (pp. 24–25, 28).</b> There are three horse-drawn cage carts, with three shackled prisoners per cart. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; S1 starts with all six horsemen and eight foot soldiers visible by the GM’s table ruling. The book calls for a secret 1D3 roll for <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a>’s cart (p. 28); skip that roll at this table. Only <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Fang</a> knows <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a>’s face and can scout and signal. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YOaN2PszeOEz32Kv\" data-id=\"YOaN2PszeOEz32Kv\" data-type=\"JournalEntryPage\" data-tooltip=\"Ashu&#x27;s deputy. Cruel, bad-tempered, speaks little Chinese. He killed HO2&#x27;s father.\">General Toghan 兀良哈·脱欢</a> leads the convoy by the GM’s table ruling, not as part of the book’s escort (p. 28). The cart spacing and escort positions in the inset are invented.</li><li><b>Corner ambush (invented placement).</b> The party waits just past the turn, on the far side of the painted gate-tower 彩楼. The exact corner is not fixed by the book.</li><li><b>Fallen gate-tower (pp. 24–25, 28–29).</b> Du suggests toppling a timber-and-silk gate-tower. This tower’s exact site is invented. Drop it across the road behind the last cart; the GM rules on how the party brings it down.</li><li><b>Reinforcements stopped (GM’s table ruling).</b> The book brings in Mongol reinforcements after five rounds (pp. 28–29). The tower cuts off the north approach shown here. No reinforcements arrive automatically; the Keeper can bring horsemen in from the open east end in S1. The approaches are invented.</li><li><b>Street Crossing 街口 (p. 28).</b> This is the execution ground and the meeting point on 15 January, and the carts’ destination if they are not stopped.</li><li><b>Wineshop 酒肆 (pp. 24–25, 29).</b> The book allows flight through lanes or on horseback. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a> stays at the Wineshop afterward; the green approach and exact site are invented. Use the sketch after the party learns the Wineshop’s location.</li><li><b>Market-yard fallback (invented).</b> The blue route and the covered yard as a temporary rally point are both invented. Neither is a guaranteed refuge or a new keyed encounter. Let the players change the plan.</li></ol>"
      },
      "ownership": {
       "default": -1
@@ -31155,6 +31155,342 @@
      "rotation": 0,
      "alpha": 1,
      "flags": {}
+    },
+    {
+     "_id": "EBluMJkelhFDJSNz",
+     "name": "蒙古援军 Mongol reinforcement horseman 1",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1728,
+     "y": 534,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "3INEkjGTf7r5Wjdo",
+     "name": "蒙古援军 Mongol reinforcement horseman 2",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1772,
+     "y": 534,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "IPZx2TyAkvb2XsvD",
+     "name": "蒙古援军 Mongol reinforcement horseman 3",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1816,
+     "y": 534,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "hNPcHURSq0BlVUCX",
+     "name": "蒙古援军 Mongol reinforcement horseman 4",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1856,
+     "y": 534,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "B5QW633Qa4x7XOx4",
+     "name": "蒙古援军 Mongol reinforcement horseman 5",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1856,
+     "y": 534,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "r3TJf43wQ3amseo1",
+     "name": "蒙古援军 Mongol reinforcement horseman 6",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1728,
+     "y": 592,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "EDgL18Ze1xxGwFsj",
+     "name": "蒙古援军 Mongol reinforcement horseman 7",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1856,
+     "y": 592,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "0aR3Q2LF4rLksd0Q",
+     "name": "蒙古援军 Mongol reinforcement horseman 8",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1856,
+     "y": 592,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "kCJ1dNunefkXdkY0",
+     "name": "蒙古援军 Mongol reinforcement horseman 9",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1798,
+     "y": 708,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "vPHvwkR4rlcCWruB",
+     "name": "蒙古援军 Mongol reinforcement horseman 10",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1856,
+     "y": 708,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "c1hGrs7peKboe65b",
+     "name": "蒙古援军 Mongol reinforcement horseman 11",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1798,
+     "y": 772,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "Et7uszeqanj2iBox",
+     "name": "蒙古援军 Mongol reinforcement horseman 12",
+     "actorId": "wQuKIac47IS0Wrpk",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/rider.webp"
+     },
+     "x": 1856,
+     "y": 772,
+     "width": 0.625,
+     "height": 0.625,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
     }
    ],
    "walls": [],
@@ -31446,12 +31782,89 @@
         }
        ]
       }
+     },
+     "niuReinforcements": {
+      "entryX": 1728,
+      "riders": [
+       {
+        "id": "EBluMJkelhFDJSNz",
+        "x": 1512,
+        "homeX": 1728,
+        "y": 534
+       },
+       {
+        "id": "3INEkjGTf7r5Wjdo",
+        "x": 1556,
+        "homeX": 1772,
+        "y": 534
+       },
+       {
+        "id": "IPZx2TyAkvb2XsvD",
+        "x": 1600,
+        "homeX": 1816,
+        "y": 534
+       },
+       {
+        "id": "hNPcHURSq0BlVUCX",
+        "x": 1644,
+        "homeX": 1856,
+        "y": 534
+       },
+       {
+        "id": "B5QW633Qa4x7XOx4",
+        "x": 1688,
+        "homeX": 1856,
+        "y": 534
+       },
+       {
+        "id": "r3TJf43wQ3amseo1",
+        "x": 1512,
+        "homeX": 1728,
+        "y": 592
+       },
+       {
+        "id": "EDgL18Ze1xxGwFsj",
+        "x": 1644,
+        "homeX": 1856,
+        "y": 592
+       },
+       {
+        "id": "0aR3Q2LF4rLksd0Q",
+        "x": 1688,
+        "homeX": 1856,
+        "y": 592
+       },
+       {
+        "id": "kCJ1dNunefkXdkY0",
+        "x": 1582,
+        "homeX": 1798,
+        "y": 708
+       },
+       {
+        "id": "vPHvwkR4rlcCWruB",
+        "x": 1688,
+        "homeX": 1856,
+        "y": 708
+       },
+       {
+        "id": "c1hGrs7peKboe65b",
+        "x": 1582,
+        "homeX": 1798,
+        "y": 772
+       },
+       {
+        "id": "Et7uszeqanj2iBox",
+        "x": 1688,
+        "homeX": 1856,
+        "y": 772
+       }
+      ]
      }
     }
    },
    "sort": 3400000,
    "initial": null,
-   "description": "<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p><p>15 January · book p.28. Show the players the rescue rules card. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; by the GM’s table ruling, all six horsemen and eight foot soldiers are visible at the start. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p><p>S1 starts silent. “Collapse the gate-tower” starts 吾往矣 (Wu Wang Yi) on a loop; “Raise the gate-tower (reset)” stops it. Save your local Ogg audio as assets/music/local/wu_wang_yi.ogg inside the module folder. Without the file, S1 has no music.</p><p>In active S1, run “车队入场 Convoy rides in” to bring the whole convoy in from the north and around the corner. “Collapse the gate-tower” halts it in place. To replay, run “Raise the gate-tower (reset)”, then “车队入场 Convoy rides in” again. Skip the march macro to play with the convoy already staged beyond the bend.</p><p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.</p><p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces, and all eight other prisoners are visible. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p><p>The painted gate-tower starts upright over the north approach. The GM rules on how the party brings it down. Leave the old tower token hidden; the tiles show the tower. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p><p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>",
+   "description": "<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p><p>15 January · book p.28. Show the players the rescue rules card. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; by the GM’s table ruling, all six horsemen and eight foot soldiers are visible at the start. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p><p>S1 starts silent. “Collapse the gate-tower” starts 吾往矣 (Wu Wang Yi) on a loop; “Raise the gate-tower (reset)” stops it. Save your local Ogg audio as assets/music/local/wu_wang_yi.ogg inside the module folder. Without the file, S1 has no music.</p><p>In active S1, run “车队入场 Convoy rides in” to bring the whole convoy in from the north and around the corner. “Collapse the gate-tower” halts it in place. To replay, run “Raise the gate-tower (reset)”, then “车队入场 Convoy rides in” again. Skip the march macro to play with the convoy already staged beyond the bend.</p><p>The book’s reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: no automatic reinforcements; the fallen tower cuts off the north approach. If the Keeper chooses, run “援军到 Reinforcements arrive” in active S1 to bring twelve Mongol horsemen in from the open east end ahead of the convoy, where they block the road. “Raise the gate-tower (reset)” sends those riders back off-map and hides them.</p><p>In the module settings, the Keeper can change “March speed (grid squares per second)” for both the convoy and reinforcements. The default is 0.625; changes apply the next time either group starts moving.</p><p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.</p><p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces, and all eight other prisoners are visible. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p><p>The painted gate-tower starts upright over the north approach. The GM rules on how the party brings it down. Leave the old tower token and the old reinforcement group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p><p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>",
    "playlist": null,
    "playlistSound": null,
    "navOrder": 3400000,
@@ -32086,7 +32499,7 @@
    "author": null,
    "img": "icons/svg/village.svg",
    "scope": "global",
-   "command": "if (!game.user.isGM) return;\nconst scene = canvas.scene;\nif (scene?.id !== \"V1ABzvNY8FCgL3hr\") return ui.notifications.warn(\"Open S1: Niu’s cage carts first.\");\nconst towerState = tile => tile.flags[\"gongruo-session0\"]?.niuTower;\nconst standing = scene.tiles.filter(tile => towerState(tile) === \"standing\");\nconst fallen = scene.tiles.filter(tile => towerState(tile) === \"fallen\");\nif (standing.length !== 1 || fallen.length !== 1) return ui.notifications.warn(\"Expected one standing and one fallen gate-tower tile in S1.\");\nawait scene.updateEmbeddedDocuments(\"Tile\", [\n  {_id: standing[0].id, hidden: false},\n  {_id: fallen[0].id, hidden: true}\n]);\nconst music = scene.flags[\"gongruo-session0\"]?.niuBattleMusic;\nconst sound = music && game.playlists.get(music.playlist)?.sounds.get(music.sound);\nif (sound?.playing) await sound.update({playing: false, pausedTime: null});",
+   "command": "if (!game.user.isGM) return;\nconst scene = canvas.scene;\nif (scene?.id !== \"V1ABzvNY8FCgL3hr\") return ui.notifications.warn(\"Open S1: Niu’s cage carts first.\");\nconst towerState = tile => tile.flags[\"gongruo-session0\"]?.niuTower;\nconst standing = scene.tiles.filter(tile => towerState(tile) === \"standing\");\nconst fallen = scene.tiles.filter(tile => towerState(tile) === \"fallen\");\nif (standing.length !== 1 || fallen.length !== 1) return ui.notifications.warn(\"Expected one standing and one fallen gate-tower tile in S1.\");\nawait game.gongruo?.resetReinforcements(scene);\nawait scene.updateEmbeddedDocuments(\"Tile\", [\n  {_id: standing[0].id, hidden: false},\n  {_id: fallen[0].id, hidden: true}\n]);\nconst music = scene.flags[\"gongruo-session0\"]?.niuBattleMusic;\nconst sound = music && game.playlists.get(music.playlist)?.sounds.get(music.sound);\nif (sound?.playing) await sound.update({playing: false, pausedTime: null});",
    "folder": null,
    "sort": 0,
    "ownership": {
@@ -32102,6 +32515,21 @@
    "img": "modules/gongruo-session0/assets/tokens/draught_horse.webp",
    "scope": "global",
    "command": "if (!game.user.isGM) return;\nconst scene = canvas.scene;\nif (scene?.id !== \"V1ABzvNY8FCgL3hr\") return ui.notifications.warn(\"Open S1: Niu’s cage carts first.\");\nif (game.scenes.active?.id !== scene.id) return ui.notifications.warn(\"Activate S1 before starting the convoy.\");\nawait game.gongruo.startConvoy(scene);",
+   "folder": null,
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "flags": {}
+  },
+  {
+   "_id": "nhJRUp9viKJOUWRp",
+   "name": "援军到 Reinforcements arrive",
+   "type": "script",
+   "author": null,
+   "img": "modules/gongruo-session0/assets/tokens/draught_horse.webp",
+   "scope": "global",
+   "command": "if (!game.user.isGM) return;\nconst scene = canvas.scene;\nif (scene?.id !== \"V1ABzvNY8FCgL3hr\") return ui.notifications.warn(\"Open S1: Niu’s cage carts first.\");\nif (game.scenes.active?.id !== scene.id) return ui.notifications.warn(\"Activate S1 before starting the reinforcements.\");\nawait game.gongruo.startReinforcements(scene);",
    "folder": null,
    "sort": 0,
    "ownership": {
