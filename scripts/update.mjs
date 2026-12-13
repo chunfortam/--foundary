@@ -4,19 +4,57 @@
 // Document IDs are stable, so the import updates existing world documents in place.
 const MOD = "gongruo-session0";
 
-async function reimport() {
+export function preservePlacedTokens(importData, scenes, prevKitTokenIds = new Set()) {
+  const prevIds = prevKitTokenIds instanceof Set ? prevKitTokenIds : new Set(prevKitTokenIds ?? []);
+  const nextKitTokenIds = [];
+  const seenKitIds = new Set();
+  for (const list of [importData.toCreate?.Scene, importData.toUpdate?.Scene]) {
+    for (const sceneData of list ?? []) {
+      for (const token of sceneData.tokens ?? []) {
+        if (token._id && !seenKitIds.has(token._id)) {
+          seenKitIds.add(token._id);
+          nextKitTokenIds.push(token._id);
+        }
+      }
+    }
+  }
+  for (const sceneData of importData.toUpdate?.Scene ?? []) {
+    const existing = scenes?.get(sceneData._id);
+    if (!existing?.tokens) continue;
+    const kitTokens = sceneData.tokens ?? [];
+    const kitIds = new Set(kitTokens.map(t => t._id));
+    const levelIds = sceneData.levels?.length ? new Set(sceneData.levels.map(l => l._id)) : null;
+    const defaultLevel = sceneData.initialLevel ?? sceneData.levels?.[0]?._id;
+    const kept = [];
+    for (const token of existing.tokens) {
+      const id = token.id ?? token._id;
+      if (!id || kitIds.has(id) || prevIds.has(id)) continue;
+      const data = typeof token.toObject === "function" ? token.toObject() : structuredClone(token);
+      if (levelIds && data.level && !levelIds.has(data.level) && defaultLevel) data.level = defaultLevel;
+      kept.push(data);
+    }
+    if (kept.length) sceneData.tokens = [...kitTokens, ...kept];
+  }
+  return nextKitTokenIds;
+}
+
+export async function reimport() {
   const res = await fetch(`modules/${MOD}/adventure.json?v=${game.modules.get(MOD).version}`, { cache: "no-store" });
   if (!res.ok) return ui.notifications.error(`${MOD}: adventure.json not found (${res.status})`);
   const Adventure = CONFIG.Adventure.documentClass;
   const adventure = new Adventure(await res.json());
   // Adventure#import also records compendium bookkeeping that needs a pack; this is the same workflow without it.
   const importData = await adventure.prepareImport({ importFields: [] });
+  // Keep tokens the GM placed on kit scenes, while still updating or removing the kit's own tokens.
+  const prevKitTokenIds = new Set(game.settings.get(MOD, "kitTokenIds") ?? []);
+  const nextKitTokenIds = preservePlacedTokens(importData, game.scenes, prevKitTokenIds);
   // The import overwrites scenes; keep which town-map places the GM has revealed so far.
   const shown = new Map(placeTiles().map(t => [t.id, t.hidden]));
   await adventure.importContent(importData);
   const restore = placeTiles().filter(t => shown.has(t.id) && shown.get(t.id) !== t.hidden).map(t => ({ _id: t.id, hidden: shown.get(t.id) }));
   if (restore.length) await townScene().updateEmbeddedDocuments("Tile", restore);
   await ui.sidebar.render();
+  await game.settings.set(MOD, "kitTokenIds", nextKitTokenIds);
   await game.settings.set(MOD, "importedVersion", game.modules.get(MOD).version);
   ui.notifications.info(`公若渡河: adventure re-imported (v${game.modules.get(MOD).version}).`);
 }
@@ -79,23 +117,26 @@ async function confirm(title, content) {
   return Dialog.confirm({ title, content });
 }
 
-Hooks.once("init", () => {
-  game.settings.register(MOD, "importedVersion", { scope: "world", config: false, type: String, default: "" });
-  game.gongruo = { reimport, places, sceneJournal };
-});
+if (typeof Hooks !== "undefined") {
+  Hooks.once("init", () => {
+    game.settings.register(MOD, "importedVersion", { scope: "world", config: false, type: String, default: "" });
+    game.settings.register(MOD, "kitTokenIds", { scope: "world", config: false, type: Array, default: [] });
+    game.gongruo = { reimport, places, sceneJournal };
+  });
 
-Hooks.once("ready", async () => {
-  if (!game.user.isGM) return;
-  const current = game.modules.get(MOD).version;
-  if (game.settings.get(MOD, "importedVersion") === current) return;
-  const ok = await confirm(
-    `公若渡河 Session 0 · v${current}`,
-    `<p>模组已更新到 v${current}，是否重新导入冒险内容？<br>
-     Module updated to v${current}. Re-import the adventure now?</p>
-     <p style="font-size:0.9em">已导入的角色、场景、日志与播放列表会被原地更新（你对它们的修改会被覆盖）。<br>
-     Imported actors, scenes, journals and playlists are updated in place (your edits to them are overwritten).
-     You can run it later with <code>game.gongruo.reimport()</code> in a script macro.</p>`
-  );
-  if (ok) await reimport();
-  else if (ok === false) await game.settings.set(MOD, "importedVersion", current); // explicit "No" skips this version; closing the dialog asks again next launch
-});
+  Hooks.once("ready", async () => {
+    if (!game.user.isGM) return;
+    const current = game.modules.get(MOD).version;
+    if (game.settings.get(MOD, "importedVersion") === current) return;
+    const ok = await confirm(
+      `公若渡河 Session 0 · v${current}`,
+      `<p>模组已更新到 v${current}，是否重新导入冒险内容？<br>
+       Module updated to v${current}. Re-import the adventure now?</p>
+       <p style="font-size:0.9em">已导入的角色、场景、日志与播放列表会被原地更新（你对它们的修改会被覆盖，但你自行放置的指示物与城图地点勾选会保留）。<br>
+       Imported actors, scenes, journals and playlists are updated in place (your edits to them are overwritten, but tokens you placed and town-map place ticks are kept).
+       You can run it later with <code>game.gongruo.reimport()</code> in a script macro.</p>`
+    );
+    if (ok) await reimport();
+    else if (ok === false) await game.settings.set(MOD, "importedVersion", current); // explicit "No" skips this version; closing the dialog asks again next launch
+  });
+}
