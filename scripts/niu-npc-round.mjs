@@ -49,18 +49,12 @@ function closestEnemy(scene, attacker) {
 }
 
 function inMeleeReach(attacker, target) {
-  const grid = canvas.grid;
-  const occupied = token => ({
-    first: grid.getOffset({x: token.x, y: token.y}),
-    last: grid.getOffset({
-      x: token.x + token.width * grid.size - 0.001,
-      y: token.y + token.height * grid.size - 0.001,
-    }),
-  });
-  const a = occupied(attacker);
-  const b = occupied(target);
-  const gap = axis => Math.max(0, a.first[axis] - b.last[axis], b.first[axis] - a.last[axis]);
-  return Math.max(gap("i"), gap("j")) <= 1;
+  const {size} = canvas.grid;
+  const gap = (axis, extent) => Math.max(0,
+    (attacker[axis] - target[axis]) / size - target[extent],
+    (target[axis] - attacker[axis]) / size - attacker[extent]
+  );
+  return Math.max(gap("x", "width"), gap("y", "height")) < 1 - 1e-6;
 }
 
 function damageFormula(actor, weapon) {

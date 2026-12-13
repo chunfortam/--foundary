@@ -424,7 +424,6 @@ const npcGame = {
 Object.assign(globalThis, {
   game: npcGame, ui, canvas: {scene: npcScene, grid: {
     size: 64, distance: 1.5, units: 'm',
-    getOffset({x, y}) { return {i: Math.floor(y / 64), j: Math.floor(x / 64)}; },
     measurePath([a, b]) { return {distance: 1.5 * Math.hypot(b.x - a.x, b.y - a.y) / 64}; },
   }},
   CONFIG: {specialStatusEffects: {DEFEATED: 'dead'}},
@@ -600,3 +599,20 @@ await runRound();
 assert.match(messages[9].content, /Sabre: 90/);
 assert.equal(dice.length, 0);
 console.log('PASS: Exact diagonal measurement keeps adjacent token footprints in melee reach, including a two-square token.');
+const staged = name => {
+  const {x, y, width, height} = s1.tokens.find(token => token.name.endsWith(name));
+  return combatToken(name, x, {y, width, height});
+};
+const stagedEscort = staged('Escort foot soldier 6');
+const xie = staged('Xie Cloudmane');
+npcScene.tokens = [stagedEscort, xie];
+dice.push(90);
+await runRound();
+assert.match(messages[10].content, /Escort foot soldier 6 → Xie Cloudmane.*Bow: 90/);
+xie.x = stagedEscort.x;
+xie.y = stagedEscort.y + 128;
+dice.push(90);
+await runRound();
+assert.match(messages[11].content, /Bow: 90/);
+assert.equal(dice.length, 0);
+console.log('PASS: Escort 6 uses his bow against Xie at the real S1 start positions and across exactly one empty square.');
