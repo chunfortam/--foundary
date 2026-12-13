@@ -3,6 +3,7 @@
 // databases on every launch, which left pulled packs pointing at stale local files.
 // Document IDs are stable, so the import updates existing world documents in place.
 import {registerMarchSettings, startConvoy, stopConvoy, startReinforcements, resetReinforcements} from "./niu-convoy.mjs";
+import {registerNpcCombatSettings, npcRound, onCombatTurn} from "./niu-npc-round.mjs";
 
 const MOD = "gongruo-session0";
 
@@ -120,6 +121,7 @@ async function confirm(title, content) {
 }
 
 if (typeof Hooks !== "undefined") {
+  Hooks.on("updateCombat", onCombatTurn);
   Hooks.on("updateScene", async (_scene, changed, _options, userId) => {
     if (changed.active !== true || !game.user.isGM || game.user.id !== userId) return;
     const rescue = game.scenes.find(s => s.flags?.[MOD]?.niuBattleMusic);
@@ -133,7 +135,8 @@ if (typeof Hooks !== "undefined") {
     game.settings.register(MOD, "importedVersion", { scope: "world", config: false, type: String, default: "" });
     game.settings.register(MOD, "kitTokenIds", { scope: "world", config: false, type: Array, default: [] });
     registerMarchSettings();
-    game.gongruo = { reimport, places, sceneJournal, startConvoy, stopConvoy, startReinforcements, resetReinforcements };
+    registerNpcCombatSettings();
+    game.gongruo = { reimport, places, sceneJournal, startConvoy, stopConvoy, startReinforcements, resetReinforcements, npcRound };
   });
 
   Hooks.once("ready", async () => {

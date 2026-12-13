@@ -10,6 +10,8 @@ NIU_BATTLE_NOTE = f'S1 starts silent. “Collapse the gate-tower” starts {NIU_
 NIU_MARCH_MACRO = '车队入场 Convoy rides in'
 NIU_MARCH_NOTE = f'In active S1, run “{NIU_MARCH_MACRO}” to bring the whole convoy in from the north and around the corner. “Collapse the gate-tower” halts it in place. To replay, run “Raise the gate-tower (reset)”, then “{NIU_MARCH_MACRO}” again. Skip the march macro to play with the convoy already staged beyond the bend.'
 NIU_MARCH_SPEED_NOTE = 'In the module settings, the Keeper can change “March speed (grid squares per second)” for both the convoy and reinforcements. The default is 0.625; changes apply the next time either group starts moving. Foundry’s Time Stop freezes both groups; unpause to resume from the same spot.'
+NIU_NPC_ROUND_MACRO = 'NPC回合 NPC round'
+NIU_NPC_ROUND_NOTE = f'In active S1, “Auto-resolve NPC turns” is on by default: add combatants to the Combat Tracker, then start combat and advance turns yourself. Each eligible NPC attacks its nearest visible opponent once per round; bows are not opposed by Dodge. Mongols fight wanderers and investigators, regardless of token colour. Niu, Doctor Yue, the prisoners and props are left out. Results are whispered to the Keeper; NPC damage is applied, but investigators roll defence with physical dice and the Keeper applies their damage manually. Without an active combat, run “{NIU_NPC_ROUND_MACRO}” once per round.'
 NIU_REINFORCEMENT_MACRO = '援军到 Reinforcements arrive'
 NIU_REINFORCEMENT_NOTE = f'The book’s reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: no automatic reinforcements; the fallen tower cuts off the north approach. If the Keeper chooses, run “{NIU_REINFORCEMENT_MACRO}” in active S1 to bring twelve Mongol horsemen in from the open east end ahead of the convoy, where they block the road. “Raise the gate-tower (reset)” sends those riders back off-map and hides them.'
 
@@ -218,6 +220,7 @@ def crossing_html():
     s += GM(NIU_MARCH_NOTE)
     s += GM(NIU_REINFORCEMENT_NOTE)
     s += GM(NIU_MARCH_SPEED_NOTE)
+    s += GM(NIU_NPC_ROUND_NOTE)
     s += P('Niu is brought from the gaol in one of three horse-drawn cage carts. The book rolls ' + ROLL('1D4+2') + ' horsemen and ' + ROLL('1D4+4') + ' foot soldiers (p. 28). <b>Show the players the rules card "The rescue".</b>')
     s += GM('The book calls for a secret 1D3 roll for Niu’s cart (p. 28). By the GM’s table ruling, Niu starts visible in the middle cart, as one of its three prisoners. All eight other prisoners and all six horsemen and eight foot soldiers are visible at the start.')
     s += GM('By the GM’s table ruling, General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. Use his stats from “Blood debt: killing Toghan”: ' + TOGHAN_STATS)

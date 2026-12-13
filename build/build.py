@@ -743,6 +743,7 @@ RESCUE = scene(NIU_RESCUE, NC.ART, 64,
           f'<p>{CP.NIU_MARCH_NOTE}</p>'
           f'<p>{CP.NIU_REINFORCEMENT_NOTE}</p>'
           f'<p>{CP.NIU_MARCH_SPEED_NOTE}</p>'
+          f'<p>{CP.NIU_NPC_ROUND_NOTE}</p>'
           '<p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: ' + CP.TOGHAN_STATS + '</p>'
           '<p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces, and all eight other prisoners are visible. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p>'
           '<p>The painted gate-tower starts upright over the north approach. The GM rules on how the party brings it down. Leave the old tower token and the old reinforcement group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
@@ -983,6 +984,14 @@ MACROS.extend({
     ('convoy', CP.NIU_MARCH_MACRO, 'the convoy', 'startConvoy'),
     ('reinforcements', CP.NIU_REINFORCEMENT_MACRO, 'the reinforcements', 'startReinforcements'),
 ))
+MACROS.append({
+    '_id': rid(f'macro:{NIU_RESCUE_KEY}:npc-round'), 'name': CP.NIU_NPC_ROUND_MACRO, 'type': 'script', 'author': None,
+    'img': 'icons/svg/sword.svg', 'scope': 'global',
+    'command': chase_guard(RESCUE, 'Open S1: Niu’s cage carts first.') +
+               'if (game.scenes.active?.id !== scene.id) return ui.notifications.warn("Activate S1 before running an NPC round.");\n'
+               'await game.gongruo.npcRound(scene);',
+    'folder': None, 'sort': 0, 'ownership': {'default': 0}, 'flags': {},
+})
 SFX_FILES = [('slash', '斩 Slash — the father\'s head (HO2 intro)', '54427377-sword-slash-476148.mp3', False),
              ('arrow', '箭 Arrows — the volley from the bank (Night Crossing)', 'dennish18-arrow-146420.mp3', False),
              ('battle', '战 Battle — sword on sword, loop (fights)', 'freesound_community-sword-against-sword-6341.mp3', True)]
@@ -1037,6 +1046,14 @@ RESCUE['flags'][MOD]['niuReinforcements'] = {
     'riders': [{'id': rider['_id'], 'x': NIU_RIDER_BLOCK[rider['name']][0] + 192, 'homeX': rider['x'], 'y': rider['y']}
                for rider in RESCUE['tokens'] if rider['name'] in NIU_RIDER_BLOCK],
 }
+RESCUE['flags'][MOD]['niuCombatSides'] = {
+    A[key]['_id']: side
+    for side, keys in (
+        ('mongol', ('soldier', 'rider', 'niu_foot', 'niu_rider', 'toghan', 'ashu')),
+        ('wanderer', ('fang', 'du', 'monk', 'song', 'pc1', 'pc2', 'pc3', 'jiang_tower', 'jiang_loft', 'ling_xuchun', 'qu')),
+    )
+    for key in keys
+}
 for key, a in ACT.items():
     link_weapon_skills(a, add_missing=key != 'pc1')
 adv = {'_id': rid('adventure:session0'), 'name': '公若渡河 · 第零次聚会 / Session 0: Crossing the Han', 'img': f'modules/{MOD}/assets/cover.webp',
@@ -1046,7 +1063,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.47', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.48', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
