@@ -38,6 +38,7 @@ for before in old['scenes']:
         before['flags']['gongruo-session0']['niuBattleMusic'] = after['flags']['gongruo-session0']['niuBattleMusic']
         before['flags']['gongruo-session0']['niuConvoy'] = after['flags']['gongruo-session0']['niuConvoy']
         before['flags']['gongruo-session0']['niuReinforcements'] = after['flags']['gongruo-session0']['niuReinforcements']
+        before['flags']['gongruo-session0']['niuCombatSides'] = after['flags']['gongruo-session0']['niuCombatSides']
         old_token_ids = {token['_id'] for token in before['tokens']}
         before['tokens'].extend(t for t in after['tokens'] if 'Mongol reinforcement horseman' in t['name']
                                 and t['_id'] not in old_token_ids)
@@ -126,7 +127,12 @@ page = next(p for p in journal['pages'] if p['_id'] == scene['journalEntryPage']
 flags = scene['flags']['gongruo-session0']
 assert page['name'] == '街口 Street Crossing'
 assert flags == {'journal': journal['_id'], 'page': page['_id'], 'heading': '15 January, noon: the rescue of Niu',
-                 'niuBattleMusic': music, 'niuConvoy': flags['niuConvoy'], 'niuReinforcements': flags['niuReinforcements']}
+                 'niuBattleMusic': music, 'niuConvoy': flags['niuConvoy'], 'niuReinforcements': flags['niuReinforcements'],
+                 'niuCombatSides': flags['niuCombatSides']}
+combat_sides = {actors[actor_id]['name']: side for actor_id, side in flags['niuCombatSides'].items()}
+assert len(combat_sides) == 17
+assert sum(side == 'mongol' for side in combat_sides.values()) == 6
+assert not any(name in combat_sides for name in ('牛富 General Niu', '越南柯 Doctor Yue, the Hollow Physician'))
 assert flags['heading'] in page['text']['content']
 assert 'reinforcements arrive after five rounds (pp. 28–29)' in page['text']['content']
 assert 'old reinforcement group marker hidden' in scene['description']
@@ -140,6 +146,7 @@ for notes in (scene['description'], page['text']['content']):
     assert 'no automatic reinforcements' in notes and '援军到 Reinforcements arrive' in notes
     assert 'March speed (grid squares per second)' in notes and '0.625' in notes
     assert 'Time Stop freezes both groups; unpause to resume from the same spot' in notes
+    assert 'Auto-resolve NPC turns' in notes and 'NPC回合 NPC round' in notes
     assert 'all six horsemen and eight foot soldiers are visible' in notes
     assert 'leads the convoy in addition to the escort on p. 28' in notes
     assert 'STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.' in notes

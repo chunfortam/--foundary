@@ -365,3 +365,186 @@ console.log('PASS: S1 reinforcements enter from the east with the tower down; re
 console.log('PASS: Both S1 marches use the 0.625 squares/s world default and read the changed speed on replay.');
 console.log('PASS: Token save latency counts toward frame time, and an over-budget save does not slow the route clock.');
 console.log('PASS: Time Stop freezes both marches, unpausing resumes without a jump, and reset or scene change still cancels.');
+
+const npcScene = {...scene, tokens: []};
+const actors = new Map(adventure.actors.map(actor => [actor._id, actor]));
+function combatToken(name, x, changes = {}) {
+  const token = s1.tokens.find(t => t.name.includes(name));
+  const data = structuredClone(token ? actors.get(token.actorId) : [...actors.values()].find(a => a.name.includes(name)));
+  const items = data.items.map(item => {
+    if (item.type === 'skill') {
+      const base = item.system.adjustments.base;
+      const dex = data.system.characteristics.dex.value;
+      item.system.value = (typeof base === 'number' ? base : base.toLowerCase().includes('@dex') ? Math.floor(dex / 2) : Number(base))
+        + (item.system.adjustments.personal ?? 0);
+    }
+    return {...item, id: item._id};
+  });
+  items.get = id => items.find(i => i.id === id);
+  const actor = {
+    ...data, items, statuses: new Set(),
+    async dealDamage(raw) {
+      const {armor, hp} = this.system.attribs;
+      const dealt = Math.max(0, raw - Number(armor?.value ?? 0));
+      hp.value = Math.max(0, hp.value - dealt);
+      return dealt;
+    },
+    async toggleStatusEffect(status, {active}) {
+      assert.equal(active, true);
+      this.statuses.add(status);
+    },
+  };
+  actor.system.attribs.db = {value: '1D4'};
+  actor.system.attribs.armor ??= {value: 0};
+  return {name, id: name, actorId: data._id, actor, x, y: 0, width: 1, height: 1, hidden: false,
+    disposition: token?.disposition, parent: npcScene, ...changes};
+}
+const messages = [];
+const dice = [];
+const npcHooks = new Map();
+const npcSettings = new Map();
+const npcGame = {
+  user: {isGM: true, id: 'gm'},
+  users: {activeGM: {id: 'gm'}},
+  scenes: {active: npcScene},
+  settings: {
+    register(_mod, key, data) { npcSettings.set(key, data.default); },
+    get(_mod, key) { return npcSettings.get(key); },
+  },
+};
+Object.assign(globalThis, {
+  game: npcGame, ui, canvas: {scene: npcScene, grid: {
+    size: 64, distance: 1.5, units: 'm',
+    measurePath([a, b]) { return {distance: 1.5 * Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y)) / 64}; },
+  }},
+  CONFIG: {specialStatusEffects: {DEFEATED: 'dead'}},
+  Hooks: {on(event, fn) { npcHooks.set(event, fn); }, once(event, fn) { npcHooks.set(event, fn); }},
+  foundry: {utils: {escapeHTML: value => value.replaceAll('<', '&lt;')}},
+  ChatMessage: {
+    getSpeaker: ({token}) => ({alias: token.name}),
+    getWhisperRecipients: kind => (assert.equal(kind, 'GM'), [{id: 'gm'}]),
+    async create(message) { messages.push(message); },
+  },
+  Roll: class {
+    constructor(formula) { this.formula = formula; }
+    evaluateSync({maximize}) {
+      assert.ok(maximize);
+      this.total = [...this.formula.matchAll(/\d+d(\d+)/gi)].reduce((total, [, faces]) => total + Number(faces), 0);
+      return this;
+    }
+    async evaluate() {
+      assert.ok(dice.length, `Unexpected roll: ${this.formula}`);
+      this.total = dice.shift();
+      return this;
+    }
+  },
+});
+await import('./update.mjs?npc-combat');
+npcHooks.get('init')();
+assert.equal(npcSettings.get('autoNpcTurns'), true);
+const npcMacro = adventure.macros.find(m => m.name === 'NPC回合 NPC round');
+assert.equal(npcMacro.ownership.default, 0);
+const runNpcMacro = new AsyncFunction('game', 'canvas', 'ui', npcMacro.command);
+const runRound = () => runNpcMacro(npcGame, globalThis.canvas, ui);
+
+const foot = combatToken('Escort foot soldier 1', 0, {disposition: 1});
+const horse = combatToken('Escort horseman 1', -64, {disposition: -1});
+const fang = combatToken('Nameless Fang', 64, {disposition: -1});
+fang.actor.system.attribs.hp.value = 3;
+fang.actor.system.attribs.armor.value = 2;
+fang.combatant = {async update({defeated}) { this.isDefeated = defeated; }};
+const pc = combatToken('Lu Bluecliff', 192);
+const yue = combatToken('Doctor Yue', 0);
+yue.actor.items = fang.actor.items;
+const niu = combatToken('General Niu', 0);
+const prisoner = combatToken('Prisoner 1.1', 0);
+const dead = combatToken('Winding Stream', 0);
+dead.actor.system.attribs.hp.value = 0;
+const hidden = combatToken('Tower Jiang', 0, {hidden: true});
+npcScene.tokens = [foot, horse, fang, pc, yue, niu, prisoner, dead, hidden];
+npcGame.user.isGM = false;
+await runRound();
+npcGame.user.isGM = true;
+npcGame.scenes.active = next;
+await runRound();
+npcGame.scenes.active = npcScene;
+assert.equal(messages.length, 0);
+dice.push(15, 30, 7, 35, 5);
+await runRound();
+assert.equal(dice.length, 0);
+assert.equal(messages.length, 2);
+assert.match(messages[0].content, /Escort foot soldier 1 → Nameless Fang.*Sabre.*Fight back.*armour absorbed 2; 5 damage.*3 → 0 HP.*Defeated/);
+assert.equal(fang.actor.system.attribs.hp.value, 0);
+assert.ok(fang.combatant.isDefeated && fang.actor.statuses.has('dead'));
+assert.match(messages[1].content, /Escort horseman 1 → Lu Bluecliff.*Bow.*at the table/);
+assert.match(messages[1].content, /Potential damage: 5.*1[Dd]2.*unchanged/);
+assert.equal(pc.actor.system.attribs.hp.value, 12);
+assert.deepEqual(messages.map(m => m.whisper), [['gm'], ['gm']]);
+
+const fighter = combatToken('Nameless Fang', 0);
+fighter.actor.items = fighter.actor.items.filter(item => item.type !== 'weapon');
+fighter.actor.items.get = id => fighter.actor.items.find(i => i.id === id);
+const du = combatToken('Du Hillwatch', 0);
+du.actor.items.find(item => item.name === 'Dodge').system.value = 70;
+const togg = combatToken('General Toghan', 128, {disposition: 1});
+togg.actor.hasPlayerOwner = true;
+const foe = combatToken('Escort foot soldier 2', -64, {disposition: 1});
+foe.actor.items.find(item => item.name === 'Dodge').system.value = 35;
+const nearbyPc = combatToken('Shen Pearl', 0);
+npcScene.tokens = [du, fighter, togg, foe, nearbyPc];
+dice.push(50, 15, 8, 30, 20);
+await runRound();
+assert.equal(dice.length, 0);
+assert.match(messages[2].content, /Du Hillwatch → Escort foot soldier 2.*Fight back hits Du Hillwatch/);
+assert.match(messages[3].content, /Escort foot soldier 2 → Du Hillwatch.*Dodge.*Dodged/);
+console.log('PASS: S1 uses actor sides despite flipped dispositions, skips hidden/defeated and noncombatants, and never attacks allies.');
+console.log('PASS: NPC rounds re-pick after defeat, select sabres or bows, apply armour and HP to NPCs, and only whisper potential investigator damage.');
+
+const flags = {};
+const combat = {
+  active: true, started: true, round: 1, turn: 0, previous: {round: 0, turn: null},
+  combatant: {id: 'c-foot', token: foot},
+  getFlag: (_mod, key) => flags[key],
+  async update(changes) {
+    const [[path, value]] = Object.entries(changes);
+    const [, , flag, round, key] = path.split('.');
+    ((flags[flag] ??= {})[round] ??= {})[key] = value;
+    await updateTurn(this, {flags});
+  },
+};
+const updateTurn = npcHooks.get('updateCombat');
+npcGame.combat = combat;
+const rearguard = combatToken('General Toghan', 100);
+npcScene.tokens = [foot, pc, rearguard];
+dice.push(4, 11);
+await Promise.all([updateTurn(combat, {round: 1, turn: 0}), updateTurn(combat, {turn: 0})]);
+assert.match(messages[4].content, /Bow.*extreme.*Potential damage: 11 \(8 \+ \(1D6\)\)/i);
+assert.equal(messages.length, 5);
+await runRound();
+assert.match(warnings.at(-1), /Combat Tracker/);
+combat.turn = 1;
+combat.combatant = {id: 'c-pc', token: pc};
+await updateTurn(combat, {turn: 1});
+combat.turn = 0;
+combat.combatant = {id: 'c-rearguard', token: rearguard};
+combat.previous = {round: 1, turn: 1};
+await updateTurn(combat, {turn: 0}, {direction: -1});
+combat.turn = 2;
+combat.combatant = {id: 'c-rearguard', token: rearguard};
+npcSettings.set('autoNpcTurns', false);
+await updateTurn(combat, {turn: 2});
+npcSettings.set('autoNpcTurns', true);
+npcGame.users.activeGM.id = 'other';
+await updateTurn(combat, {turn: 2});
+npcGame.users.activeGM.id = 'gm';
+rearguard.actor.system.attribs.hp.value = 0;
+await updateTurn(combat, {turn: 2});
+assert.equal(messages.length, 5);
+combat.round = 2;
+combat.turn = 0;
+combat.combatant = {id: 'c-foot', token: foot};
+dice.push(88);
+await updateTurn(combat, {round: 2, turn: 0});
+assert.equal(dice.length, 0);
+assert.equal(messages.length, 6);
+console.log('PASS: The registered Combat Tracker hook fires once per NPC turn on the active GM; PC, backward, disabled, and dead turns do nothing.');

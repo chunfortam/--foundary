@@ -1,0 +1,214 @@
+const MOD = "gongruo-session0";
+const AUTO = "autoNpcTurns";
+const RESOLVED = "resolvedNiuTurns";
+const inFlight = new Map();
+const levels = ["failure", "regular", "hard", "extreme", "critical"];
+
+const hp = token => Number(token.actor?.system.attribs?.hp?.value);
+const cocid = item => item?.flags?.CoC7?.cocidFlag?.id ?? "";
+const isInvestigator = token => token.actor?.type === "character" || token.actor?.hasPlayerOwner;
+const side = (scene, token) => scene.flags[MOD].niuCombatSides[token.actorId];
+const eligibleScene = scene => Boolean(scene?.flags?.[MOD]?.niuCombatSides)
+  && canvas.scene?.id === scene.id && game.scenes.active?.id === scene.id;
+const alive = token => !token.hidden && hp(token) > 0 && !token.combatant?.isDefeated
+  && !token.actor.statuses?.has(CONFIG.specialStatusEffects.DEFEATED)
+  && !token.actor.hasConditionStatus?.("dead");
+
+function weapons(actor) {
+  return actor.items.filter(item => item.type === "weapon").flatMap(item => {
+    const skill = actor.items.get(item.system.skill?.main?.id);
+    const id = cocid(skill);
+    const chance = Number(skill?.system.value);
+    if (!(chance > 0) || !(id.startsWith("i.skill.fighting-") || id.startsWith("i.skill.firearms-")
+      || skill.system.properties?.fighting || skill.system.properties?.firearm)) return [];
+    return [{item, chance, ranged: item.system.properties.rngd, bow: id === "i.skill.firearms-bow"}];
+  }).sort((a, b) => b.chance - a.chance);
+}
+
+function canAttack(scene, token) {
+  return token && alive(token) && token.actor.type === "npc" && !isInvestigator(token)
+    && ["mongol", "wanderer"].includes(side(scene, token)) && weapons(token.actor).length > 0;
+}
+
+function closestEnemy(scene, attacker) {
+  const grid = canvas.grid;
+  const center = token => token.object?.center ?? {
+    x: token.x + token.width * grid.size / 2, y: token.y + token.height * grid.size / 2,
+  };
+  const opposition = side(scene, attacker) === "mongol" ? "wanderer" : "mongol";
+  let closest;
+  for (const token of scene.tokens) {
+    if (side(scene, token) !== opposition || !alive(token)
+      || (opposition === "mongol" && isInvestigator(token))) continue;
+    const distance = grid.measurePath([center(attacker), center(token)]).distance;
+    if (!closest || distance < closest.distance) closest = {token, distance};
+  }
+  return closest;
+}
+
+function damageFormula(actor, weapon) {
+  const {properties, range} = weapon.item.system;
+  const base = range.normal.damage;
+  const db = String(actor.system.attribs.db?.value || 0);
+  let bonus = "";
+  if (properties.addb) bonus = db;
+  else if (properties.ahdb) {
+    bonus = db.replace(/([+-]?)(\d+)(?:d(\d+))?/gi, (_, sign, count, faces) => {
+      const half = sign === "-" ? Math.ceil : Math.floor;
+      return faces ? `${sign}${count}d${half(faces / 2)}` : `${sign}${half(count / 2)}`;
+    });
+  }
+  return {base, formula: bonus ? `${base} + (${bonus})` : base};
+}
+
+const maxDamage = formula => new Roll(formula).evaluateSync({maximize: true}).total;
+
+function bestMelee(actor, all) {
+  return all.filter(weapon => !weapon.ranged).sort((a, b) =>
+    b.chance - a.chance || maxDamage(damageFormula(actor, b).formula) - maxDamage(damageFormula(actor, a).formula)
+  )[0];
+}
+
+async function chooseWeapon(actor, distance) {
+  const all = weapons(actor);
+  const melee = bestMelee(actor, all);
+  if (distance > canvas.grid.distance || !melee) {
+    for (const weapon of all.filter(w => w.ranged).sort((a, b) => Number(b.bow) - Number(a.bow))) {
+      const range = weapon.item.system;
+      const base = range.baseRange ? await range.baseRange() : Number(range.range.normal.value);
+      const long = range.longRange ? await range.longRange() : 2 * base;
+      const extreme = range.extremeRange ? await range.extremeRange() : 4 * base;
+      const yards = canvas.grid.units === "ft" ? distance / 3 : distance;
+      if (extreme > 0 && yards <= extreme) return {...weapon, difficulty: yards <= base ? 1 : yards <= long ? 2 : 3};
+    }
+  }
+  return melee && {...melee, difficulty: 1};
+}
+
+async function attackRoll(chance, rolls) {
+  const roll = await new Roll("1d100").evaluate();
+  rolls.push(roll);
+  const value = roll.total;
+  const level = value === 1 ? 4 : value <= Math.floor(chance / 5) ? 3
+    : value <= Math.floor(chance / 2) ? 2 : value <= chance && value < 100 ? 1 : 0;
+  const label = value === 100 || (chance < 50 && value >= 96) ? "fumble" : levels[level];
+  return {level, text: `${value} vs ${chance}% (${label})`};
+}
+
+async function damage(source, target, weapon, level, rolls, apply) {
+  const {base, formula} = damageFormula(source.actor, weapon);
+  const extreme = level >= 3 && (weapon.difficulty !== 3 || level === 4);
+  const finalFormula = !extreme ? formula : weapon.item.system.properties.impl || weapon.bow
+    ? `${maxDamage(formula)} + (${base})` : String(maxDamage(formula));
+  const roll = await new Roll(finalFormula).evaluate();
+  rolls.push(roll);
+  const raw = Math.max(0, roll.total);
+  if (!apply) return `Potential damage: ${raw} (${finalFormula}) before armour. Target: ${hp(target)} HP, unchanged.`;
+
+  const remainingBefore = hp(target);
+  const dealt = await target.actor.dealDamage(raw);
+  const remaining = hp(target);
+  const defeated = remaining === 0;
+  if (defeated) {
+    await target.combatant?.update({defeated: true});
+    await target.actor.toggleStatusEffect(CONFIG.specialStatusEffects.DEFEATED, {active: true, overlay: true});
+  }
+  const major = dealt >= Math.ceil(target.actor.system.attribs.hp.max / 2);
+  return `Damage: ${raw} (${finalFormula}), armour absorbed ${raw - dealt}; ${dealt} damage. ${remainingBefore} → ${remaining} HP.`
+    + (defeated ? " Defeated." : "")
+    + (major ? " Major wound (at least half maximum HP in one hit)." : defeated ? " No new major wound from this hit." : "");
+}
+
+async function resolveAttack(scene, attacker) {
+  if (!eligibleScene(scene) || !canAttack(scene, attacker)) return;
+  const enemy = closestEnemy(scene, attacker);
+  if (!enemy) return;
+  const {token: target, distance} = enemy;
+  const weapon = await chooseWeapon(attacker.actor, distance);
+  if (!weapon || !eligibleScene(scene)) return;
+  const {escapeHTML: esc} = foundry.utils;
+  const rolls = [];
+  const attack = await attackRoll(weapon.chance, rolls);
+  let outcome = `Miss. Target: ${hp(target)} HP.`;
+  let defence = "No opposed defence against a ranged attack.";
+  if (isInvestigator(target)) {
+    defence = "Investigator defence is rolled at the table; Keeper applies any damage manually.";
+    if (attack.level >= weapon.difficulty) outcome = await damage(attacker, target, weapon, attack.level, rolls, false);
+  } else if (weapon.ranged) {
+    if (attack.level >= weapon.difficulty) outcome = await damage(attacker, target, weapon, attack.level, rolls, true);
+  } else {
+    const counter = bestMelee(target.actor, weapons(target.actor));
+    const dodge = Number(target.actor.items.find(item => cocid(item) === "i.skill.dodge")?.system.value) || 0;
+    const dodgeChosen = dodge >= (counter?.chance ?? 0);
+    const chance = dodgeChosen ? dodge : counter.chance;
+    const defend = chance > 0 ? await attackRoll(chance, rolls) : {level: 0, text: "untrained"};
+    defence = `${dodgeChosen ? "Dodge" : "Fight back"}: ${defend.text}.`;
+    if (attack.level > 0 && (dodgeChosen ? attack.level > defend.level : attack.level >= defend.level)) {
+      outcome = await damage(attacker, target, weapon, attack.level, rolls, true);
+    } else if (!dodgeChosen && defend.level > attack.level) {
+      outcome = `Fight back hits ${esc(attacker.name)} with ${esc(counter.item.name)}. `
+        + `${await damage(target, attacker, {...counter, difficulty: 1}, defend.level, rolls, true)} Target: ${hp(target)} HP.`;
+    } else if (attack.level > 0) outcome = `Dodged. Target: ${hp(target)} HP.`;
+  }
+  const difficulty = weapon.difficulty > 1 ? `; needs ${levels[weapon.difficulty]} success` : "";
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({scene, token: attacker}),
+    whisper: ChatMessage.getWhisperRecipients("GM").map(user => user.id),
+    rolls,
+    content: `<p><strong>${esc(attacker.name)} → ${esc(target.name)}</strong></p>`
+      + `<p>${esc(weapon.item.name)}: ${attack.text}${difficulty}. ${defence}</p><p>${outcome}</p>`,
+  });
+}
+
+export async function npcRound(scene) {
+  if (!game.user.isGM || !eligibleScene(scene)) return;
+  if (game.combat?.started) return ui.notifications.warn("Use the Combat Tracker while combat is running in S1.");
+  if (inFlight.has(scene.id)) return;
+  const job = (async () => {
+    for (const token of scene.tokens) await resolveAttack(scene, token);
+  })();
+  inFlight.set(scene.id, job);
+  try {
+    await job;
+  } finally {
+    if (inFlight.get(scene.id) === job) inFlight.delete(scene.id);
+  }
+}
+
+export function registerNpcCombatSettings() {
+  game.settings.register(MOD, AUTO, {
+    name: "Auto-resolve NPC turns",
+    hint: "In S1, automatically roll one attack when the Combat Tracker reaches an eligible NPC.",
+    scope: "world", config: true, type: Boolean, default: true,
+  });
+}
+
+export async function onCombatTurn(combat, changed, options) {
+  if (!game.user.isGM || game.user.id !== game.users.activeGM?.id || !combat.active || !combat.started
+    || options?.turnEvents === false || options?.direction === -1 || !("turn" in changed || "round" in changed)
+    || !game.settings.get(MOD, AUTO)) return;
+  const combatant = combat.combatant;
+  const scene = canvas.scene;
+  const token = combatant?.token;
+  if (!eligibleScene(scene) || token?.parent?.id !== scene.id || combatant.isDefeated
+    || !canAttack(scene, token)) return;
+  const {round, turn, previous} = combat;
+  if (previous && (round < previous.round || (round === previous.round && turn < previous.turn))) return;
+
+  const key = `${round}.${combatant.id}`;
+  const job = (inFlight.get(scene.id) ?? Promise.resolve()).catch(() => {}).then(async () => {
+    if (!eligibleScene(scene) || !canAttack(scene, token) || combatant.isDefeated
+      || combat.getFlag(MOD, RESOLVED)?.[round]?.[combatant.id]) return;
+    await combat.update({[`flags.${MOD}.${RESOLVED}.${key}`]: true});
+    await resolveAttack(scene, token);
+  });
+  inFlight.set(scene.id, job);
+  try {
+    await job;
+  } catch (error) {
+    console.error("S1 NPC turn failed", error);
+    ui.notifications.error("S1 NPC turn failed; see the console.");
+  } finally {
+    if (inFlight.get(scene.id) === job) inFlight.delete(scene.id);
+  }
+}
