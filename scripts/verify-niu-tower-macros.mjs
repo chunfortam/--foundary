@@ -400,6 +400,7 @@ function combatToken(name, x, changes = {}) {
     disposition: token?.disposition, parent: npcScene, ...changes};
 }
 const messages = [];
+let rejectWhisper = false;
 const dice = [];
 const npcHooks = new Map();
 const npcSettings = new Map();
@@ -419,11 +420,14 @@ Object.assign(globalThis, {
   }},
   CONFIG: {specialStatusEffects: {DEFEATED: 'dead'}},
   Hooks: {on(event, fn) { npcHooks.set(event, fn); }, once(event, fn) { npcHooks.set(event, fn); }},
-  foundry: {utils: {escapeHTML: value => value.replaceAll('<', '&lt;')}},
   ChatMessage: {
     getSpeaker: ({token}) => ({alias: token.name}),
     getWhisperRecipients: kind => (assert.equal(kind, 'GM'), [{id: 'gm'}]),
-    async create(message) { messages.push(message); },
+    async create(message) {
+      if (rejectWhisper) throw new Error('Whisper rejected');
+      messages.push(message);
+      return {async update(changes) { Object.assign(message, changes); }};
+    },
   },
   Roll: class {
     constructor(formula) { this.formula = formula; }
@@ -469,6 +473,13 @@ npcGame.scenes.active = next;
 await runRound();
 npcGame.scenes.active = npcScene;
 assert.equal(messages.length, 0);
+rejectWhisper = true;
+dice.push(15, 30, 7);
+await assert.rejects(runRound, /Whisper rejected/);
+assert.equal(dice.length, 0);
+assert.equal(fang.actor.system.attribs.hp.value, 3);
+assert.equal(messages.length, 0);
+rejectWhisper = false;
 dice.push(15, 30, 7, 35, 5);
 await runRound();
 assert.equal(dice.length, 0);

@@ -3,6 +3,8 @@ const AUTO = "autoNpcTurns";
 const RESOLVED = "resolvedNiuTurns";
 const inFlight = new Map();
 const levels = ["failure", "regular", "hard", "extreme", "critical"];
+const entities = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"};
+const esc = value => value.replace(/[&<>"']/g, char => entities[char]);
 
 const hp = token => Number(token.actor?.system.attribs?.hp?.value);
 const cocid = item => item?.flags?.CoC7?.cocidFlag?.id ?? "";
@@ -103,8 +105,15 @@ async function damage(source, target, weapon, level, rolls, apply) {
   const roll = await new Roll(finalFormula).evaluate();
   rolls.push(roll);
   const raw = Math.max(0, roll.total);
-  if (!apply) return `Potential damage: ${raw} (${finalFormula}) before armour. Target: ${hp(target)} HP, unchanged.`;
+  if (!apply) return {text: `Potential damage: ${raw} (${finalFormula}) before armour. Target: ${hp(target)} HP, unchanged.`};
 
+  return {
+    text: `Hit for ${raw} (${finalFormula}) before armour. Pending HP update for ${esc(target.name)} (${hp(target)} HP).`,
+    apply: () => applyDamage(target, raw, finalFormula),
+  };
+}
+
+async function applyDamage(target, raw, finalFormula) {
   const remainingBefore = hp(target);
   const dealt = await target.actor.dealDamage(raw);
   const remaining = hp(target);
@@ -126,16 +135,18 @@ async function resolveAttack(scene, attacker) {
   const {token: target, distance} = enemy;
   const weapon = await chooseWeapon(attacker.actor, distance);
   if (!weapon || !eligibleScene(scene)) return;
-  const {escapeHTML: esc} = foundry.utils;
   const rolls = [];
   const attack = await attackRoll(weapon.chance, rolls);
   let outcome = `Miss. Target: ${hp(target)} HP.`;
+  let hit;
+  let prefix = "";
+  let suffix = "";
   let defence = "No opposed defence against a ranged attack.";
   if (isInvestigator(target)) {
     defence = "Investigator defence is rolled at the table; Keeper applies any damage manually.";
-    if (attack.level >= weapon.difficulty) outcome = await damage(attacker, target, weapon, attack.level, rolls, false);
+    if (attack.level >= weapon.difficulty) hit = await damage(attacker, target, weapon, attack.level, rolls, false);
   } else if (weapon.ranged) {
-    if (attack.level >= weapon.difficulty) outcome = await damage(attacker, target, weapon, attack.level, rolls, true);
+    if (attack.level >= weapon.difficulty) hit = await damage(attacker, target, weapon, attack.level, rolls, true);
   } else {
     const counter = bestMelee(target.actor, weapons(target.actor));
     const dodge = Number(target.actor.items.find(item => cocid(item) === "i.skill.dodge")?.system.value) || 0;
@@ -144,20 +155,25 @@ async function resolveAttack(scene, attacker) {
     const defend = chance > 0 ? await attackRoll(chance, rolls) : {level: 0, text: "untrained"};
     defence = `${dodgeChosen ? "Dodge" : "Fight back"}: ${defend.text}.`;
     if (attack.level > 0 && (dodgeChosen ? attack.level > defend.level : attack.level >= defend.level)) {
-      outcome = await damage(attacker, target, weapon, attack.level, rolls, true);
+      hit = await damage(attacker, target, weapon, attack.level, rolls, true);
     } else if (!dodgeChosen && defend.level > attack.level) {
-      outcome = `Fight back hits ${esc(attacker.name)} with ${esc(counter.item.name)}. `
-        + `${await damage(target, attacker, {...counter, difficulty: 1}, defend.level, rolls, true)} Target: ${hp(target)} HP.`;
+      prefix = `Fight back hits ${esc(attacker.name)} with ${esc(counter.item.name)}. `;
+      suffix = ` Target: ${hp(target)} HP.`;
+      hit = await damage(target, attacker, {...counter, difficulty: 1}, defend.level, rolls, true);
     } else if (attack.level > 0) outcome = `Dodged. Target: ${hp(target)} HP.`;
   }
   const difficulty = weapon.difficulty > 1 ? `; needs ${levels[weapon.difficulty]} success` : "";
-  await ChatMessage.create({
+  const content = result => `<p><strong>${esc(attacker.name)} → ${esc(target.name)}</strong></p>`
+    + `<p>${esc(weapon.item.name)}: ${attack.text}${difficulty}. ${defence}</p><p>${prefix}${result}${suffix}</p>`;
+  const whisper = ChatMessage.getWhisperRecipients("GM").map(user => user.id);
+  if (!whisper.length) throw new Error("No GM recipients for S1 NPC turn");
+  const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({scene, token: attacker}),
-    whisper: ChatMessage.getWhisperRecipients("GM").map(user => user.id),
+    whisper,
     rolls,
-    content: `<p><strong>${esc(attacker.name)} → ${esc(target.name)}</strong></p>`
-      + `<p>${esc(weapon.item.name)}: ${attack.text}${difficulty}. ${defence}</p><p>${outcome}</p>`,
+    content: content(hit?.text ?? outcome),
   });
+  if (message && hit?.apply) await message.update({content: content(await hit.apply())});
 }
 
 export async function npcRound(scene) {
