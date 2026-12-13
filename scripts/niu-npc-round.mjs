@@ -208,27 +208,35 @@ export async function npcRound(scene) {
 export function registerNpcCombatSettings() {
   game.settings.register(MOD, AUTO, {
     name: "Auto-resolve NPC turns",
-    hint: "In S1, automatically roll one attack when the Combat Tracker reaches an eligible NPC.",
+    hint: "In S1, reposition an eligible NPC during its turn; its attack rolls when you click Next Turn.",
     scope: "world", config: true, type: Boolean, default: true,
   });
 }
 
 export async function onCombatTurn(combat, changed, options) {
   if (!game.user.isGM || game.user.id !== game.users.activeGM?.id || !combat.active || !combat.started
-    || options?.turnEvents === false || options?.direction === -1 || !("turn" in changed || "round" in changed)
+    || options?.turnEvents === false || options?.direction !== 1 || !("turn" in changed || "round" in changed)
     || !game.settings.get(MOD, AUTO)) return;
-  const combatant = combat.combatant;
+  const {round, turn, previous, turns} = combat;
+  if (!previous?.round || previous.turn == null || turn == null) return;
+  const outgoing = turns[previous.turn];
+  const combatant = previous.combatantId ? combat.combatants.get(previous.combatantId) : outgoing;
+  if (combatant !== outgoing) return;
+  const skip = candidate => combat.settings.skipDefeated && candidate.isDefeated;
+  const next = turns.findIndex((candidate, index) => index > previous.turn && !skip(candidate));
+  const first = turns.findIndex(candidate => !skip(candidate));
+  const advanced = next !== -1 ? round === previous.round && turn === next
+    : round === previous.round + 1 && turn === Math.max(0, first);
+  if (!advanced) return;
   const scene = canvas.scene;
   const token = combatant?.token;
   if (!eligibleScene(scene) || token?.parent?.id !== scene.id || combatant.isDefeated
     || !canAttack(scene, token)) return;
-  const {round, turn, previous} = combat;
-  if (previous && (round < previous.round || (round === previous.round && turn < previous.turn))) return;
-
-  const key = `${round}.${combatant.id}`;
+  const outgoingRound = previous.round;
+  const key = `${outgoingRound}.${combatant.id}`;
   const job = (inFlight.get(scene.id) ?? Promise.resolve()).catch(() => {}).then(async () => {
-    if (!eligibleScene(scene) || !canAttack(scene, token) || combatant.isDefeated
-      || combat.getFlag(MOD, RESOLVED)?.[round]?.[combatant.id]) return;
+    if (!combat.active || !combat.started || !eligibleScene(scene) || !canAttack(scene, token) || combatant.isDefeated
+      || combat.getFlag(MOD, RESOLVED)?.[outgoingRound]?.[combatant.id]) return;
     await combat.update({[`flags.${MOD}.${RESOLVED}.${key}`]: true});
     await resolveAttack(scene, token);
   });

@@ -20,13 +20,17 @@ REVIEWED_NPC_COMBAT_PAIRS = {
     'n6hVi1oDQh4No8h9': 'e0a7793e86a1d6acf5e0489a72304f292c29d28832350fa5d3f3f0f5f5c5555f',  # campaign notes
     'V1ABzvNY8FCgL3hr': '8a678d48b7d576c516e5f6166ba1c2e50563df108bd290cad439bb34cd2007c2',  # S1
 }
+REVIEWED_NEXT_TURN_PAIRS = {
+    'n6hVi1oDQh4No8h9': '9cff9738172ef30ff87aed0c0dfbc1915cc825190d792621ddc325eb9544bf07',  # campaign notes
+    'V1ABzvNY8FCgL3hr': '9ecff0ac79799ccb3b66d2054bc64f115317c0e40f0ba1f956e8220ddbdbd4be',  # S1
+}
 
 
 def unchanged_or_reviewed(before, after):
     if before == after:
         return True
     expected = (REVIEWED_PAIRS.get(before['_id']), REVIEWED_PAUSE_PAIRS.get(before['_id']),
-                REVIEWED_NPC_COMBAT_PAIRS.get(before['_id']))
+                REVIEWED_NPC_COMBAT_PAIRS.get(before['_id']), REVIEWED_NEXT_TURN_PAIRS.get(before['_id']))
     if not any(expected):
         return False
     pair = json.dumps([before, after], sort_keys=True, separators=(',', ':'))
