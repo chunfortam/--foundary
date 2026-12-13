@@ -17,7 +17,7 @@ The repository is private, so install from git (Foundry's manifest-URL installer
 4. Give each of the three original players **Observer** permission on their own HO journal (right-click the journal → Configure Ownership). The Player Primer is already visible to all players.
 
 ## Update 更新
-`git pull` in the module folder, then reload Foundry (F5). When the module version has changed, a dialog offers to re-import; document IDs are stable, so existing actors, scenes, journals and the playlist are **updated in place** (your edits to those documents are overwritten; copies you made under other names are untouched). To re-import at any time, run `game.gongruo.reimport()` in a script macro.
+`git pull` in the module folder, then reload Foundry (F5). When the module version has changed, a dialog offers to re-import; document IDs are stable, so existing actors, scenes, journals and the playlist are **updated in place** (your edits to those documents are overwritten, though tokens you placed on scenes and your town-map place ticks are kept; copies you made under other names are untouched). To re-import at any time, run `game.gongruo.reimport()` in a script macro.
 
 The adventure ships as plain `adventure.json` (no compendium database), so a pull always delivers the new content and the module folder never shows local modifications.
 
