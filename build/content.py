@@ -85,8 +85,12 @@ def glossary_html():
 LING_NAME = 'Ling Xuchun 凌序春'
 LING_ROLE = 'The Rogue'
 LING_OCCUPATION = 'Rogue 游侠'
+LING_SWIM = 40
+LING_BOOK_SWIM = 60
+LING_SWIM_RULING = f'Swim lowered to {LING_SWIM} by GM ruling (book {LING_BOOK_SWIM}).'
 LING_ADAPTATION = ('Fourth-player adaptation (invented for this table; book p.19–20, 24, 53): '
-    'Ling keeps her book characteristics, Luck 幸运, and five listed skills. The rogue training, extra gear and '
+    'Ling keeps her book characteristics, Luck 幸运, and four other listed skill ratings. '
+    f'{LING_SWIM_RULING} The rogue training, extra gear and '
     'Acupoint Strike 点穴 at the kit’s untrained 10% are table additions. Autumn 秋筠 is already dead '
     'and Ling has given the family needles 绣花针 to the party. The book says Autumn’s death ends '
     'Green Rot 绿腐; Ling Daiqiu 凌代秋 is recovering. Have Ling join the party in the current scene '
