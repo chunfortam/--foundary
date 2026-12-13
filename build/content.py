@@ -85,12 +85,16 @@ def glossary_html():
 LING_NAME = 'Ling Xuchun 凌序春'
 LING_ROLE = 'The Rogue'
 LING_OCCUPATION = 'Rogue 游侠'
+LING_DODGE = 60
+LING_BOOK_DODGE = 70
+LING_DODGE_RULING = f'Dodge lowered to {LING_DODGE} by GM ruling (book {LING_BOOK_DODGE}).'
+LING_DISGUISE = 60
 LING_SWIM = 40
 LING_BOOK_SWIM = 60
 LING_SWIM_RULING = f'Swim lowered to {LING_SWIM} by GM ruling (book {LING_BOOK_SWIM}).'
 LING_ADAPTATION = ('Fourth-player adaptation (invented for this table; book p.19–20, 24, 53): '
-    'Ling keeps her book characteristics, Luck 幸运, and four other listed skill ratings. '
-    f'{LING_SWIM_RULING} The rogue training, extra gear and '
+    'Ling keeps her book characteristics, Luck 幸运, and three of the book’s five skill ratings. '
+    f'{LING_DODGE_RULING} {LING_SWIM_RULING} The rogue training, extra gear and '
     'Acupoint Strike 点穴 at the kit’s untrained 10% are table additions. In this table’s story, the investigators '
     'defeated Autumn 秋筠 and saved Ling Daiqiu 凌代秋 from the Green Rot 绿腐, which the book says ends with Autumn’s death. '
     'Ling has already given them the family needles 绣花针 and joins them in the current scene to repay them. '

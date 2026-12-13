@@ -4,7 +4,7 @@ Reads adventure.json (run build.py first). Renders HTML -> PDF with headless Chr
 Usage: python3 build/print_sheets.py   -> print/character-sheets.pdf"""
 import json, os, re, subprocess, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
-from content import HO, LING_LETTER, LING_LETTER_CSS, LING_NAME, LING_ROLE, LING_SWIM_RULING, PC_PUBLIC
+from content import HO, LING_DODGE_RULING, LING_LETTER, LING_LETTER_CSS, LING_NAME, LING_ROLE, LING_SWIM_RULING, PC_PUBLIC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -121,8 +121,8 @@ def actor_page(a):
     label = '— public; no secret handout' if is_ling else '— public; your secret is on the folded page'
     H += f'<h3>背景 Background <small>{label}</small></h3><p class="desc"><span class="zh">{pub["looks_zh"]}。</span><br>{pub["en"]}</p>'
     if is_ling:
-        H += ('<p class="desc"><small>Book (p. 53): characteristics, Luck 幸运, Large Blades (Sword on the sheet), Dodge, Spot Hidden and Climb. '
-              f'{LING_SWIM_RULING} Table additions (invented): rogue training (including Disguise and Locksmith), '
+        H += ('<p class="desc"><small>Book (p. 53): characteristics, Luck 幸运, Large Blades (Sword on the sheet), Spot Hidden and Climb. '
+              f'{LING_DODGE_RULING} {LING_SWIM_RULING} Table additions (invented): rogue training (including Disguise and Locksmith), '
               'extra gear and untrained Acupoint Strike 点穴 (10%). Background per GM.</small></p>')
     for p in prompts: H += f'<p class="prompt">{p}</p><div class="rule"></div>'
     H += '''<footer>掷 d100 ≤ 技能值即成功；≤½ 困难；≤⅕ 极难；96–100 大失败（技能&lt;50时）。失败可「孤注一掷」推骰一次，再败有后果。

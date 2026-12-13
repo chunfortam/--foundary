@@ -6,7 +6,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
-from print_sheets import mov
+from print_sheets import mov, skill_value
 
 base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{base}:adventure.json'], cwd=root))
@@ -55,19 +55,19 @@ print('PASS: Ling’s printed MOV is 8 when STR equals SIZ.')
 assert {a['_id']: a for a in old['actors'] if a['type'] == 'character' and a['_id'] != ling['_id']} == {
     a['_id']: a for a in new['actors'] if a['type'] == 'character' and a['_id'] != ling['_id']}
 skills = {item['name']: item for item in ling['items'] if item['type'] == 'skill'}
+ch = {k: v['value'] for k, v in ling['system']['characteristics'].items()}
 for name, rating in {
-    'Fighting (Sword)': 70, 'Dodge': 70, 'Spot Hidden': 65, 'Climb': 60, 'Swim': 40,
-    'Stealth': 70, 'Sleight of Hand': 45, 'Disguise': 50, 'Locksmith': 60, 'Jump': 35, 'Listen': 40, 'Fast Talk': 35,
+    'Fighting (Sword)': 70, 'Dodge': 60, 'Spot Hidden': 65, 'Climb': 60, 'Swim': 40,
+    'Stealth': 70, 'Sleight of Hand': 45, 'Disguise': 60, 'Locksmith': 60, 'Jump': 35, 'Listen': 40, 'Fast Talk': 35,
 }.items():
-    adjustments = skills[name]['system']['adjustments']
-    base = 35 if name == 'Dodge' else int(adjustments['base'])
-    assert base + adjustments['personal'] == rating, name
+    assert skill_value(skills[name], ch) == rating, name
 background, = [bio['value'] for bio in ling['system']['biography'] if bio['title'] == 'Background 背景']
+assert 'Dodge lowered to 60 by GM ruling (book 70).' in background
 assert 'Swim lowered to 40 by GM ruling (book 60).' in background
 assert 'The investigators defeated Autumn 秋筠 and saved Ling Daiqiu 凌代秋 from the Green Rot 绿腐.' in background
 assert 'To repay them for saving her brother, Ling Xuchun 凌序春 now rides with them.' in background
 assert 'Background per GM.</small>' in background
-print('PASS: Ling has Stealth 70 and Swim 40 by GM ruling (book 60); her other skill ratings are unchanged.')
+print('PASS: Ling has Dodge 60 by GM ruling (book 70) and Disguise 60; her other skill ratings are unchanged.')
 assert skills['Acupoint Strike 点穴']['system']['adjustments'] == {'base': 10, 'personal': 0}
 assert not any('绣花针' in item['name'] for item in ling['items'])
 letter, = [j for j in new['journal'] if j['name'] == 'Letter from Ling Xuchun 凌序春']
