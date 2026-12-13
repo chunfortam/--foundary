@@ -387,6 +387,14 @@ function combatToken(name, x, changes = {}) {
       const {armor, hp} = this.system.attribs;
       const dealt = Math.max(0, raw - Number(armor?.value ?? 0));
       hp.value = Math.max(0, hp.value - dealt);
+      if (dealt >= hp.max) this.statuses.add('dead');
+      else {
+        if (dealt >= Math.ceil(hp.max / 2)) this.statuses.add('criticalWounds');
+        if (!hp.value) {
+          this.statuses.add('unconscious');
+          if (this.statuses.has('criticalWounds')) this.statuses.add('dying');
+        }
+      }
       return dealt;
     },
     async toggleStatusEffect(status, {active}) {
@@ -486,7 +494,8 @@ assert.equal(dice.length, 0);
 assert.equal(messages.length, 2);
 assert.match(messages[0].content, /Escort foot soldier 1 → Nameless Fang.*Sabre.*Fight back.*armour absorbed 2; 5 damage.*3 → 0 HP.*Defeated/);
 assert.equal(fang.actor.system.attribs.hp.value, 0);
-assert.ok(fang.combatant.isDefeated && fang.actor.statuses.has('dead'));
+assert.ok(fang.combatant.isDefeated);
+assert.deepEqual([...fang.actor.statuses], ['unconscious']);
 assert.match(messages[1].content, /Escort horseman 1 → Lu Bluecliff.*Bow.*at the table/);
 assert.match(messages[1].content, /Potential damage: 5.*1[Dd]2.*unchanged/);
 assert.equal(pc.actor.system.attribs.hp.value, 12);
@@ -566,3 +575,14 @@ await runRound();
 assert.match(messages[6].content, /&lt;Toghan&gt; &amp; allies closes in on Lu Bluecliff — no attack/);
 assert.equal(pc.actor.system.attribs.hp.value, 12);
 console.log('PASS: Out-of-reach melee posts an escaped GM-only notice with no dice or damage.');
+fang.actor.system.attribs.hp.value = 3;
+fang.actor.statuses.clear();
+fang.combatant.isDefeated = false;
+npcScene.tokens = [foot, fang];
+dice.push(15, 30, 9);
+await runRound();
+assert.match(messages[7].content, /Defeated.*Major wound/);
+assert.ok(fang.combatant.isDefeated);
+assert.deepEqual([...fang.actor.statuses], ['criticalWounds', 'unconscious', 'dying']);
+assert.equal(dice.length, 0);
+console.log('PASS: A rejected whisper leaves HP untouched; nonfatal zero-HP hits preserve CoC7 unconscious and dying conditions.');

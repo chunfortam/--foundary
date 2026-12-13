@@ -120,7 +120,6 @@ async function applyDamage(target, raw, finalFormula) {
   const defeated = remaining === 0;
   if (defeated) {
     await target.combatant?.update({defeated: true});
-    await target.actor.toggleStatusEffect(CONFIG.specialStatusEffects.DEFEATED, {active: true, overlay: true});
   }
   const major = dealt >= Math.ceil(target.actor.system.attribs.hp.max / 2);
   return `Damage: ${raw} (${finalFormula}), armour absorbed ${raw - dealt}; ${dealt} damage. ${remainingBefore} → ${remaining} HP.`
