@@ -5,6 +5,7 @@ import content as C
 import campaign as CP
 import autumn_chase as AC
 import niu_planning as NP
+import paint_niu_crossing as NC
 import wineshop_race as WR
 random.seed(20260111)
 MOD = C.MOD
@@ -698,37 +699,42 @@ for base, key, name, dex, hp in (
             item_['system']['adjustments']['personal'] = 40 - eval_base(item_['system']['base'], {'dex': dex})
     A[key] = escort
 
-NIU_CARTS = [(15.0, 9.1), (19.0, 9.1), (23.0, 9.1)]
-SC.append(scene(NIU_RESCUE, 'street_niu.webp', 64,
-    [T(A['pc1'], 17.2, 11.4), T(A['pc2'], 19.3, 7.0), T(A['pc3'], 15.2, 11.9),
-     T(A['fang'], 18.0, 6.9, hidden=True), T(A['du'], 15.4, 6.5, hidden=True),
-     T(A['qu'], 10.4, 11.6, hidden=True), T(A['jiang_tower'], 11.4, 12.7, hidden=True),
-     T(A['jiang_loft'], 14.3, 13.5, hidden=True), T(A['ling_xuchun'], 19.0, 11.3, hidden=True),
-     T(A['song'], 21.2, 6.4, hidden=True),
-     T(A['niu'], 14.3, 14.7, hidden=True),
-     T(A['god_arm_bow'], 19.1, 6.9, hidden=True, w=0.75, h=0.75),
-     T(A['gate_tower'], 14.0, 5.1, w=2.5, h=1.0)] +
-    [T(A['cage_cart'], x, y, name=f'囚车 Cage cart {i}', w=2.1, h=1.15)
+def niu_token(key, x, y, **kwargs):
+    # S1's 10% canvas padding adds three columns and two rows to art coordinates.
+    return T(A[key], 3 + x / 64, 2 + y / 64, **kwargs)
+
+
+NIU_CARTS = [(590, 526), (866, 526), (1142, 526)]
+SC.append(scene(NIU_RESCUE, NC.ART, 64,
+    [niu_token('pc1', 448, 420), niu_token('pc2', 668, 280), niu_token('pc3', 600, 752),
+     niu_token('fang', 746, 280, hidden=True), niu_token('du', 826, 278, hidden=True),
+     niu_token('qu', 114, 579, hidden=True), niu_token('jiang_tower', 400, 753, hidden=True),
+     niu_token('jiang_loft', 487, 752, hidden=True), niu_token('ling_xuchun', 708, 750, hidden=True),
+     niu_token('song', 911, 231, hidden=True),
+     niu_token('niu', 320, 802, hidden=True),
+     niu_token('god_arm_bow', 752, 349, hidden=True, w=0.75, h=0.75),
+     niu_token('gate_tower', 310, 220, hidden=True, w=5, h=2.25)] +
+    [niu_token('cage_cart', x, y, name=f'囚车 Cage cart {i}', w=2.1, h=1.15)
      for i, (x, y) in enumerate(NIU_CARTS, 1)] +
-    [T(A['draught_horse'], x + 2.2, y, name=f'挽马 Draught horse {i}', w=1.55, h=1.15)
+    [niu_token('draught_horse', x + 141, y, name=f'挽马 Draught horse {i}', w=1.55, h=1.15)
      for i, (x, y) in enumerate(NIU_CARTS, 1)] +
-    [T(A['cage_prisoner'], x + 0.17 + 0.63 * j, y + 0.31,
+    [niu_token('cage_prisoner', x + 11 + 40 * j, y + 20,
        name=f'戴镣囚犯 Prisoner {i}.{j+1}', hidden=True, w=0.55, h=0.55)
      for i, (x, y) in enumerate(NIU_CARTS, 1) for j in range(3)] +
-    [T(A['niu_rider'], x, y, name=f'押送骑兵 Escort horseman {i}', hidden=i > 3)
-     for i, (x, y) in enumerate([(26.0, 8.0), (14.0, 9.2), (20.1, 8.0), (25.8, 10.35), (15.0, 7.8), (18.0, 10.35)], 1)] +
-    [T(A['niu_foot'], x, y, name=f'押送步兵 Escort foot soldier {i}', hidden=i > 5)
-     for i, (x, y) in enumerate([(16.1, 8.0), (15.5, 10.35), (18.1, 8.0), (21.7, 10.35),
-                               (23.0, 8.0), (13.5, 10.35), (19.6, 10.35), (24.5, 8.05)], 1)] +
-    [T(A['crossing_bystander'], x, y, name=f'路人 Bystander {i}', w=0.8, h=0.8)
-     for i, (x, y) in enumerate([(4.9, 8.0), (7.2, 11.1), (23.9, 8.25)], 1)] +
-    [T(A['soldier'], 14.7, 2.7, name='蒙古援军 Mongol reinforcements (group marker)', hidden=True)],
+    [niu_token('niu_rider', x, y, name=f'押送骑兵 Escort horseman {i}', hidden=i > 3)
+     for i, (x, y) in enumerate([(1440, 515), (524, 550), (997, 452), (1430, 616), (550, 454), (1047, 615)], 1)] +
+    [niu_token('niu_foot', x, y, name=f'押送步兵 Escort foot soldier {i}', hidden=i > 5)
+     for i, (x, y) in enumerate([(662, 448), (711, 616), (851, 452), (1192, 615),
+                               (1211, 450), (605, 610), (897, 617), (1373, 448)], 1)] +
+    [niu_token('crossing_bystander', x, y, name=f'路人 Bystander {i}', w=0.8, h=0.8)
+     for i, (x, y) in enumerate([(110, 633), (1230, 390), (1414, 793)], 1)] +
+    [niu_token('soldier', 443, 111, name='蒙古援军 Mongol reinforcements (group marker)', hidden=True)],
     notes='<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p>'
           '<p>15 January · book p.28. Show the players the rescue rules card. Roll 1D4+2 horsemen and 1D4+4 foot soldiers; the minimum is visible, and the extras start hidden. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p>'
-          '<p>Secretly roll 1D3 for Niu’s cart. Keep the three anonymous prisoner markers per cart concealed until needed; one marker stands for Niu in the chosen cart. When he is identified, swap that marker for the hidden General Niu waiting down the south lane. Never add him as a tenth prisoner.</p>'
-          '<p>The carts have already turned the corner. The painted gate-tower is behind them on the approach; the GM rules on how the party brings it down. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
-          '<p>GM convenience: the cleared crossing art, prop footprints, precise positions, and the number of bystander markers are staging choices. Adjust them to the party’s plan.</p>',
-    w=1536, h=1024))
+          '<p>Secretly roll 1D3 for Niu’s cart. Keep the three anonymous prisoner markers per cart concealed until needed; one marker stands for Niu in the chosen cart. When he is identified, swap that marker for the hidden General Niu token at the south gallery. Never add him as a tenth prisoner.</p>'
+          '<p>The carts have turned east. The painted gate-tower lies across the north approach behind them; its wreckage is painted into the map, with the tower token hidden over it. The GM rules on how the party brings it down. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
+          '<p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>',
+    w=NC.SIZE[0], h=NC.SIZE[1]))
 AUTUMN_CHASE = 'F5 · The Autumn Chase 秋筠'
 IDNAME[AUTUMN_CHASE] = 'front:autumn-chase'
 CHASE = scene(AUTUMN_CHASE, 'autumn_chase.webp', AC.TOKEN_SIZE,
@@ -954,7 +960,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.34', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.35', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
