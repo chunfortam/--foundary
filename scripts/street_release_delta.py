@@ -1,4 +1,4 @@
-"""Recognize the exact v0.6.45 → v0.6.46 rescue edits in additive district checks."""
+"""Recognize exact rescue release edits in additive district checks."""
 import hashlib
 import json
 
@@ -11,13 +11,18 @@ REVIEWED_PAIRS = {
     'V1ABzvNY8FCgL3hr': 'd0b0ca7074736d1edba2afa2ca18465c4b0f00c9ebf28351275ccda36e295237',  # S1
     '0rim3HEmnDeQ9eg4': 'ee74a37bc8f29624f4d6f3c5c8ffc82938d214fdce4090dad0306ff604e7c8c0',  # tower reset
 }
+REVIEWED_PAUSE_PAIRS = {
+    'n6hVi1oDQh4No8h9': 'd15482c4f67d52d097b521e584772e90fe4999b05cbd6e0630397d8e8a50d981',  # campaign notes
+    'V1ABzvNY8FCgL3hr': '4e0dea812516287feab10f7ace5a0975446cb443b15bb10f2028cd007eab892d',  # S1
+    '0rim3HEmnDeQ9eg4': 'a457fc64d7ca2b731669cee34d0ed3c63e41e45e2eb0bdbc73f5517de4cbdab0',  # tower reset
+}
 
 
 def unchanged_or_reviewed(before, after):
     if before == after:
         return True
-    expected = REVIEWED_PAIRS.get(before['_id'])
-    if expected is None:
+    expected = (REVIEWED_PAIRS.get(before['_id']), REVIEWED_PAUSE_PAIRS.get(before['_id']))
+    if not any(expected):
         return False
     pair = json.dumps([before, after], sort_keys=True, separators=(',', ':'))
-    return hashlib.sha256(pair.encode()).hexdigest() == expected
+    return hashlib.sha256(pair.encode()).hexdigest() in expected

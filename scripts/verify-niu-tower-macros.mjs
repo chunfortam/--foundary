@@ -102,10 +102,25 @@ assert.equal(otherTrack.playing, true);
 console.log('PASS: S1 Keeper macros swap only the tower tiles, then start or stop only Wu Wang Yi once.');
 
 const hooks = new Map();
+const pauseListeners = new Set();
 globalThis.game = game;
 globalThis.ui = ui;
 const register = (event, callback) => hooks.set(event, callback);
-globalThis.Hooks = {on: register, once: register};
+globalThis.Hooks = {
+  on(event, callback) {
+    if (event === 'pauseGame') pauseListeners.add(callback);
+    else register(event, callback);
+  },
+  once: register,
+  off(event, callback) {
+    assert.equal(event, 'pauseGame');
+    assert.ok(pauseListeners.delete(callback));
+  },
+};
+const setPaused = paused => {
+  game.paused = paused;
+  for (const listener of pauseListeners) listener(paused);
+};
 const settings = new Map();
 let speed;
 game.settings = {
@@ -202,15 +217,28 @@ try {
   const passenger = memberPos(niu.id);
   const aboard = Math.hypot(passenger.x - anchor.x, passenger.y - anchor.y);
   let sawNorth = false;
+  let testedPause = false;
   for (let i = 0; i < 360; i++) {
     const northY = !cart.hidden && cart.rotation === 90 ? cart.y : null;
     await tick();
     if (northY !== null && cart.rotation === 90) assert.equal(cart.y - northY, 5);
     sawNorth ||= !niu.hidden && !cart.hidden && cart.rotation === 90;
+    if (sawNorth && !testedPause) {
+      const frozen = stage();
+      const frozenUpdates = tokenUpdates.length;
+      setPaused(true);
+      for (let i = 0; i < 5; i++) await tick();
+      assert.deepEqual(stage(), frozen);
+      assert.equal(tokenUpdates.length, frozenUpdates);
+      setPaused(false);
+      await tick();
+      assert.equal(cart.y, frozen[convoy.indexOf(cart.id)].y + 5);
+      testedPause = true;
+    }
     if (!niu.hidden && !cart.hidden) assert.ok(Math.abs(distance() - aboard) < 1.5);
     if (!cart.hidden && cart.rotation > 0 && cart.rotation < 90) break;
   }
-  assert.ok(sawNorth && cart.rotation > 0 && cart.rotation < 90);
+  assert.ok(testedPause && cart.rotation > 0 && cart.rotation < 90);
   let release;
   blockFrame = new Promise(resolve => { release = resolve; });
   await tick();
@@ -244,6 +272,16 @@ try {
   assert.equal(timers.size, 0);
   await replay;
   assert.deepEqual(stage(), original);
+  setPaused(true);
+  const waitingConvoy = march();
+  await flush();
+  await tick();
+  assert.deepEqual(stage(), original);
+  await raise();
+  await waitingConvoy;
+  assert.equal(timers.size, 0);
+  assert.equal(pauseListeners.size, 0);
+  setPaused(false);
   assert.deepEqual(rest(), restOriginal);
   assert.ok(tokenUpdates.flat().every(update => convoy.includes(update._id)));
 
@@ -272,10 +310,18 @@ try {
   assert.ok(riders.some(token => !token.hidden) && riders.some(token => token.hidden));
   assert.ok(riders.filter(token => !token.hidden).every(token => token.x < reinforcementRoute.entryX));
   assert.equal(Math.min(...riders.map(token => token.x)), reinforcementRoute.entryX - 5);
+  setPaused(true);
+  const frozenRiders = home();
+  const frozenUpdates = tokenUpdates.length;
+  for (let i = 0; i < 5; i++) await tick();
+  assert.deepEqual(home(), frozenRiders);
+  assert.equal(tokenUpdates.length, frozenUpdates);
   await raise();
   await entering;
   assert.equal(timers.size, 0);
+  assert.equal(pauseListeners.size, 0);
   assert.deepEqual(home(), initial);
+  setPaused(false);
 
   await collapse();
   speed = 1.25;
@@ -297,6 +343,16 @@ try {
   assert.match(warnings.at(-1), /^Reset the gate-tower/);
   await raise();
   assert.deepEqual(home(), initial);
+  setPaused(true);
+  const pausedArrival = arrive();
+  await flush();
+  game.scenes.active = next;
+  await tick();
+  await pausedArrival;
+  assert.equal(timers.size, 0);
+  assert.equal(pauseListeners.size, 0);
+  assert.deepEqual(home(), initial);
+  setPaused(false);
   assert.deepEqual(nonRiders(), beforeArrival);
   assert.ok(tokenUpdates.slice(firstUpdate).flat().every(update => riders.some(token => token.id === update._id)));
 } finally {
@@ -308,3 +364,4 @@ console.log('PASS: The full S1 convoy enters from the north, keeps Niu aboard ar
 console.log('PASS: S1 reinforcements enter from the east with the tower down; reset cancels their arrival and hides them back off-map.');
 console.log('PASS: Both S1 marches use the 0.625 squares/s world default and read the changed speed on replay.');
 console.log('PASS: Token save latency counts toward frame time, and an over-budget save does not slow the route clock.');
+console.log('PASS: Time Stop freezes both marches, unpausing resumes without a jump, and reset or scene change still cancels.');
