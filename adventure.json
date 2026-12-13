@@ -29781,14 +29781,14 @@
    "name": "S1 · 街口 The Street Crossing (15 January: Niu’s cage carts)",
    "folder": "A5vdDtxm7pu1YoMV",
    "background": {
-    "src": "modules/gongruo-session0/assets/maps/street_niu.webp"
+    "src": "modules/gongruo-session0/assets/maps/street_niu_corner.webp"
    },
    "levels": [
     {
      "_id": "defaultLevel0000",
      "name": "S1 · 街口 The Street Crossing (15 January: Niu’s cage carts)",
      "background": {
-      "src": "modules/gongruo-session0/assets/maps/street_niu.webp"
+      "src": "modules/gongruo-session0/assets/maps/street_niu_corner.webp"
      },
      "elevation": {
       "bottom": 0,
@@ -29834,8 +29834,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/pc_wanderer.webp"
      },
-     "x": 1100,
-     "y": 729,
+     "x": 640,
+     "y": 548,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -29862,8 +29862,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/pc_merchant.webp"
      },
-     "x": 1235,
-     "y": 448,
+     "x": 860,
+     "y": 408,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -29890,8 +29890,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
-     "x": 972,
-     "y": 761,
+     "x": 792,
+     "y": 880,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -29918,8 +29918,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/fang.webp"
      },
-     "x": 1152,
-     "y": 441,
+     "x": 938,
+     "y": 408,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -29946,8 +29946,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/du.webp"
      },
-     "x": 985,
-     "y": 416,
+     "x": 1018,
+     "y": 406,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -29974,8 +29974,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/qu.webp"
      },
-     "x": 665,
-     "y": 742,
+     "x": 306,
+     "y": 707,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -30002,8 +30002,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/jiang_tower.webp"
      },
-     "x": 729,
-     "y": 812,
+     "x": 592,
+     "y": 881,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -30030,8 +30030,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/jiang_loft.webp"
      },
-     "x": 915,
-     "y": 864,
+     "x": 679,
+     "y": 880,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -30058,8 +30058,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
      },
-     "x": 1216,
-     "y": 723,
+     "x": 900,
+     "y": 878,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -30086,8 +30086,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/song.webp"
      },
-     "x": 1356,
-     "y": 409,
+     "x": 1103,
+     "y": 359,
      "width": 1,
      "height": 1,
      "disposition": 0,
@@ -30114,8 +30114,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/niu.webp"
      },
-     "x": 915,
-     "y": 940,
+     "x": 512,
+     "y": 930,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -30142,8 +30142,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/god_arm_bow.webp"
      },
-     "x": 1222,
-     "y": 441,
+     "x": 944,
+     "y": 477,
      "width": 0.75,
      "height": 0.75,
      "disposition": 0,
@@ -30170,12 +30170,12 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/painted_gate_tower.webp"
      },
-     "x": 896,
-     "y": 326,
-     "width": 2.5,
-     "height": 1.0,
+     "x": 502,
+     "y": 348,
+     "width": 5,
+     "height": 2.25,
      "disposition": 0,
-     "hidden": false,
+     "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 30,
      "displayBars": 0,
@@ -30198,8 +30198,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_cart.webp"
      },
-     "x": 960,
-     "y": 582,
+     "x": 782,
+     "y": 654,
      "width": 2.1,
      "height": 1.15,
      "disposition": 0,
@@ -30226,8 +30226,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_cart.webp"
      },
-     "x": 1216,
-     "y": 582,
+     "x": 1058,
+     "y": 654,
      "width": 2.1,
      "height": 1.15,
      "disposition": 0,
@@ -30254,8 +30254,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_cart.webp"
      },
-     "x": 1472,
-     "y": 582,
+     "x": 1334,
+     "y": 654,
      "width": 2.1,
      "height": 1.15,
      "disposition": 0,
@@ -30282,8 +30282,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/draught_horse.webp"
      },
-     "x": 1100,
-     "y": 582,
+     "x": 923,
+     "y": 654,
      "width": 1.55,
      "height": 1.15,
      "disposition": 0,
@@ -30310,8 +30310,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/draught_horse.webp"
      },
-     "x": 1356,
-     "y": 582,
+     "x": 1199,
+     "y": 654,
      "width": 1.55,
      "height": 1.15,
      "disposition": 0,
@@ -30338,8 +30338,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/draught_horse.webp"
      },
-     "x": 1612,
-     "y": 582,
+     "x": 1475,
+     "y": 654,
      "width": 1.55,
      "height": 1.15,
      "disposition": 0,
@@ -30366,8 +30366,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_prisoner.webp"
      },
-     "x": 970,
-     "y": 602,
+     "x": 793,
+     "y": 674,
      "width": 0.55,
      "height": 0.55,
      "disposition": 0,
@@ -30394,8 +30394,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_prisoner.webp"
      },
-     "x": 1011,
-     "y": 602,
+     "x": 833,
+     "y": 674,
      "width": 0.55,
      "height": 0.55,
      "disposition": 0,
@@ -30422,8 +30422,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_prisoner.webp"
      },
-     "x": 1051,
-     "y": 602,
+     "x": 873,
+     "y": 674,
      "width": 0.55,
      "height": 0.55,
      "disposition": 0,
@@ -30450,8 +30450,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_prisoner.webp"
      },
-     "x": 1226,
-     "y": 602,
+     "x": 1069,
+     "y": 674,
      "width": 0.55,
      "height": 0.55,
      "disposition": 0,
@@ -30478,8 +30478,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_prisoner.webp"
      },
-     "x": 1267,
-     "y": 602,
+     "x": 1109,
+     "y": 674,
      "width": 0.55,
      "height": 0.55,
      "disposition": 0,
@@ -30506,8 +30506,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_prisoner.webp"
      },
-     "x": 1307,
-     "y": 602,
+     "x": 1149,
+     "y": 674,
      "width": 0.55,
      "height": 0.55,
      "disposition": 0,
@@ -30534,8 +30534,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_prisoner.webp"
      },
-     "x": 1482,
-     "y": 602,
+     "x": 1345,
+     "y": 674,
      "width": 0.55,
      "height": 0.55,
      "disposition": 0,
@@ -30562,8 +30562,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_prisoner.webp"
      },
-     "x": 1523,
-     "y": 602,
+     "x": 1385,
+     "y": 674,
      "width": 0.55,
      "height": 0.55,
      "disposition": 0,
@@ -30590,8 +30590,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/cage_prisoner.webp"
      },
-     "x": 1563,
-     "y": 602,
+     "x": 1425,
+     "y": 674,
      "width": 0.55,
      "height": 0.55,
      "disposition": 0,
@@ -30618,8 +30618,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/rider.webp"
      },
-     "x": 1664,
-     "y": 512,
+     "x": 1632,
+     "y": 643,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30646,8 +30646,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/rider.webp"
      },
-     "x": 896,
-     "y": 588,
+     "x": 716,
+     "y": 678,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30674,8 +30674,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/rider.webp"
      },
-     "x": 1286,
-     "y": 512,
+     "x": 1189,
+     "y": 580,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30702,8 +30702,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/rider.webp"
      },
-     "x": 1651,
-     "y": 662,
+     "x": 1622,
+     "y": 744,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30730,8 +30730,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/rider.webp"
      },
-     "x": 960,
-     "y": 499,
+     "x": 742,
+     "y": 582,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30758,8 +30758,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/rider.webp"
      },
-     "x": 1152,
-     "y": 662,
+     "x": 1239,
+     "y": 743,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30786,8 +30786,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/soldier.webp"
      },
-     "x": 1030,
-     "y": 512,
+     "x": 854,
+     "y": 576,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30814,8 +30814,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/soldier.webp"
      },
-     "x": 992,
-     "y": 662,
+     "x": 903,
+     "y": 744,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30842,8 +30842,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/soldier.webp"
      },
-     "x": 1158,
-     "y": 512,
+     "x": 1043,
+     "y": 580,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30870,8 +30870,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/soldier.webp"
      },
-     "x": 1388,
-     "y": 662,
+     "x": 1384,
+     "y": 743,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30898,8 +30898,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/soldier.webp"
      },
-     "x": 1472,
-     "y": 512,
+     "x": 1403,
+     "y": 578,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30926,8 +30926,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/soldier.webp"
      },
-     "x": 864,
-     "y": 662,
+     "x": 797,
+     "y": 738,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30954,8 +30954,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/soldier.webp"
      },
-     "x": 1254,
-     "y": 662,
+     "x": 1089,
+     "y": 745,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -30982,8 +30982,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/soldier.webp"
      },
-     "x": 1568,
-     "y": 515,
+     "x": 1565,
+     "y": 576,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -31010,8 +31010,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/crossing_bystander.webp"
      },
-     "x": 313,
-     "y": 512,
+     "x": 302,
+     "y": 761,
      "width": 0.8,
      "height": 0.8,
      "disposition": 0,
@@ -31038,8 +31038,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/crossing_bystander.webp"
      },
-     "x": 460,
-     "y": 710,
+     "x": 1422,
+     "y": 518,
      "width": 0.8,
      "height": 0.8,
      "disposition": 0,
@@ -31066,8 +31066,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/crossing_bystander.webp"
      },
-     "x": 1529,
-     "y": 528,
+     "x": 1606,
+     "y": 921,
      "width": 0.8,
      "height": 0.8,
      "disposition": 0,
@@ -31094,8 +31094,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/soldier.webp"
      },
-     "x": 940,
-     "y": 172,
+     "x": 635,
+     "y": 239,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -31132,7 +31132,7 @@
    },
    "sort": 3400000,
    "initial": null,
-   "description": "<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p><p>15 January · book p.28. Show the players the rescue rules card. Roll 1D4+2 horsemen and 1D4+4 foot soldiers; the minimum is visible, and the extras start hidden. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p><p>Secretly roll 1D3 for Niu’s cart. Keep the three anonymous prisoner markers per cart concealed until needed; one marker stands for Niu in the chosen cart. When he is identified, swap that marker for the hidden General Niu waiting down the south lane. Never add him as a tenth prisoner.</p><p>The carts have already turned the corner. The painted gate-tower is behind them on the approach; the GM rules on how the party brings it down. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p><p>GM convenience: the cleared crossing art, prop footprints, precise positions, and the number of bystander markers are staging choices. Adjust them to the party’s plan.</p>",
+   "description": "<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p><p>15 January · book p.28. Show the players the rescue rules card. Roll 1D4+2 horsemen and 1D4+4 foot soldiers; the minimum is visible, and the extras start hidden. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p><p>Secretly roll 1D3 for Niu’s cart. Keep the three anonymous prisoner markers per cart concealed until needed; one marker stands for Niu in the chosen cart. When he is identified, swap that marker for the hidden General Niu token at the south gallery. Never add him as a tenth prisoner.</p><p>The carts have turned east. The painted gate-tower lies across the north approach behind them; its wreckage is painted into the map, with the tower token hidden over it. The GM rules on how the party brings it down. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p><p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>",
    "playlist": "YpCxBKaF2V5yJedP",
    "playlistSound": "S5cmyS0FAMp63COP",
    "navOrder": 3400000,
