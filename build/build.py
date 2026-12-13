@@ -723,8 +723,9 @@ RESCUE = scene(NIU_RESCUE, NC.ART, 64,
      for i, (x, y) in enumerate(NIU_CARTS, 1) for j in range(3) if (i, j) != (2, 1)] +
     [niu_token('cage_prisoner', 320, 802, name='戴镣囚犯 Prisoner 2.2', hidden=True, w=0.55, h=0.55),
      niu_token('niu', NIU_CARTS[1][0] + 51, NIU_CARTS[1][1] + 20, w=0.55, h=0.55)] +
+    [niu_token('toghan', 1464, 515)] +
     [niu_token('niu_rider', x, y, name=f'押送骑兵 Escort horseman {i}', hidden=i > 3)
-     for i, (x, y) in enumerate([(1440, 515), (524, 550), (997, 452), (1430, 616), (550, 454), (1047, 615)], 1)] +
+     for i, (x, y) in enumerate([(1396, 515), (524, 550), (997, 452), (1430, 616), (550, 454), (1047, 615)], 1)] +
     [niu_token('niu_foot', x, y, name=f'押送步兵 Escort foot soldier {i}', hidden=i > 5)
      for i, (x, y) in enumerate([(662, 448), (711, 616), (851, 452), (1192, 615),
                                (1211, 450), (605, 610), (897, 617), (1373, 448)], 1)] +
@@ -733,6 +734,7 @@ RESCUE = scene(NIU_RESCUE, NC.ART, 64,
     [niu_token('soldier', 443, 111, name='蒙古援军 Mongol reinforcements (group marker)', hidden=True)],
     notes='<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p>'
           '<p>15 January · book p.28. Show the players the rescue rules card. Roll 1D4+2 horsemen and 1D4+4 foot soldiers; the minimum is visible, and the extras start hidden. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p>'
+          '<p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: ' + CP.TOGHAN_STATS + '</p>'
           '<p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces. The eight anonymous prisoners aboard start hidden. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p>'
           '<p>The carts have turned east. The painted gate-tower starts upright over the north approach behind them. The GM rules on how the party brings it down; run <b>Collapse the gate-tower</b> in S1 to show the wreckage, or <b>Raise the gate-tower (reset)</b> to restore the starting view. Leave the old tower token hidden; the tiles show the tower. In the book, reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: with the tower blocking the road, no reinforcements arrive. Keep their group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p>'
           '<p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>',
@@ -989,7 +991,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.38', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.39', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
