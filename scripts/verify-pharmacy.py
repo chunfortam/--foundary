@@ -57,11 +57,12 @@ assert {a['_id']: a for a in old['actors'] if a['type'] == 'character' and a['_i
 skills = {item['name']: item for item in ling['items'] if item['type'] == 'skill'}
 for name, rating in {
     'Fighting (Sword)': 70, 'Dodge': 70, 'Spot Hidden': 65, 'Climb': 60, 'Swim': 60,
-    'Stealth': 55, 'Sleight of Hand': 45, 'Locksmith': 35, 'Jump': 35, 'Listen': 40, 'Fast Talk': 35,
+    'Stealth': 55, 'Sleight of Hand': 45, 'Disguise': 50, 'Locksmith': 60, 'Jump': 35, 'Listen': 40, 'Fast Talk': 35,
 }.items():
     adjustments = skills[name]['system']['adjustments']
     base = 35 if name == 'Dodge' else int(adjustments['base'])
     assert base + adjustments['personal'] == rating, name
+print('PASS: Ling has Disguise 50 and Locksmith 60; her book skill ratings are unchanged.')
 assert skills['Acupoint Strike 点穴']['system']['adjustments'] == {'base': 10, 'personal': 0}
 assert not any('绣花针' in item['name'] for item in ling['items'])
 letter, = [j for j in new['journal'] if j['name'] == 'Letter from Ling Xuchun 凌序春']
