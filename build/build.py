@@ -229,13 +229,14 @@ npc('du', '杜观山 Du Hillwatch', dict(str=55, con=55, siz=65, dex=60, app=40,
 npc('fang', '方未名 Nameless Fang', dict(str=70, con=55, siz=60, dex=70, app=55, int=50, pow=70, edu=40), [('i.skill.fighting-brawl', 75), ('i.skill.dodge', 70), ('i.skill.listen', 50), ('i.skill.spot-hidden', 60), ('i.skill.climb', 70)], [weapon('铜槌 Copper mallet', '1D8', 'i.skill.fighting-brawl', addb=True, img='icons/weapons/hammers/hammer-double-steel.webp'), FIST()], '方', (50, 80, 140, 255),
     '<p>打更少年，力大如牛，心思纯善。背着布裹的神臂弓，不知其为何物。</p>', '<p>The night-watchman boy, strong as an ox, pure of heart. Carries the God-Arm Bow wrapped in cloth and does not know what it is.</p>', disposition=1, link=True)
 ch_ling = dict(str=65, con=60, siz=65, dex=70, app=65, int=60, pow=50, edu=45)
-ling = npc('ling_xuchun', C.LING_NAME, ch_ling, [('i.skill.fighting-sword', 70), ('i.skill.dodge', 70), ('i.skill.spot-hidden', 65), ('i.skill.climb', 60), ('i.skill.swim', 60)], [weapon('Twin sabres 双弯刀', '1D8', 'i.skill.fighting-sword', addb=True, img='icons/weapons/swords/scimitar-worn-blue.webp'), FIST()], '凌', (170, 40, 40, 255),
+ling = npc('ling_xuchun', C.LING_NAME, ch_ling, [('i.skill.fighting-sword', 70), ('i.skill.dodge', 70), ('i.skill.spot-hidden', 65), ('i.skill.climb', 60), ('i.skill.swim', C.LING_SWIM)], [weapon('Twin sabres 双弯刀', '1D8', 'i.skill.fighting-sword', addb=True, img='icons/weapons/swords/scimitar-worn-blue.webp'), FIST()], '凌', (170, 40, 40, 255),
     '<p>' + C.PC_PUBLIC[4]['looks_en'] + '</p>', '<p>' + C.PC_PUBLIC[4]['en'] + '</p>'
-    '<p>Book (p. 53): characteristics, Luck 幸运, and five listed skills.</p>'
-    '<p>Table additions (invented): rogue training (including Disguise and Locksmith), extra gear and untrained Acupoint Strike 点穴 (10%).</p>',
+    '<p><small>Book (p. 53): characteristics, Luck 幸运, Large Blades, Dodge, Spot Hidden and Climb. '
+    f'{C.LING_SWIM_RULING} Table additions (invented): rogue training (including Disguise and Locksmith), '
+    'extra gear and untrained Acupoint Strike 点穴 (10%). Background per GM.</small></p>',
     disposition=1, link=True, atype='character', idkey=LING_LEGACY_NAME, luck=65)
 ling['system']['infos']['occupation'] = C.LING_OCCUPATION
-ling_rogue = {'i.skill.stealth': 55, 'i.skill.sleight-of-hand': 45, 'i.skill.disguise': 50, 'i.skill.locksmith': 60,
+ling_rogue = {'i.skill.stealth': 70, 'i.skill.sleight-of-hand': 45, 'i.skill.disguise': 50, 'i.skill.locksmith': 60,
               'i.skill.jump': 35, 'i.skill.listen': 40, 'i.skill.fast-talk': 35}
 _state = random.getstate()
 random.seed('sheet-rows:ling_xuchun')
@@ -988,7 +989,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.37', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.38', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

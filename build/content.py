@@ -85,12 +85,16 @@ def glossary_html():
 LING_NAME = 'Ling Xuchun 凌序春'
 LING_ROLE = 'The Rogue'
 LING_OCCUPATION = 'Rogue 游侠'
+LING_SWIM = 40
+LING_BOOK_SWIM = 60
+LING_SWIM_RULING = f'Swim lowered to {LING_SWIM} by GM ruling (book {LING_BOOK_SWIM}).'
 LING_ADAPTATION = ('Fourth-player adaptation (invented for this table; book p.19–20, 24, 53): '
-    'Ling keeps her book characteristics, Luck 幸运, and five listed skills. The rogue training, extra gear and '
-    'Acupoint Strike 点穴 at the kit’s untrained 10% are table additions. Autumn 秋筠 is already dead '
-    'and Ling has given the family needles 绣花针 to the party. The book says Autumn’s death ends '
-    'Green Rot 绿腐; Ling Daiqiu 凌代秋 is recovering. Have Ling join the party in the current scene '
-    'to repay them, not as a separate NPC. No new prologue or secret handout.')
+    'Ling keeps her book characteristics, Luck 幸运, and four other listed skill ratings. '
+    f'{LING_SWIM_RULING} The rogue training, extra gear and '
+    'Acupoint Strike 点穴 at the kit’s untrained 10% are table additions. In this table’s story, the investigators '
+    'defeated Autumn 秋筠 and saved Ling Daiqiu 凌代秋 from the Green Rot 绿腐, which the book says ends with Autumn’s death. '
+    'Ling has already given them the family needles 绣花针 and joins them in the current scene to repay them. '
+    'Use her as an investigator, not a separate NPC. No new prologue or secret handout.')
 LING_LETTER_CSS = '''
 @font-face{font-family:Caveat;src:url(../assets/fonts/Caveat.ttf) format("truetype");font-weight:400 700}
 .ling-letter{box-sizing:border-box;max-width:155mm;margin:12mm auto;padding:14mm 15mm 12mm;
@@ -105,8 +109,8 @@ LING_LETTER_CSS = '''
 '''
 LING_LETTER = '''<div class="ling-letter">
 <p>Friends,</p>
-<p>Autumn 秋筠 is dead. The green has left my brother’s wound. Keep the embroidery needles <span class="ling-term">绣花针</span> I gave you. The Lings do not take back a gift.</p>
-<p>My brother can rest now. I can’t. If a door is barred, I’ll try the lock. If there’s a watchman, I’ll find out what he wants to hear. Look up if you don’t see me in the lane.</p>
+<p>You defeated Autumn 秋筠 and saved my brother, Ling Daiqiu 凌代秋, from the Green Rot 绿腐. Keep the embroidery needles <span class="ling-term">绣花针</span> I gave you. The Lings do not take back a gift.</p>
+<p>My brother can rest now. I’ll ride with you and lend a hand where I can. If a door is locked, I’ll open it. If there’s a watchman, I’ll give him a reason to look the other way.</p>
 <p class="ling-signature">Ling Xuchun 凌序春</p>
 <span class="ling-seal" aria-hidden="true">凌印</span>
 </div>'''
@@ -123,8 +127,8 @@ PC_PUBLIC = {
    zh="谢云骧，二十二岁。临安高门子弟，朝廷亲封的宣抚使，印绶在身。相貌出众，学问极好，从小就是让人听话的那一个。自幼围猎，一手好弓，是三人里最会射箭的；剑也拿得起来，勉强。他是带着一支军队来的：发小刘卿堂急公好义、一身江湖豪气，听说他督军，主动请缨，替他带着五千兵马一路同来。如今他身上一处伤口不肯收口，也不知道刘卿堂和他的人去了哪里。头一回体会到：没人非得听你的时候，名头值几个钱。",
    en="Xie Cloudmane 谢云骧 (\"a horse galloping through clouds\"), 22. Youngest son of one of the great families of the capital and now, with the seal to prove it, an imperial Commissioner sent to relieve the twin cities. Handsome, beautifully educated, raised to be obeyed (APP 75, EDU 80, Credit Rating 75, Persuade 65, Law, History). He has hunted since boyhood and is the best archer at the table (Bow 75); he can hold a sword, barely. He arrived with an army, led for him by his childhood friend Captain Liu 刘卿堂, hot-blooded and generous, who volunteered the moment he heard Xie was going to war. Now he has a wound that will not close and no idea what has happened to Liu and his men. Play him as someone finding out, for the first time, what his name is worth when nobody has to obey it."),
  4: dict(name=LING_NAME, looks_zh='一身红衣，腰佩长短双弯刀', looks_en='Red clothes; a long and a short curved sabre',
-   zh='秋筠已死，凌序春已将绣花针交给诸位。凌代秋身上的绿腐已解。',
-   en='Ling Xuchun 凌序春 is the red-clad sister of Ling Daiqiu 凌代秋. Autumn 秋筠 is dead, the Green Rot 绿腐 has lifted, and Ling has already given the family embroidery needles 绣花针 to the party. Table adaptation (invented): with her brother recovering, she joins the people who stood by her family. She can scout a roofline, open a lock, or talk her way past a watchman.'),
+   zh='诸位击败秋筠，救了身中绿腐的凌代秋。为报救兄之恩，凌序春愿与诸位同行，翻墙探路、开锁，或引开守卫。',
+   en='The investigators defeated Autumn 秋筠 and saved Ling Daiqiu 凌代秋 from the Green Rot 绿腐. To repay them for saving her brother, Ling Xuchun 凌序春 now rides with them. She can cross a roof without a sound, pick a lock, or give a watchman a reason to look the other way.'),
 }
 def pc_public_html(n):
     d = PC_PUBLIC[n]
