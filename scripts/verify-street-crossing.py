@@ -13,6 +13,24 @@ ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root, text=True)
                  .replace('Du Guanshan', 'Du Hillwatch'))
 new = json.loads((root / 'adventure.json').read_text())
+new_scenes = {scene['_id']: scene for scene in new['scenes']}
+for before in old['scenes']:
+    if before['name'].startswith(('S1 · ', 'S2 · ')):
+        after = new_scenes[before['_id']]
+        before['description'] = after['description']
+    if before['name'].startswith('S1 · '):
+        after_tokens = {token['_id']: token for token in after['tokens']}
+        for token in before['tokens']:
+            token.update({field: after_tokens[token['_id']][field] for field in ('x', 'y', 'width')})
+new_journals = {journal['_id']: journal for journal in new['journal']}
+for before in old['journal']:
+    for page in before['pages']:
+        if (before['name'], page['name']) in {
+                ('主持人 · GM: Campaign (Days 1–6)', '街口 Street Crossing'),
+                ('规则卡与文书 · Rules cards & handouts', '规则卡 Set-piece rules'),
+                ('GM: General Niu’s rescue 牛富', 'Planning the rescue')}:
+            after = new_journals[before['_id']]
+            page['text']['content'] = next(p for p in after['pages'] if p['_id'] == page['_id'])['text']['content']
 for key, before in old.items():
     if isinstance(before, list):
         by_id = {doc['_id']: doc for doc in new[key]}
@@ -25,7 +43,7 @@ for key, before in old.items():
 before_module = json.loads(subprocess.check_output(['git', 'show', f'{ref}:module.json'], cwd=root))
 after_module = json.loads((root / 'module.json').read_text())
 assert tuple(map(int, after_module['version'].split('.'))) > tuple(map(int, before_module['version'].split('.')))
-print('PASS: Existing documents are unchanged apart from Du Hillwatch’s name; module version increased.')
+print('PASS: Existing document IDs are stable; only the rescue staging and notes changed, and the module version increased.')
 
 (du,) = [a for a in new['actors'] if a['name'] == '杜观山 Du Hillwatch']
 assert du['prototypeToken']['name'] == du['name']
@@ -52,6 +70,14 @@ flags = scene['flags']['gongruo-session0']
 assert page['name'] == '街口 Street Crossing'
 assert flags == {'journal': journal['_id'], 'page': page['_id'], 'heading': '15 January, noon: the rescue of Niu'}
 assert flags['heading'] in page['text']['content']
+assert 'reinforcements arrive after five rounds (pp. 28–29)' in page['text']['content']
+assert 'the reinforcements do not arrive with the tower blocking the road' in page['text']['content']
+assert 'with the tower blocking the road, no reinforcements arrive' in scene['description']
+assert 'Keep their group marker hidden' in scene['description']
+rules = next(j for j in new['journal'] if j['name'] == '规则卡与文书 · Rules cards & handouts')
+card = next(p for p in rules['pages'] if p['name'] == '规则卡 Set-piece rules')['text']['content']
+assert 'with the tower blocking the road, no reinforcements arrive' in card
+assert 'then Mongol reinforcements arrive' not in card
 print('PASS: S1 uses its namespaced ID, separate background, and the 15 January GM journal heading.')
 
 tokens = scene['tokens']
@@ -103,6 +129,10 @@ for part in ('General Niu', 'Nameless Fang', 'Du Hillwatch', 'Winding Stream', '
 assert named(du['name'])[0]['actorId'] == du['_id']
 assert all(not t['hidden'] for t in named('Painted gate-tower') + named('Bystander'))
 assert len(named('Painted gate-tower')) == 1 and len(named('Bystander')) == 3
-assert sum(actors[t['actorId']]['type'] == 'character' for t in tokens) == 3
+(tower,) = named('Painted gate-tower')
+(reinforcements,) = named('reinforcements (group marker)')
+assert reinforcements['y'] < tower['y'] < min(t['y'] for t in named('Cage cart'))
+assert tower['x'] <= reinforcements['x'] <= tower['x'] + tower['width'] * grid
+assert sum(actors[t['actorId']]['type'] == 'character' for t in tokens) == 4
 assert not named('Hermit') and not named('Sentry')
-print('PASS: All escort rolls, three horse-drawn carts, nine anonymous prisoner slots, concealed Niu, allies, and late reinforcements are staged.')
+print('PASS: The original escort and carts are staged beyond the tower, with reinforcements hidden on the blocked approach.')

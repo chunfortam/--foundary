@@ -203,13 +203,13 @@ def crossing_html():
     s += P('A crowd, a strange heavy mood. Today\'s body is a white-haired old man with one arm, a spear through his throat holding him in the air: the <b>Hermit of Mount Crag 山阳道人</b>. His face is calm, as if he had long expected this. HO1: SAN 1/1D3 if he mattered. From the crowd: Ashu went up Mount Crag to repay the pupil\'s sword-cut and took the seventy-year-old hermit, "and gave him a cut back — the hermit\'s famous Stillwater is three feet long, and Ashu\'s horse-cutting sabre took him in half". And: Ashu will behead the Song officials who refuse to submit, Niu among them, in a few days, "lucky young Commander Fan surrendered so fast".')
     s += H('15 January, noon: the rescue of Niu', '一月十五日 · 劫法场')
     s += P('Niu is brought from the gaol: ' + ROLL('1D4+2') + ' horsemen, ' + ROLL('1D4+4') + ' foot soldiers, three cage carts with draught horses. Secretly roll ' + ROLL('1D3') + ' for which cart holds Niu. <b>Show the players the rules card "The rescue".</b>')
+    s += GM('<b>Players’ plan:</b> ambush the carts as they round the corner shown on S2 (invented placement), then bring the painted gate-tower down behind the last cart. The GM rules on how the party brings it down. The book’s reinforcements arrive after five rounds (pp. 28–29); by the GM’s table ruling, the reinforcements do not arrive with the tower blocking the road. Keep their marker hidden in S1.')
     s += UL([
-      'All friendly NPCs except Fang are commanded by the players and rolled by the GM. Players act, then soldiers; no DEX order. Soldiers attack whoever approaches the carts first. <b>After five rounds reinforcements arrive</b>; getting away with Niu is the win.',
-      '<b>Stopping the road</b>: topple a painted gate-tower at the right moment, or kill the cart horses.',
+      'All friendly NPCs except Fang are commanded by the players and rolled by the GM. Players act, then soldiers; no DEX order. Soldiers attack whoever approaches the carts first. Getting away with Niu is the win.',
       '<b>From the galleries</b>: anyone up high can attack any target with any ranged skill; a failure may hit a friend or a bystander.',
       '<b>Closing with horsemen or horses</b>: combined ' + ROLL('DEX or Dodge + fighting skill') + '; fail and a hoof does 2+1D3.',
       '<b>The carts</b>: one round to reach, one round of ' + ROLL('STR or Locksmith') + ' to open. Three shackled prisoners in each beg to be taken; one PC/NPC carries one prisoner; Niu tells you to take the others first, but is too wasted to resist being carried.',
-      '<b>Leaving</b>: after five rounds the Mongols pour in. Horses, or into the lanes. Ranged PCs leave freely; melee PCs ' + ROLL('DEX') + ', fail and a wanderer covers them and dies doing it. Mounted: bonus die; carrying a prisoner: penalty die.',
+      '<b>Leaving</b>: on horseback or into the lanes. Ranged PCs leave freely; melee PCs ' + ROLL('DEX') + ', fail and a wanderer covers them and dies doing it. Mounted: bonus die; carrying a prisoner: penalty die.',
     ])
     s += GM('Foot: HP 11, DEX 40, Blade 40, Dodge 40. Horse: HP 12, DEX 50, Blade 45, Dodge 40, armour 2.')
     s += P('<b>Niu rescued</b>: he tells all he knows and has Fang give the bow to the party ("I saw a young hero shoot like a god just now"); then he stays at the Wineshop and takes no further part. He knows Magistrate Fan meant to "invite a god into the Han to stop the Mongols", not what it was: "he said he would take it to his grave". Before that Magistrate Fan filled the death-cells with people whose crimes did not deserve it; a physician named Yue was nearly taken. The <b>God-Arm Bow 神臂弓</b>: 1D8+2, 400 paces; from the bank it reaches the middle of the river — the only bow in the scenario that does.')
@@ -399,13 +399,13 @@ def npcs_html():
 # ---------------------------------------------------------------- PLAYER: RULES CARDS & HANDOUTS
 def rules_cards_html():
     s = H('Set-piece rules', '规则卡', 1)
-    s += P('The book shows these two cards to the players before the scene.')
+    s += P('Show each card to the players before its scene.')
     s += H('The rescue of General Niu (15 January, noon)', '劫法场')
     s += CARD(UL([
       'You command every friendly wanderer except Nameless Fang; the GM rolls for them.',
       'Your side acts, then the soldiers. No DEX order. Soldiers go for whoever is nearest the carts.',
-      '<b>Five rounds</b>, then Mongol reinforcements arrive. Leave with Niu = win.',
-      'Stop the road: topple a painted gate-tower, or kill the cart horses.',
+      '<b>The plan:</b> ambush the carts around the corner and bring the painted gate-tower down behind them.',
+      '<b>GM’s table ruling:</b> with the tower blocking the road, no reinforcements arrive. Leave with Niu = win.',
       'Anyone up in a gallery can shoot at any target with any ranged skill; a miss may hit a friend or a bystander.',
       'Closing with a horseman or a cart horse: DEX (or Dodge) and your fighting skill together; fail and a hoof does 2+1D3.',
       'One round to reach a cart; one round and STR or Locksmith to open it. Three shackled prisoners per cart; one person carries one prisoner. Only Fang knows Niu\'s face.',
