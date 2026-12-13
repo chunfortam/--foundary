@@ -22,10 +22,26 @@ for before in old['scenes']:
         for field in ('description', 'background'):
             before[field] = after[field]
         before['levels'][0]['background'] = after['levels'][0]['background']
+        assert not before['tiles']
+        before['tiles'] = after['tiles']
         after_tokens = {token['_id']: token for token in after['tokens']}
+        assert {token['_id'] for token in before['tokens']} == set(after_tokens)
         for token in before['tokens']:
-            fields = ('x', 'y', 'width', 'height', 'hidden') if 'Painted gate-tower' in token['name'] else ('x', 'y')
+            if 'General Niu' in token['name']:
+                fields = ('x', 'y', 'width', 'height', 'hidden')
+            elif 'Prisoner 2.2' in token['name']:
+                fields = ('x', 'y')
+            else:
+                continue
             token.update({field: after_tokens[token['_id']][field] for field in fields})
+        before_tokens = {t['_id']: t for t in before['tokens']}
+        before['tokens'] = [before_tokens[t['_id']] for t in after['tokens']]
+new_journals = {j['_id']: j for j in new['journal']}
+for journal in old['journal']:
+    for page in journal['pages']:
+        if page['name'] in ('街口 Street Crossing', 'Planning the rescue'):
+            current = next(p for p in new_journals[journal['_id']]['pages'] if p['_id'] == page['_id'])
+            page['text']['content'] = current['text']['content']
 for key, before in old.items():
     if isinstance(before, list):
         by_id = {doc['_id']: doc for doc in new[key]}
@@ -38,7 +54,7 @@ for key, before in old.items():
 before_module = json.loads(subprocess.check_output(['git', 'show', f'{ref}:module.json'], cwd=root))
 after_module = json.loads((root / 'module.json').read_text())
 assert tuple(map(int, after_module['version'].split('.'))) > tuple(map(int, before_module['version'].split('.')))
-print('PASS: Existing document IDs are stable; only the S1 battle map, staging and notes changed, and the module version increased.')
+print('PASS: Existing document IDs are stable and the module version increased.')
 
 (du,) = [a for a in new['actors'] if a['name'] == '杜观山 Du Hillwatch']
 assert du['prototypeToken']['name'] == du['name']
@@ -56,7 +72,7 @@ digest = hashlib.sha256(b'scene:crossing:niu-rescue').digest()
 assert scene['_id'] == ''.join(alphabet[b % len(alphabet)] for b in digest[:16])
 assert (scene['width'], scene['height'], scene['grid']['size']) == (1536, 1024, 64)
 assert scene['grid']['type'] == 1
-assert scene['background']['src'].endswith('/street_niu_corner.webp')
+assert scene['background']['src'].endswith('/street_niu_approach.webp')
 assert scene['levels'][0]['background'] == scene['background']
 with Image.open(root / scene['background']['src'].split('/', 2)[2]) as art:
     assert art.size == (scene['width'], scene['height'])
@@ -71,6 +87,8 @@ assert 'reinforcements arrive after five rounds (pp. 28–29)' in page['text']['
 assert 'the reinforcements do not arrive with the tower blocking the road' in page['text']['content']
 assert 'with the tower blocking the road, no reinforcements arrive' in scene['description']
 assert 'Keep their group marker hidden' in scene['description']
+assert 'visible in the middle cart (cart 2)' in scene['description'] and '1D3 as in the book (p. 28)' in scene['description']
+assert 'secret 1D3 roll' in page['text']['content'] and 'starts visible in the middle cart' in page['text']['content']
 assert 'corner placement, galleries' in scene['description'] and 'invented staging' in scene['description']
 rules = next(j for j in new['journal'] if j['name'] == '规则卡与文书 · Rules cards & handouts')
 card = next(p for p in rules['pages'] if p['name'] == '规则卡 Set-piece rules')['text']['content']
@@ -86,6 +104,17 @@ assert len(set(all_ids)) == len(all_ids)
 grid = scene['grid']['size']
 width, height = scene['width'], scene['height']
 left, top = [math.ceil(s * scene['padding'] / grid) * grid for s in (width, height)]
+tiles = {t['flags']['gongruo-session0']['niuTower']: t for t in scene['tiles']}
+assert len(scene['tiles']) == 2 and set(tiles) == {'standing', 'fallen'}
+for state, tile in tiles.items():
+    assert tile['hidden'] == (state == 'fallen') and tile['locked']
+    assert tile['texture']['anchorX'] == tile['texture']['anchorY'] == 0
+    assert (tile['x'] - left, tile['y'] - top, tile['width'], tile['height']) == (282, 63, 378, 335)
+    assert tile['texture']['src'].endswith(f'/street_niu_tower_{state}.webp')
+    with Image.open(root / tile['texture']['src'].split('/', 2)[2]) as overlay:
+        assert overlay.size == (tile['width'], tile['height'])
+        assert overlay.getchannel('A').getextrema() == (0, 255)
+print('PASS: Standing and fallen tower tiles align on the approach; only the standing tile starts visible.')
 for token in tokens:
     assert token['actorId'] in actors and (root / token['texture']['src'].split('/', 2)[2]).is_file()
     assert left <= token['x'] <= left + width - token['width'] * grid, token['name']
@@ -101,15 +130,20 @@ def within(token, x0, y0, x1, y1):
     return x0 <= x <= x1 - token['width'] * grid and y0 <= y <= y1 - token['height'] * grid
 
 
+(niu,) = named('General Niu')
+(spare,) = named('Prisoner 2.2')
+assert not niu['hidden'] and spare['hidden'] and within(spare, 300, 770, 600, 900)
 for i in range(1, 4):
     (cart,) = named(f'Cage cart {i}')
     (horse,) = named(f'Draught horse {i}')
     assert not cart['hidden'] and not horse['hidden'] and horse['x'] > cart['x']
     assert within(cart, 580, 420, 1536, 695) and within(horse, 580, 420, 1536, 695)
-    prisoners = named(f'Prisoner {i}.')
+    prisoners = [p for p in named(f'Prisoner {i}.') if p != spare]
+    assert all(p['hidden'] for p in prisoners)
+    if i == 2:
+        prisoners.append(niu)
     assert len(prisoners) == 3
     for p in prisoners:
-        assert p['hidden']
         assert cart['x'] <= p['x'] <= cart['x'] + (cart['width'] - p['width']) * grid
         assert cart['y'] <= p['y'] <= cart['y'] + (cart['height'] - p['height']) * grid
 assert len(named('Cage cart')) == len(named('Draught horse')) == 3
@@ -127,7 +161,7 @@ for part, minimum, maximum, dex, hp, blade, armor in (
     skills = {i['name']: i['system']['adjustments']['personal'] for i in actor['items'] if i['type'] == 'skill'}
     assert dex // 2 + skills['Dodge'] == 40 and 20 + skills['Fighting (Sword)'] == blade
 
-for part in ('General Niu', 'Nameless Fang', 'Du Hillwatch', 'Winding Stream', 'Tower Jiang',
+for part in ('Nameless Fang', 'Du Hillwatch', 'Winding Stream', 'Tower Jiang',
              'Loft Jiang', 'Ling Xuchun', 'Song Zeyi', 'reinforcements (group marker)', 'God-Arm Bow'):
     (token,) = named(part)
     assert token['hidden'], token['name']
@@ -149,3 +183,4 @@ for name, position in (('Lu Bluecliff', (340, 400, 575, 525)),
     assert within(pc, *position), name
 assert not named('Hermit') and not named('Sentry')
 print('PASS: The carts and escort fit past the bend, the party covers the corner and galleries, and reinforcements stay hidden beyond the wreckage.')
+print('PASS: Niu is visible in a prisoner space in cart 2; each cart has only three prisoners.')
