@@ -424,7 +424,8 @@ const npcGame = {
 Object.assign(globalThis, {
   game: npcGame, ui, canvas: {scene: npcScene, grid: {
     size: 64, distance: 1.5, units: 'm',
-    measurePath([a, b]) { return {distance: 1.5 * Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y)) / 64}; },
+    getOffset({x, y}) { return {i: Math.floor(y / 64), j: Math.floor(x / 64)}; },
+    measurePath([a, b]) { return {distance: 1.5 * Math.hypot(b.x - a.x, b.y - a.y) / 64}; },
   }},
   CONFIG: {specialStatusEffects: {DEFEATED: 'dead'}},
   Hooks: {on(event, fn) { npcHooks.set(event, fn); }, once(event, fn) { npcHooks.set(event, fn); }},
@@ -586,3 +587,16 @@ assert.ok(fang.combatant.isDefeated);
 assert.deepEqual([...fang.actor.statuses], ['criticalWounds', 'unconscious', 'dying']);
 assert.equal(dice.length, 0);
 console.log('PASS: A rejected whisper leaves HP untouched; nonfatal zero-HP hits preserve CoC7 unconscious and dying conditions.');
+const archer = combatToken('Escort horseman 1', 0);
+const diagonal = combatToken('Lu Bluecliff', 64, {y: 64});
+npcScene.tokens = [archer, diagonal];
+dice.push(90);
+await runRound();
+assert.match(messages[8].content, /Sabre: 90/);
+archer.width = 2;
+diagonal.x = 128;
+dice.push(90);
+await runRound();
+assert.match(messages[9].content, /Sabre: 90/);
+assert.equal(dice.length, 0);
+console.log('PASS: Exact diagonal measurement keeps adjacent token footprints in melee reach, including a two-square token.');

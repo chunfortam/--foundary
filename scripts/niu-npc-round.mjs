@@ -48,6 +48,21 @@ function closestEnemy(scene, attacker) {
   return closest;
 }
 
+function inMeleeReach(attacker, target) {
+  const grid = canvas.grid;
+  const occupied = token => ({
+    first: grid.getOffset({x: token.x, y: token.y}),
+    last: grid.getOffset({
+      x: token.x + token.width * grid.size - 0.001,
+      y: token.y + token.height * grid.size - 0.001,
+    }),
+  });
+  const a = occupied(attacker);
+  const b = occupied(target);
+  const gap = axis => Math.max(0, a.first[axis] - b.last[axis], b.first[axis] - a.last[axis]);
+  return Math.max(gap("i"), gap("j")) <= 1;
+}
+
 function damageFormula(actor, weapon) {
   const {properties, range} = weapon.item.system;
   const base = range.normal.damage;
@@ -71,10 +86,10 @@ function bestMelee(actor, all) {
   )[0];
 }
 
-async function chooseWeapon(actor, distance) {
+async function chooseWeapon(actor, distance, adjacent) {
   const all = weapons(actor);
   const melee = bestMelee(actor, all);
-  if (distance > canvas.grid.distance || !melee) {
+  if (!adjacent || !melee) {
     for (const weapon of all.filter(w => w.ranged).sort((a, b) => Number(b.bow) - Number(a.bow))) {
       const range = weapon.item.system;
       const base = range.baseRange ? await range.baseRange() : Number(range.range.normal.value);
@@ -84,7 +99,7 @@ async function chooseWeapon(actor, distance) {
       if (extreme > 0 && yards <= extreme) return {...weapon, difficulty: yards <= base ? 1 : yards <= long ? 2 : 3};
     }
   }
-  if (melee && distance <= canvas.grid.distance) return {...melee, difficulty: 1};
+  if (melee && adjacent) return {...melee, difficulty: 1};
 }
 
 async function attackRoll(chance, rolls) {
@@ -132,7 +147,7 @@ async function resolveAttack(scene, attacker) {
   const enemy = closestEnemy(scene, attacker);
   if (!enemy) return;
   const {token: target, distance} = enemy;
-  const weapon = await chooseWeapon(attacker.actor, distance);
+  const weapon = await chooseWeapon(attacker.actor, distance, inMeleeReach(attacker, target));
   if (!eligibleScene(scene)) return;
   const whisper = ChatMessage.getWhisperRecipients("GM").map(user => user.id);
   if (!whisper.length) throw new Error("No GM recipients for S1 NPC turn");
