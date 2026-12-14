@@ -256,7 +256,7 @@ npc('autumn', '秋筠 Autumn', dict(str=60, con=65, siz=60, dex=70, app=70, int=
     '<p>千面江洋大盗，被范天顺献祭，成为不死仆从。窃走凌家绣花针，给凌代秋施绿腐。</p>', '<p>The outlaw of a thousand faces, sacrificed by Magistrate Fan and now Undying. Stole the Ling needles and cast Green Rot on Ling Daiqiu.</p>', disposition=0, link=True)
 npc('chen', '陈寻忠 Chen Xunzhong', dict(str=65, con=60, siz=70, dex=60, app=50, int=55, pow=50, edu=40), [('i.skill.fighting-brawl', 50), ('i.skill.dodge', 45), ('i.skill.fast-talk', 60)], [FIST()], '陈', (60, 100, 90, 255),
     '<p>刘卿堂的执旗手，已成不死仆从，在分茶帮工。给刘卿堂下毒，诱他去寺庙。</p>', '<p>Liu\'s standard-bearer, now Undying, working at the restaurant. Poisons Liu\'s noodles and lures him to the Temple.</p>', disposition=-1, link=True)
-npc('monk', '怀德和尚 Huaide, the Pagoda Arhat', dict(str=80, con=80, siz=85, dex=50, app=40, int=50, pow=65, edu=50), [('i.skill.fighting-brawl', 50), ('i.skill.dodge', 50)], [FIST()], '僧', (160, 120, 40, 255),
+npc('monk', '怀德和尚 Huaide, the Pagoda Arhat', dict(str=80, con=80, siz=85, dex=50, app=40, int=50, pow=65, edu=50), [('i.skill.fighting-brawl', 50), ('i.skill.dodge', 70)], [FIST()], '僧', (160, 120, 40, 255),
     '<p>金钟罩铁布衫，好酒。拼酒三胜得金袈裟（护甲2，免疫火焰）。</p>', '<p>Iron Shirt and Golden Bell; a drinker. Three CON wins in a row earn his golden kasaya (armour 2, fire-immune).</p>', armor=3, disposition=1, link=True)
 npc('yuying', '范玉莹 Fan Yuying', dict(str=40, con=50, siz=55, dex=55, app=75, int=65, pow=65, edu=60), [('i.skill.dodge', 40), ('i.skill.stealth', 50)], [], '莹', (150, 150, 170, 255),
     '<p>范天顺之女，被阿术留在身边。替调查员挡一刀，暗中递给HO2匕首。</p>', '<p>Magistrate Fan\'s daughter, kept by Ashu. Takes one blow for the party and slips HO2 a dagger.</p>', disposition=1, link=True)
@@ -1064,7 +1064,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.51', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.52', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

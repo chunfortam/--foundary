@@ -773,6 +773,7 @@ console.log('PASS: Toghan stays silent on Next Turn, and wanderers pick the next
 
 const huaide = combatToken('Huaide, the Pagoda Arhat', 192);
 assert.equal(huaide.actor.items.find(item => item.name === 'Fighting (Brawl)').system.value, 50);
+assert.equal(huaide.actor.items.find(item => item.name === 'Dodge').system.value, 70);
 const huaideHp = huaide.actor.system.attribs.hp.value;
 copy.tokens = new Map([foot, huaide].map(token => [token.id, token]));
 const armourTurns = [foot, huaide].map(token => ({id: token.id, tokenId: token.id, sceneId: copy.id}));
@@ -784,4 +785,4 @@ await advance(9, 1);
 assert.equal(dice.length, 0);
 assert.match(messages.at(-1).content, /Escort foot soldier 1 → Huaide.*armour absorbed 3; 4 damage/);
 assert.equal(huaide.actor.system.attribs.hp.value, huaideHp - 4);
-console.log('PASS: Huaide has Brawl 50 and absorbs 3 damage with armour.');
+console.log('PASS: Huaide has Dodge 70 and Brawl 50 and absorbs 3 damage with armour.');
