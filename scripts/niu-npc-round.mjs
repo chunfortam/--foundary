@@ -249,9 +249,9 @@ export async function onCombatTurn(combat, changed, options) {
   const advanced = next !== -1 ? round === previous.round && turn === next
     : round === previous.round + 1 && turn === Math.max(0, first);
   if (!advanced) return;
-  if (sceneId(combat, combatant) !== S1) return;
-  const scene = game.scenes.get(S1);
-  if (!scene) return;
+  const id = sceneId(combat, combatant);
+  const scene = id && game.scenes.get(id);
+  if (!scene || (id !== S1 && !combatSides(scene))) return;
   const outgoingRound = previous.round;
   const key = `${outgoingRound}.${combatant.id}`;
   const job = (inFlight.get(scene.id) ?? Promise.resolve()).catch(() => {}).then(async () => {

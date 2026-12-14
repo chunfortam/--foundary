@@ -731,3 +731,23 @@ assert.match(messages.at(-1).content, /Escort foot soldier 1 → Lu Bluecliff.*9
 assert.ok(flags.resolvedNiuTurns[6][foot.id]);
 assert.equal(dice.length, 0);
 console.log('PASS: S1 tracker resolves while viewed but inactive and off-canvas; named skips whisper only to the Keeper and failed whispers can retry.');
+
+const copiedPC = {...pc, name: 'Lu Bluecliff on the copy'};
+const copy = {...trackerScene, id: 'copied-s1', tokens: new Map([foot, copiedPC].map(token => [token.id, token]))};
+const unrelatedScene = {...copy, id: 'unrelated', flags: {}};
+npcGame.scenes.get = id => [trackerScene, copy, unrelatedScene].find(scene => scene.id === id);
+combat.scene = copy;
+diagnosticTurns.at(-1).sceneId = copy.id;
+combat.turn = diagnosticTurns.length - 1;
+dice.push(90);
+await advance(8, 0);
+assert.equal(messages.at(-1).speaker.scene, copy.id);
+assert.match(messages.at(-1).content, /Escort foot soldier 1 → Lu Bluecliff on the copy.*90.*Miss/);
+assert.ok(flags.resolvedNiuTurns[7][foot.id]);
+const copyMessageCount = messages.length;
+diagnosticTurns.at(-1).sceneId = unrelatedScene.id;
+combat.turn = diagnosticTurns.length - 1;
+await advance(9, 0);
+assert.equal(messages.length, copyMessageCount);
+assert.equal(flags.resolvedNiuTurns[8], undefined);
+console.log('PASS: A copied S1 with the combat side flag resolves from its own tokens; an unrelated scene stays silent.');
