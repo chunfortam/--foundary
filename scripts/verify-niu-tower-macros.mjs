@@ -515,12 +515,13 @@ fighter.actor.items = fighter.actor.items.filter(item => item.type !== 'weapon')
 fighter.actor.items.get = id => fighter.actor.items.find(i => i.id === id);
 const du = combatToken('Du Hillwatch', 0);
 du.actor.items.find(item => item.name === 'Dodge').system.value = 70;
-const togg = combatToken('General Toghan', 128, {disposition: 1});
-togg.actor.hasPlayerOwner = true;
+const togg = combatToken('General Toghan', 0, {disposition: 1});
+const owned = combatToken('Marshal Ashu', 128, {disposition: 1});
+owned.actor.hasPlayerOwner = true;
 const foe = combatToken('Escort foot soldier 2', -64, {disposition: 1});
 foe.actor.items.find(item => item.name === 'Dodge').system.value = 35;
 const nearbyPc = combatToken('Shen Pearl', 0);
-npcScene.tokens = [du, fighter, togg, foe, nearbyPc];
+npcScene.tokens = [du, fighter, togg, foe, nearbyPc, owned];
 dice.push(50, 15, 8, 30, 20);
 await runRound();
 assert.equal(dice.length, 0);
@@ -612,10 +613,10 @@ foot.x = 0;
 console.log('PASS: Next Turn resolves the outgoing NPC once from its new position, including the last turn at round rollover.');
 console.log('PASS: Combat start, PC turns, rewind, jumps, reset, disabled automation, dead turns, and non-active GMs do not resolve an attack.');
 npcGame.combat = null;
-const general = combatToken('General Toghan', 0, {name: '<Toghan> & allies'});
+const general = combatToken('Marshal Ashu', 0, {name: '<Ashu> & allies'});
 npcScene.tokens = [general, pc];
 await runRound();
-assert.match(messages[6].content, /&lt;Toghan&gt; &amp; allies closes in on Lu Bluecliff — no attack/);
+assert.match(messages[6].content, /&lt;Ashu&gt; &amp; allies closes in on Lu Bluecliff — no attack/);
 assert.equal(pc.actor.system.attribs.hp.value, 12);
 console.log('PASS: Out-of-reach melee posts an escaped GM-only notice with no dice or damage.');
 fang.actor.system.attribs.hp.value = 3;
@@ -697,7 +698,7 @@ await advance(5, 3);
 assert.match(messages.at(-1).content, /Winding Stream — no attack \(actor has no S1 combat side\)/);
 npcScene.tokens = [general, yue, niu, prisoner];
 await advance(5, 4);
-assert.match(messages.at(-1).content, /Toghan.*no eligible opponent/);
+assert.match(messages.at(-1).content, /Ashu.*no eligible opponent/);
 await advance(5, 5);
 await advance(5, 6);
 await advance(5, 7);
@@ -751,3 +752,36 @@ await advance(9, 0);
 assert.equal(messages.length, copyMessageCount);
 assert.equal(flags.resolvedNiuTurns[8], undefined);
 console.log('PASS: A copied S1 with the combat side flag resolves from its own tokens; an unrelated scene stays silent.');
+
+copy.flags = {'gongruo-session0': {niuCombatSides: {
+  ...npcScene.flags['gongruo-session0'].niuCombatSides, [togg.actorId]: 'mongol',
+}}};
+copy.tokens = new Map([togg, du, foe].map(token => [token.id, token]));
+const manualTurns = [togg, du, foe].map(token => ({id: token.id, tokenId: token.id, sceneId: copy.id}));
+Object.assign(combat, {
+  turn: 0, turns: manualTurns, combatants: new Map(manualTurns.map(c => [c.id, c])),
+});
+await advance(9, 1);
+assert.equal(messages.length, copyMessageCount);
+assert.equal(flags.resolvedNiuTurns[9], undefined);
+dice.push(90, 90);
+await advance(9, 2);
+assert.equal(dice.length, 0);
+assert.match(messages.at(-1).content, /Du Hillwatch → Escort foot soldier 2.*90.*Miss/);
+assert.equal(messages.length, copyMessageCount + 1);
+console.log('PASS: Toghan stays silent on Next Turn, and wanderers pick the next-nearest enemy even with the old side mapping.');
+
+const huaide = combatToken('Huaide, the Pagoda Arhat', 192);
+assert.equal(huaide.actor.items.find(item => item.name === 'Fighting (Brawl)').system.value, 50);
+const huaideHp = huaide.actor.system.attribs.hp.value;
+copy.tokens = new Map([foot, huaide].map(token => [token.id, token]));
+const armourTurns = [foot, huaide].map(token => ({id: token.id, tokenId: token.id, sceneId: copy.id}));
+Object.assign(combat, {
+  turn: 0, turns: armourTurns, combatants: new Map(armourTurns.map(c => [c.id, c])),
+});
+dice.push(30, 7);
+await advance(9, 1);
+assert.equal(dice.length, 0);
+assert.match(messages.at(-1).content, /Escort foot soldier 1 → Huaide.*armour absorbed 3; 4 damage/);
+assert.equal(huaide.actor.system.attribs.hp.value, huaideHp - 4);
+console.log('PASS: Huaide has Brawl 50 and absorbs 3 damage with armour.');

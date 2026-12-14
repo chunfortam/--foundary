@@ -24,6 +24,10 @@ LOCAL_MUSIC = 'assets/music/local/wu_wang_yi.ogg'
 TOGHAN_ID = '3LEbrX7jwD9sqwo2'
 actors = {a['_id']: a for a in new['actors']}
 for actor in old['actors']:
+    if actor['_id'] == 'xc7QcTurfhRYV5zh':
+        actor['system']['attribs']['armor'] = {'value': 3}
+        brawl = next(item for item in actor['items'] if item['type'] == 'skill' and item['name'] == 'Fighting (Brawl)')
+        brawl['system']['adjustments']['personal'] = 50 - brawl['system']['adjustments']['base']
     if actor['name'] in ('押送步兵 Escort foot soldier', '押送骑兵 Escort horseman'):
         system = actor['system']
         system['characteristics']['dex']['value'] = 45
@@ -48,6 +52,9 @@ for actor in new['actors']:
 winding = actors['cz33T31uYlNeFKCN']
 assert sum(next(i['system']['adjustments'] for i in winding['items'] if i['name'] == 'Dodge').values()) == 65
 print(f'PASS: CoC7 computes numeric adjustments for all {checked_skills} skills across {len(actors)} actors; kit totals are preserved.')
+huaide = actors['xc7QcTurfhRYV5zh']
+assert huaide['system']['attribs']['armor']['value'] == 3
+assert sum(next(i['system']['adjustments'] for i in huaide['items'] if i['name'] == 'Fighting (Brawl)').values()) == 50
 new_scenes = {scene['_id']: scene for scene in new['scenes']}
 for before in old['scenes']:
     if before['name'].startswith('S1 · '):
@@ -73,6 +80,13 @@ for journal in old['journal']:
         if page['name'] in ('街口 Street Crossing', 'Planning the rescue'):
             current = next(p for p in new_journals[journal['_id']]['pages'] if p['_id'] == page['_id'])
             page['text']['content'] = current['text']['content']
+        elif page['name'] == '前街 Front Street':
+            page['text']['content'] = page['text']['content'].replace(
+                " the monk: use Du's numbers plus armour 2 and the kasaya.",
+                ' the monk (Keeper ruling): HP 16, Brawl 50, Dodge 50, armour 3. The golden kasaya prize still grants armour 2 and fire immunity.')
+        elif page['name'] == '人物 Campaign NPCs':
+            page['text']['content'] = page['text']['content'].replace(
+                'as Du; armour 2; Iron Shirt', 'HP 16, Brawl 50, Dodge 50, armour 3 (Keeper ruling)')
         elif page['name'] == '规则卡 Set-piece rules':
             page['text']['content'] = page['text']['content'].replace(
                 'with the tower blocking the road, no reinforcements arrive.',
@@ -150,7 +164,8 @@ assert flags == {'journal': journal['_id'], 'page': page['_id'], 'heading': '15 
                  'niuCombatSides': flags['niuCombatSides']}
 combat_sides = {actors[actor_id]['name']: side for actor_id, side in flags['niuCombatSides'].items()}
 assert len(combat_sides) == 17
-assert sum(side == 'mongol' for side in combat_sides.values()) == 6
+assert sum(side == 'mongol' for side in combat_sides.values()) == 5
+assert [name for name, side in combat_sides.items() if side == 'noncombatant'] == ['兀良哈·脱欢 General Toghan']
 assert not any(name in combat_sides for name in ('牛富 General Niu', '越南柯 Doctor Yue, the Hollow Physician'))
 assert flags['heading'] in page['text']['content']
 assert 'reinforcements arrive after five rounds (pp. 28–29)' in page['text']['content']
