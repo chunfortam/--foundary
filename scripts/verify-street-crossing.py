@@ -13,6 +13,7 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
 from print_sheets import db_build, skill_value
+from street_release_delta import with_numeric_skill_bases
 
 ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root, text=True)
@@ -29,6 +30,24 @@ for actor in old['actors']:
         system['attribs'].update(hp={'value': 12, 'max': 12, 'auto': False}, armor={'value': 2})
         dodge = next(s for s in actor['items'] if s['type'] == 'skill' and s['name'] == 'Dodge')
         dodge['system']['adjustments']['personal'] = 40 - 45 // 2
+expected_skills = {
+    (actor['_id'], item['_id']): skill_value(item, {k: v['value'] for k, v in actor['system']['characteristics'].items()})
+    for actor in old['actors'] for item in actor['items'] if item['type'] == 'skill'
+}
+old['actors'] = [with_numeric_skill_bases(actor) for actor in old['actors']]
+checked_skills = 0
+for actor in new['actors']:
+    for item in actor['items']:
+        if item['type'] != 'skill':
+            continue
+        adjustments = item['system']['adjustments']
+        assert all(type(value) is int for value in adjustments.values()), (actor['name'], item['name'], adjustments)
+        if (actor['_id'], item['_id']) in expected_skills:
+            assert sum(adjustments.values()) == expected_skills[actor['_id'], item['_id']], (actor['name'], item['name'])
+        checked_skills += 1
+winding = actors['cz33T31uYlNeFKCN']
+assert sum(next(i['system']['adjustments'] for i in winding['items'] if i['name'] == 'Dodge').values()) == 65
+print(f'PASS: CoC7 computes numeric adjustments for all {checked_skills} skills across {len(actors)} actors; kit totals are preserved.')
 new_scenes = {scene['_id']: scene for scene in new['scenes']}
 for before in old['scenes']:
     if before['name'].startswith('S1 · '):
