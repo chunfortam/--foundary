@@ -4,7 +4,7 @@ const RESOLVED = "resolvedNiuTurns";
 const S1 = "V1ABzvNY8FCgL3hr";
 const noncombatants = new Set([
   "2ScGZAIJUmuOMp3l", "3IbyPoTCGAi5gArl", "DPJq4dbh5kktCS1E", "c7Nh4cbqiNExUczM",
-  "1RHj1PNJ9tVcrXan", "MMi6ad4XKtIdViV2", "eXb1P7Qk0n3GTFI0", "ZzLgezde8gmEsNv2",
+  "1RHj1PNJ9tVcrXan", "MMi6ad4XKtIdViV2", "eXb1P7Qk0n3GTFI0", "ZzLgezde8gmEsNv2", "3LEbrX7jwD9sqwo2",
 ]);
 const inFlight = new Map();
 const levels = ["failure", "regular", "hard", "extreme", "critical"];
@@ -15,7 +15,7 @@ const hp = token => Number(token.actor?.system.attribs?.hp?.value);
 const cocid = item => item?.flags?.CoC7?.cocidFlag?.id ?? "";
 const isInvestigator = token => token.actor?.type === "character" || token.actor?.hasPlayerOwner;
 const combatSides = scene => scene.flags?.[MOD]?.niuCombatSides;
-const side = (scene, token) => combatSides(scene)?.[token.actorId];
+const side = (scene, token) => noncombatants.has(token.actorId) ? "noncombatant" : combatSides(scene)?.[token.actorId];
 const eligibleScene = scene => Boolean(scene?.flags?.[MOD]?.niuCombatSides)
   && canvas.scene?.id === scene.id && game.scenes.active?.id === scene.id;
 const alive = (token, combatant) => hp(token) > 0 && !combatant?.isDefeated
@@ -146,7 +146,7 @@ async function keeperMessage(scene, attacker, content, rolls) {
 }
 
 async function resolveAttack(scene, attacker, combat) {
-  if (attacker?.actor?.type !== "npc" || isInvestigator(attacker) || noncombatants.has(attacker.actorId)
+  if (attacker?.actor?.type !== "npc" || isInvestigator(attacker)
     || side(scene, attacker) === "noncombatant") return false;
   const sceneCombatants = combat && new Map([...combat.combatants.values()]
     .filter(c => sceneId(combat, c) === scene.id).map(c => [c.tokenId, c]));

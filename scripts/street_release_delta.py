@@ -29,6 +29,11 @@ REVIEWED_NPC_DIAGNOSTIC_PAIRS = {
     'n6hVi1oDQh4No8h9': 'a1f6d6286bebcb44d0de4843af3b232124b1df050807eee2b88cea9ca39bcbb0',
     'V1ABzvNY8FCgL3hr': '5ee554fff957da469589a6d2a30630079b28c8021e65f9c4a909d91dee8d4ae0',
 }
+REVIEWED_S1_RULING_PAIRS = {
+    'n6hVi1oDQh4No8h9': 'ede67b3047b053f5b98d8908c61a68fe187255c42b26b2a4ebfc159a4d2c905a',
+    'V1ABzvNY8FCgL3hr': '14acfab3d8a477c45cd1b3a2927f0cd027926e933ce041b08999aa3b0f76bf36',
+    'xc7QcTurfhRYV5zh': '54c7b8d46a4798eb82f5902f74cfa430b99bd8398ec27d4f038c93559cd5b46f',
+}
 
 
 def with_numeric_skill_bases(actor):
@@ -49,11 +54,11 @@ def with_numeric_skill_bases(actor):
 def unchanged_or_reviewed(before, after):
     if before == after:
         return True
-    if 'items' in before and 'characteristics' in before.get('system', {}):
-        return with_numeric_skill_bases(before) == after
+    if 'items' in before and 'characteristics' in before.get('system', {}) and with_numeric_skill_bases(before) == after:
+        return True
     expected = (REVIEWED_PAIRS.get(before['_id']), REVIEWED_PAUSE_PAIRS.get(before['_id']),
                 REVIEWED_NPC_COMBAT_PAIRS.get(before['_id']), REVIEWED_NEXT_TURN_PAIRS.get(before['_id']),
-                REVIEWED_NPC_DIAGNOSTIC_PAIRS.get(before['_id']))
+                REVIEWED_NPC_DIAGNOSTIC_PAIRS.get(before['_id']), REVIEWED_S1_RULING_PAIRS.get(before['_id']))
     if not any(expected):
         return False
     pair = json.dumps([before, after], sort_keys=True, separators=(',', ':'))
