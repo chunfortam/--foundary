@@ -366,7 +366,17 @@ console.log('PASS: Both S1 marches use the 0.625 squares/s world default and rea
 console.log('PASS: Token save latency counts toward frame time, and an over-budget save does not slow the route clock.');
 console.log('PASS: Time Stop freezes both marches, unpausing resumes without a jump, and reset or scene change still cancels.');
 
-const npcScene = {...scene, tokens: []};
+const npcScene = {...scene, tokens: [], grid: {
+  ...scene.grid,
+  measurePath([a, b]) {
+    return {distance: this.distance * Math.hypot(b.x - a.x, b.y - a.y) / this.size};
+  }
+}};
+const trackerScene = {
+  ...npcScene,
+  get flags() { return npcScene.flags; },
+  get tokens() { return new Map(npcScene.tokens.map(token => [token.id, token])); },
+};
 const actors = new Map(adventure.actors.map(actor => [actor._id, actor]));
 function combatToken(name, x, changes = {}) {
   const token = s1.tokens.find(t => t.name.includes(name));
@@ -374,9 +384,8 @@ function combatToken(name, x, changes = {}) {
   const items = data.items.map(item => {
     if (item.type === 'skill') {
       const base = item.system.adjustments.base;
-      const dex = data.system.characteristics.dex.value;
-      item.system.value = (typeof base === 'number' ? base : base.toLowerCase().includes('@dex') ? Math.floor(dex / 2) : Number(base))
-        + (item.system.adjustments.personal ?? 0);
+      assert.equal(typeof base, 'number', item.name);
+      item.system.value = Object.values(item.system.adjustments).reduce((total, value) => total + parseInt(value, 10), 0);
     }
     return {...item, id: item._id};
   });
@@ -415,7 +424,7 @@ const npcSettings = new Map();
 const npcGame = {
   user: {isGM: true, id: 'gm'},
   users: {activeGM: {id: 'gm'}},
-  scenes: {active: npcScene},
+  scenes: {active: npcScene, get: id => id === trackerScene.id ? trackerScene : undefined},
   settings: {
     register(_mod, key, data) { npcSettings.set(key, data.default); },
     get(_mod, key) { return npcSettings.get(key); },
@@ -524,9 +533,10 @@ const flags = {};
 const rearguard = combatToken('Escort horseman 2', -128);
 const trackerTurns = [
   {id: 'c-foot', token: foot}, {id: 'c-pc', token: pc}, {id: 'c-rearguard', token: rearguard},
-];
+].map(({id, token}) => ({id, tokenId: token.id, sceneId: npcScene.id}));
+delete trackerTurns[2].sceneId;
 const combat = {
-  active: true, round: 0, turn: null,
+  active: true, round: 0, turn: null, scene: null,
   turns: trackerTurns, combatants: new Map(trackerTurns.map(c => [c.id, c])),
   settings: {skipDefeated: false},
   get started() { return this.round > 0; },
@@ -552,9 +562,11 @@ await advance(1, 0, null);
 assert.equal(messages.length, 4);
 foot.x = 128;
 dice.push(35, 7);
+npcGame.scenes.active = next;
 await Promise.all([advance(1, 1), updateTurn(combat, {turn: 1}, {direction: 1})]);
 assert.match(messages[4].content, /Escort foot soldier 1 → Lu Bluecliff.*Sabre.*Potential damage: 7/);
 assert.equal(messages.length, 5);
+npcGame.scenes.active = npcScene;
 await runRound();
 assert.match(warnings.at(-1), /Combat Tracker/);
 await advance(1, 0, -1);
@@ -563,7 +575,13 @@ await advance(1, 2);
 assert.equal(messages.length, 5);
 npcScene.tokens = [foot, pc, rearguard];
 dice.push(4, 11);
+combat.scene = trackerScene;
+const npcCanvas = globalThis.canvas;
+globalThis.canvas = undefined;
+npcGame.scenes.active = next;
 await advance(2, 0);
+globalThis.canvas = npcCanvas;
+npcGame.scenes.active = npcScene;
 assert.match(messages[5].content, /Escort horseman 2 → Lu Bluecliff.*Bow.*extreme.*Potential damage: 11 \(8 \+ \(1D6\)\)/i);
 assert.ok(flags.resolvedNiuTurns[1]['c-rearguard']);
 assert.equal(flags.resolvedNiuTurns[2], undefined);
@@ -583,6 +601,9 @@ await advance(3, 0);
 await advance(2, 2, -1);
 rearguard.actor.system.attribs.hp.value = 0;
 await advance(3, 0);
+assert.match(messages.at(-1).content, /Escort horseman 2 — no attack \(defeated, dead, or at 0 HP\)/);
+assert.ok(flags.resolvedNiuTurns[2]['c-rearguard']);
+messages.pop();
 await advance(4, 0);
 await advance(0, null, null);
 assert.equal(dice.length, 0);
@@ -638,3 +659,95 @@ await runRound();
 assert.match(messages[11].content, /Bow: 90/);
 assert.equal(dice.length, 0);
 console.log('PASS: Escort 6 uses his bow against Xie at the real S1 start positions and across exactly one empty square.');
+
+const winding = combatToken('Winding Stream', 0, {hidden: true});
+assert.equal(winding.actor.items.find(item => item.name === 'Dodge').system.value, 65);
+const song = combatToken('Song Zeyi', 0);
+const unassigned = combatToken('Winding Stream', 0, {id: 'unassigned', actorId: 'custom-actor'});
+const candidates = [winding, song, unassigned, general, yue, niu, prisoner, pc, foot];
+const diagnosticTurns = candidates.map(token => ({id: token.id, tokenId: token.id, sceneId: npcScene.id}));
+Object.assign(combat, {
+  round: 5, turn: 0, turns: diagnosticTurns, combatants: new Map(diagnosticTurns.map(c => [c.id, c])),
+});
+npcScene.tokens = [winding, song, unassigned, general, yue, niu, prisoner, pc];
+const initialCount = messages.length;
+const errors = [];
+const logError = console.error;
+console.error = (...args) => errors.push(args);
+ui.notifications.error = message => errors.push(message);
+rejectWhisper = true;
+try {
+  await advance(5, 1);
+  assert.equal(messages.length, initialCount);
+  assert.equal(flags.resolvedNiuTurns[5], undefined);
+  assert.match(errors.at(-1), /S1 NPC turn failed/);
+  rejectWhisper = false;
+  await updateTurn(combat, {turn: 1}, {direction: 1});
+} finally {
+  rejectWhisper = false;
+  console.error = logError;
+}
+assert.match(messages.at(-1).content, /Winding Stream — no attack \(token is hidden\)/);
+assert.ok(flags.resolvedNiuTurns[5][winding.id]);
+await updateTurn(combat, {turn: 1}, {direction: 1});
+assert.equal(messages.length, initialCount + 1);
+await advance(5, 2);
+assert.match(messages.at(-1).content, /Song Zeyi — no attack \(no usable weapon\)/);
+await advance(5, 3);
+assert.match(messages.at(-1).content, /Winding Stream — no attack \(actor has no S1 combat side\)/);
+npcScene.tokens = [general, yue, niu, prisoner];
+await advance(5, 4);
+assert.match(messages.at(-1).content, /Toghan.*no eligible opponent/);
+await advance(5, 5);
+await advance(5, 6);
+await advance(5, 7);
+await advance(5, 8);
+assert.equal(messages.length, initialCount + 4);
+npcScene.tokens = [winding, foot];
+npcScene.flags = {};
+await advance(6, 0);
+assert.match(messages.at(-1).content, /Escort foot soldier 1.*re-import the adventure/);
+assert.equal(messages.length, initialCount + 5);
+assert.ok(flags.resolvedNiuTurns[5][foot.id]);
+assert.ok(messages.slice(initialCount).every(message => message.whisper.join() === 'gm'));
+npcScene.flags = scene.flags;
+npcScene.tokens = [foot, pc];
+combat.round = 6;
+combat.turn = 8;
+console.error = (...args) => errors.push(args);
+rejectWhisper = true;
+dice.push(90, 90);
+try {
+  await advance(7, 0);
+  assert.equal(flags.resolvedNiuTurns[6], undefined);
+  assert.equal(messages.length, initialCount + 5);
+  rejectWhisper = false;
+  await updateTurn(combat, {round: 7, turn: 0}, {direction: 1});
+} finally {
+  rejectWhisper = false;
+  console.error = logError;
+}
+assert.match(messages.at(-1).content, /Escort foot soldier 1 → Lu Bluecliff.*90.*Miss/);
+assert.ok(flags.resolvedNiuTurns[6][foot.id]);
+assert.equal(dice.length, 0);
+console.log('PASS: S1 tracker resolves while viewed but inactive and off-canvas; named skips whisper only to the Keeper and failed whispers can retry.');
+
+const copiedPC = {...pc, name: 'Lu Bluecliff on the copy'};
+const copy = {...trackerScene, id: 'copied-s1', tokens: new Map([foot, copiedPC].map(token => [token.id, token]))};
+const unrelatedScene = {...copy, id: 'unrelated', flags: {}};
+npcGame.scenes.get = id => [trackerScene, copy, unrelatedScene].find(scene => scene.id === id);
+combat.scene = copy;
+diagnosticTurns.at(-1).sceneId = copy.id;
+combat.turn = diagnosticTurns.length - 1;
+dice.push(90);
+await advance(8, 0);
+assert.equal(messages.at(-1).speaker.scene, copy.id);
+assert.match(messages.at(-1).content, /Escort foot soldier 1 → Lu Bluecliff on the copy.*90.*Miss/);
+assert.ok(flags.resolvedNiuTurns[7][foot.id]);
+const copyMessageCount = messages.length;
+diagnosticTurns.at(-1).sceneId = unrelatedScene.id;
+combat.turn = diagnosticTurns.length - 1;
+await advance(9, 0);
+assert.equal(messages.length, copyMessageCount);
+assert.equal(flags.resolvedNiuTurns[8], undefined);
+console.log('PASS: A copied S1 with the combat side flag resolves from its own tokens; an unrelated scene stays silent.');

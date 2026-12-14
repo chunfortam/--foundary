@@ -7,6 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
 from print_sheets import mov, skill_value
+from street_release_delta import with_numeric_skill_bases
 
 base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{base}:adventure.json'], cwd=root))
@@ -52,7 +53,7 @@ assert ling['system']['attribs']['lck']['value'] == 65
 print('PASS: Ling’s Luck is 65, as printed on book p. 53.')
 assert mov({k: v['value'] for k, v in ling['system']['characteristics'].items()}) == 8
 print('PASS: Ling’s printed MOV is 8 when STR equals SIZ.')
-assert {a['_id']: a for a in old['actors'] if a['type'] == 'character' and a['_id'] != ling['_id']} == {
+assert {a['_id']: with_numeric_skill_bases(a) for a in old['actors'] if a['type'] == 'character' and a['_id'] != ling['_id']} == {
     a['_id']: a for a in new['actors'] if a['type'] == 'character' and a['_id'] != ling['_id']}
 skills = {item['name']: item for item in ling['items'] if item['type'] == 'skill'}
 ch = {k: v['value'] for k, v in ling['system']['characteristics'].items()}

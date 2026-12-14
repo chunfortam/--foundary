@@ -46,7 +46,7 @@ def skill(cocid, total, ch, personal=True, idkey=None):
     t = copy.deepcopy(SK[cocid]); t['_id'] = rid(idkey); t.pop('_key', None); t.pop('folder', None)
     t['system']['description'] = {'value': ''}
     base = t['system'].get('base', 0); b = eval_base(base, ch)
-    t['system']['adjustments'] = {'base': base if isinstance(base, str) else b, ('personal' if personal else 'occupation'): max(0, total - b)}
+    t['system']['adjustments'] = {'base': b, ('personal' if personal else 'occupation'): max(0, total - b)}
     t['flags']['CoC7']['cocidFlag']['lang'] = 'en'
     return t
 def custom_skill(name_zh, name_en, total, spec='', props=None):
@@ -1063,7 +1063,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.49', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.50', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

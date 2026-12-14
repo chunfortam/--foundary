@@ -1,6 +1,7 @@
 """Recognize exact rescue release edits in additive district checks."""
 import hashlib
 import json
+from copy import deepcopy
 
 
 # Each digest covers both complete documents, not just their IDs or approved fields.
@@ -24,13 +25,35 @@ REVIEWED_NEXT_TURN_PAIRS = {
     'n6hVi1oDQh4No8h9': '9cff9738172ef30ff87aed0c0dfbc1915cc825190d792621ddc325eb9544bf07',  # campaign notes
     'V1ABzvNY8FCgL3hr': '9ecff0ac79799ccb3b66d2054bc64f115317c0e40f0ba1f956e8220ddbdbd4be',  # S1
 }
+REVIEWED_NPC_DIAGNOSTIC_PAIRS = {
+    'n6hVi1oDQh4No8h9': 'a1f6d6286bebcb44d0de4843af3b232124b1df050807eee2b88cea9ca39bcbb0',
+    'V1ABzvNY8FCgL3hr': '5ee554fff957da469589a6d2a30630079b28c8021e65f9c4a909d91dee8d4ae0',
+}
+
+
+def with_numeric_skill_bases(actor):
+    actor = deepcopy(actor)
+    ch = actor['system']['characteristics']
+    for item in actor['items']:
+        if item['type'] != 'skill':
+            continue
+        system = item['system']
+        base = system['adjustments']['base']
+        if base == system['base'] == '1/2*@DEX':
+            system['adjustments']['base'] = ch['dex']['value'] // 2
+        elif base == system['base'] == '@EDU':
+            system['adjustments']['base'] = ch['edu']['value']
+    return actor
 
 
 def unchanged_or_reviewed(before, after):
     if before == after:
         return True
+    if 'items' in before and 'characteristics' in before.get('system', {}):
+        return with_numeric_skill_bases(before) == after
     expected = (REVIEWED_PAIRS.get(before['_id']), REVIEWED_PAUSE_PAIRS.get(before['_id']),
-                REVIEWED_NPC_COMBAT_PAIRS.get(before['_id']), REVIEWED_NEXT_TURN_PAIRS.get(before['_id']))
+                REVIEWED_NPC_COMBAT_PAIRS.get(before['_id']), REVIEWED_NEXT_TURN_PAIRS.get(before['_id']),
+                REVIEWED_NPC_DIAGNOSTIC_PAIRS.get(before['_id']))
     if not any(expected):
         return False
     pair = json.dumps([before, after], sort_keys=True, separators=(',', ':'))
