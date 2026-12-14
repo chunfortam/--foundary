@@ -5876,7 +5876,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -6172,7 +6172,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -6480,7 +6480,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -7736,7 +7736,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -8012,7 +8012,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -8276,7 +8276,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -9383,7 +9383,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -9721,7 +9721,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -11494,7 +11494,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -11727,7 +11727,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -12772,7 +12772,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -12946,7 +12946,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -13136,7 +13136,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -13412,7 +13412,7 @@
      "enabled": false
     },
     "displayName": 30,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -13646,7 +13646,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -13776,7 +13776,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -15931,7 +15931,7 @@
      "enabled": false
     },
     "displayName": 50,
-    "displayBars": 40,
+    "displayBars": 50,
     "bar1": {
      "attribute": "attribs.hp"
     }
@@ -20191,7 +20191,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -21181,7 +21181,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -21209,7 +21209,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -21237,7 +21237,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -21424,7 +21424,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -21452,7 +21452,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -21480,7 +21480,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -21508,7 +21508,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -21536,7 +21536,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -22918,7 +22918,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 30,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -23245,7 +23245,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -23460,7 +23460,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -23647,7 +23647,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -23946,7 +23946,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -24245,7 +24245,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -24600,7 +24600,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -24628,7 +24628,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -24955,7 +24955,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -25123,7 +25123,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -25310,7 +25310,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -25338,7 +25338,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -25366,7 +25366,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -25777,7 +25777,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -25805,7 +25805,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -25833,7 +25833,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -25861,7 +25861,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -26160,7 +26160,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -26702,7 +26702,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -27384,7 +27384,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 30,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -27412,7 +27412,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 30,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -27515,7 +27515,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 30,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -27543,7 +27543,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 30,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -27571,7 +27571,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 30,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -27599,7 +27599,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 30,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -28543,7 +28543,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -28730,7 +28730,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -28870,7 +28870,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -29113,7 +29113,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -29328,7 +29328,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -29356,7 +29356,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -29384,7 +29384,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -29931,7 +29931,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -29959,7 +29959,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -29987,7 +29987,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -30015,7 +30015,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -30043,7 +30043,7 @@
      "hidden": true,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -30611,7 +30611,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },
@@ -31984,7 +31984,7 @@
      "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 30,
-     "displayBars": 40,
+     "displayBars": 50,
      "bar1": {
       "attribute": "attribs.hp"
      },

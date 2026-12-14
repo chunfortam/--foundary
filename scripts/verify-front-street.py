@@ -9,13 +9,14 @@ from pathlib import Path
 
 from PIL import Image
 
-from street_release_delta import unchanged_or_reviewed
+from street_release_delta import migrate_friendly_npc_bars, unchanged_or_reviewed
 
 root = Path(__file__).resolve().parents[1]
 base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{base}:adventure.json'], cwd=root, text=True)
                  .replace('Du Guanshan', 'Du Hillwatch'))
 new = json.loads((root / 'adventure.json').read_text())
+migrate_friendly_npc_bars(old)
 for key, value in old.items():
     if isinstance(value, list):
         existing = {v['_id']: v for v in new[key] if isinstance(v, dict) and '_id' in v}
@@ -64,6 +65,6 @@ for scene, count in zip(added, expected):
     print(f"  playlistSound: {scene['playlistSound']} ({sounds[scene['playlistSound']]})")
 assert sum(t['hidden'] for t in added[0]['tokens']) == 1
 assert sum(t['hidden'] for t in added[1]['tokens']) == 6
-print(f'PASS: {len(before)} existing scenes and all other adventure data unchanged apart from Du Hillwatch’s name.')
+print(f'PASS: {len(before)} existing scenes and all other adventure data preserved apart from reviewed changes, including friendly NPC bars.')
 print('PASS: four Front Street scenes, 26 tokens, valid journal headings, maps and existing playlist sounds.')
 print('PASS: F1–F4 have front-namespaced IDs and ordered sort/navOrder; Pharmacy 8a intact.')

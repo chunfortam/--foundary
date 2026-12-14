@@ -55,6 +55,19 @@ def with_numeric_skill_bases(actor):
     return actor
 
 
+def migrate_friendly_npc_bars(adventure):
+    friendly_ids = set()
+    for actor in adventure['actors']:
+        prototype = actor['prototypeToken']
+        if actor['type'] == 'npc' and prototype['disposition'] == 1 and prototype['displayBars'] in (40, 50):
+            friendly_ids.add(actor['_id'])
+            prototype['displayBars'] = 50
+    for scene in adventure['scenes']:
+        for token in scene['tokens']:
+            if token['actorId'] in friendly_ids and token['displayBars'] == 40:
+                token['displayBars'] = 50
+
+
 def unchanged_or_reviewed(before, after):
     if before == after:
         return True
