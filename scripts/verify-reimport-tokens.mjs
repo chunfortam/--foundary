@@ -107,6 +107,27 @@ globalThis.CONFIG = {
 
 const {preservePlacedTokens, reimport} = await import(new URL('./update.mjs', import.meta.url));
 
+const props = new Set(['渡船 River boat', '药车 Medicine cart', '囚车 Cage cart', '挽马 Draught horse',
+  '彩楼 Painted gate-tower', '神臂弓 God-Arm Bow', '戴镣囚犯 Shackled prisoner', '路人 Bystander']);
+const actorBars = new Map();
+const friendlyIds = new Set();
+for (const actor of adventureJson.actors) {
+  const prototype = actor.prototypeToken;
+  const friendly = actor.type === 'npc' && prototype.disposition === 1;
+  if (friendly) friendlyIds.add(actor._id);
+  const expected = props.has(actor.name) ? 0 : actor.type === 'character' || friendly ? 50 : 40;
+  assert.equal(prototype.displayBars, expected, actor.name);
+  assert.equal(prototype.bar1.attribute, 'attribs.hp', actor.name);
+  actorBars.set(actor._id, expected);
+}
+for (const scene of adventureJson.scenes) {
+  for (const token of scene.tokens) {
+    assert.equal(token.displayBars, scene.name.startsWith('F6 · ') ? 0 : actorBars.get(token.actorId),
+      `${scene.name}: ${token.name}`);
+    assert.equal(token.bar1.attribute, 'attribs.hp', token.name);
+  }
+}
+
 // 1. Init hook registers settings including kitTokenIds.
 assert.equal(typeof hookCallbacks.init, 'function');
 hookCallbacks.init();
@@ -133,6 +154,13 @@ const banquet = adventureJson.scenes.find(s => s.tokens.length > 0);
 const banquetDoc = game.scenes.get(banquet._id);
 const firstKitToken = banquet.tokens[0];
 banquetDoc.tokens.get(firstKitToken._id).toObject = () => ({...structuredClone(firstKitToken), x: 9999});
+const friendlyScene = adventureJson.scenes.find(s => s._id !== newKitScene._id
+  && s.tokens.some(t => friendlyIds.has(t.actorId)));
+const shippedFriendly = friendlyScene.tokens.find(t => friendlyIds.has(t.actorId));
+game.scenes.get(friendlyScene._id).tokens.set(shippedFriendly._id,
+  makeTokenDoc({...shippedFriendly, displayBars: 40}));
+const gmFriendly = {...shippedFriendly, _id: 'gmPlacedAlly0001', displayBars: 40};
+game.scenes.get(friendlyScene._id).tokens.set(gmFriendly._id, makeTokenDoc(gmFriendly));
 
 const gmLinked = {
   _id: 'gmPlacedPc000001',
@@ -176,7 +204,8 @@ townDoc.tiles.get(hiddenPlace._id).hidden = false;
 // 2. First upgrade (prevKitTokenIds is empty): GM tokens kept, kit tokens updated, town tile kept.
 await reimport();
 const after1 = game.scenes.get(banquet._id);
-assert.equal(after1.tokens.size, banquet.tokens.length + 3);
+const extraFriendly = Number(friendlyScene._id === banquet._id);
+assert.equal(after1.tokens.size, banquet.tokens.length + 3 + extraFriendly);
 assert.equal(after1.tokens.get(firstKitToken._id).x, firstKitToken.x, 'kit token updated from adventure.json');
 assert.equal(after1.tokens.get(gmLinked._id).x, 320);
 assert.deepEqual(after1.tokens.get(gmUnlinked._id).toObject().delta, gmUnlinked.delta);
@@ -184,6 +213,10 @@ assert.equal(after1.tokens.get(gmStaleLevel._id).toObject().level, banquet.initi
 assert.equal(game.scenes.get(customScene.id).tokens.has('customSceneTok01'), true);
 assert.equal(game.scenes.get(town._id).tiles.get(hiddenPlace._id).hidden, false);
 assert.equal(game.scenes.has(newKitScene._id), true);
+const updatedFriendlies = game.scenes.get(friendlyScene._id).tokens;
+assert.equal(updatedFriendlies.get(shippedFriendly._id).toObject().displayBars, 50);
+assert.equal(updatedFriendlies.get(gmFriendly._id).toObject().displayBars, 40);
+console.log('PASS: Friendly NPC HP bars are public on prototypes and shipped tokens; re-import leaves GM-placed bars alone.');
 
 const totalKitTokens = adventureJson.scenes.reduce((n, s) => n + s.tokens.length, 0);
 assert.equal(settingsStore.kitTokenIds.length, totalKitTokens);
@@ -212,7 +245,7 @@ assert.equal(after2.tokens.has(gmCopyOfKit._id), true, 'GM copy of kit token is 
 assert.equal(after2.tokens.has(gmLinked._id), true, 'previously placed GM tokens survive repeated re-imports');
 assert.equal(after2.tokens.has(gmUnlinked._id), true);
 assert.equal(after2.tokens.has(gmStaleLevel._id), true);
-assert.equal(after2.tokens.size, nextBanquet.tokens.length + 4);
+assert.equal(after2.tokens.size, nextBanquet.tokens.length + 4 + extraFriendly);
 assert.equal(settingsStore.kitTokenIds.includes(removedKitToken._id), false);
 
 // 4. Failed importContent does not overwrite saved settings.
