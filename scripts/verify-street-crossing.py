@@ -28,6 +28,8 @@ for actor in old['actors']:
         actor['system']['attribs']['armor'] = {'value': 3}
         brawl = next(item for item in actor['items'] if item['type'] == 'skill' and item['name'] == 'Fighting (Brawl)')
         brawl['system']['adjustments']['personal'] = 50 - brawl['system']['adjustments']['base']
+        dodge = next(item for item in actor['items'] if item['type'] == 'skill' and item['name'] == 'Dodge')
+        dodge['system']['adjustments']['personal'] = 70 - actor['system']['characteristics']['dex']['value'] // 2
     if actor['name'] in ('押送步兵 Escort foot soldier', '押送骑兵 Escort horseman'):
         system = actor['system']
         system['characteristics']['dex']['value'] = 45
@@ -55,6 +57,7 @@ print(f'PASS: CoC7 computes numeric adjustments for all {checked_skills} skills 
 huaide = actors['xc7QcTurfhRYV5zh']
 assert huaide['system']['attribs']['armor']['value'] == 3
 assert sum(next(i['system']['adjustments'] for i in huaide['items'] if i['name'] == 'Fighting (Brawl)').values()) == 50
+assert sum(next(i['system']['adjustments'] for i in huaide['items'] if i['name'] == 'Dodge').values()) == 70
 new_scenes = {scene['_id']: scene for scene in new['scenes']}
 for before in old['scenes']:
     if before['name'].startswith('S1 · '):
@@ -91,6 +94,9 @@ for journal in old['journal']:
             page['text']['content'] = page['text']['content'].replace(
                 'with the tower blocking the road, no reinforcements arrive.',
                 'the fallen tower cuts off reinforcements on the north approach.')
+        if page['name'] in ('前街 Front Street', '人物 Campaign NPCs'):
+            page['text']['content'] = page['text']['content'].replace(
+                'HP 16, Brawl 50, Dodge 50, armour 3', 'HP 16, Brawl 50, Dodge 70, armour 3')
 playlists = {p['_id']: p for p in new['playlists']}
 for playlist in old['playlists']:
     if playlist['name'] == '公若渡河 · Music':

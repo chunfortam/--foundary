@@ -34,6 +34,10 @@ REVIEWED_S1_RULING_PAIRS = {
     'V1ABzvNY8FCgL3hr': '14acfab3d8a477c45cd1b3a2927f0cd027926e933ce041b08999aa3b0f76bf36',
     'xc7QcTurfhRYV5zh': '54c7b8d46a4798eb82f5902f74cfa430b99bd8398ec27d4f038c93559cd5b46f',
 }
+REVIEWED_HUAIDE_DODGE_PAIRS = {
+    'n6hVi1oDQh4No8h9': 'a1ba8bd46973f3e2bf3e2226caa1f8bf7002e2accbabe850fc3bec7010bb5122',
+    'xc7QcTurfhRYV5zh': '85c625748acd5834a0482d27d601251f430aa530c45393de8a58e938d6cfa86c',
+}
 
 
 def with_numeric_skill_bases(actor):
@@ -58,7 +62,8 @@ def unchanged_or_reviewed(before, after):
         return True
     expected = (REVIEWED_PAIRS.get(before['_id']), REVIEWED_PAUSE_PAIRS.get(before['_id']),
                 REVIEWED_NPC_COMBAT_PAIRS.get(before['_id']), REVIEWED_NEXT_TURN_PAIRS.get(before['_id']),
-                REVIEWED_NPC_DIAGNOSTIC_PAIRS.get(before['_id']), REVIEWED_S1_RULING_PAIRS.get(before['_id']))
+                REVIEWED_NPC_DIAGNOSTIC_PAIRS.get(before['_id']), REVIEWED_S1_RULING_PAIRS.get(before['_id']),
+                REVIEWED_HUAIDE_DODGE_PAIRS.get(before['_id']))
     if not any(expected):
         return False
     pair = json.dumps([before, after], sort_keys=True, separators=(',', ':'))
