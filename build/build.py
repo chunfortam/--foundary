@@ -516,7 +516,7 @@ for key_, zh_, en_, cx_, cy_, red_, shown_, group_, when_ in TL.PLACES:
     TOWN['tiles'].append({'_id': rid('tile:town:' + key_), 'texture': {'src': f'modules/{MOD}/assets/maps/town_labels/{key_}.webp'}, 'x': 192 + int(cx_ - tw_ / 2), 'y': 128 + int(cy_ - th_ / 2),
                           'width': tw_, 'height': th_, 'hidden': not shown_, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': 0, 'rotation': 0, 'alpha': 1,
                           'flags': {MOD: {'place': key_, 'name': f'{en_} {zh_}', 'group': group_, 'when': when_, 'start': bool(shown_)}}})
-REPRISAL = chase_overlay('town:reprisal', 'town_first-smoke.webp', (192, 128, 192 + TOWN['width'], 128 + TOWN['height']),
+REPRISAL = chase_overlay('town:reprisal', f'town_{next(iter(TR.STAGES))}.webp', (192, 128, 192 + TOWN['width'], 128 + TOWN['height']),
                          -1, {'townReprisal': True})
 REPRISAL['alpha'] = 0
 TOWN['tiles'].append(REPRISAL)

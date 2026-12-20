@@ -34,7 +34,7 @@ class Dialog {
 }
 const run = (api = {DialogV2: V2}) => execute(game, canvas, ui, {applications: {api}}, Dialog);
 
-for (const stage of ['first-smoke', 'city-ablaze', 'morning-after']) {
+for (const stage of ['the-gates-fall', 'the-reprisal', 'the-mourning-streets']) {
   choice = stage;
   await run();
   assert.equal(overlay.hidden, false);
@@ -52,7 +52,7 @@ assert.equal(overlay.alpha, 0);
 assert.deepEqual(placedLabels, originalLabels);
 assert.deepEqual(tokens, sceneData.tokens);
 
-choice = 'first-smoke';
+choice = 'the-gates-fall';
 canvas.scene = {id: 'wrong-scene'};
 await run();
 assert.match(messages.at(-1), /Open Scene 7/);
