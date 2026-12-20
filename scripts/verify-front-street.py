@@ -42,7 +42,7 @@ for scene, key in zip(added, ['stalls', 'wangwu', 'lings', 'wineshop']):
     alphabet = string.ascii_letters + string.digits
     expected_id = ''.join(alphabet[b % len(alphabet)] for b in hashlib.sha256(f'scene:front:{key}'.encode()).digest()[:16])
     assert scene['_id'] == expected_id
-expected = [4, 11, 5, 6]
+expected = [5, 12, 5, 7]
 sounds = {s['_id']: s['name'] for p in new['playlists'] for s in p['sounds']}
 for scene, count in zip(added, expected):
     assert (scene['width'], scene['height'], scene['grid']['size']) == (1536, 1024, 64)
@@ -66,5 +66,5 @@ for scene, count in zip(added, expected):
 assert sum(t['hidden'] for t in added[0]['tokens']) == 1
 assert sum(t['hidden'] for t in added[1]['tokens']) == 6
 print(f'PASS: {len(before)} existing scenes and all other adventure data preserved apart from reviewed changes, including friendly NPC bars.')
-print('PASS: four Front Street scenes, 26 tokens, valid journal headings, maps and existing playlist sounds.')
+print('PASS: four Front Street scenes, 29 tokens, valid journal headings, maps and existing playlist sounds.')
 print('PASS: F1–F4 have front-namespaced IDs and ordered sort/navOrder; Pharmacy 8a intact.')

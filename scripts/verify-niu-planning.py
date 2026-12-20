@@ -14,7 +14,7 @@ alphabet = string.ascii_letters + string.digits
 digest = hashlib.sha256(b'scene:crossing:niu-planning').digest()
 assert scene['_id'] == ''.join(alphabet[b % len(alphabet)] for b in digest[:16])
 assert scene['padding'] == scene['grid']['type'] == 0
-assert not scene['tokens'] and not scene['walls']
+assert not scene['walls'] and len(scene['tokens']) == 1 and scene['tokens'][0]['hidden']
 assert scene['levels'][0]['background'] == scene['background']
 asset = scene['background']['src'].split('/', 2)[2]
 assert asset == 'assets/maps/niu_planning.webp'

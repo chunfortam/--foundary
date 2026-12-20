@@ -46,22 +46,25 @@ for tile in tiles:
         assert overlay.size == (tile['width'], tile['height'])
         assert overlay.getchannel('A').getextrema() == (0, 255)
 
-party = ('Lu Bluecliff', 'Captain Liu', 'Shen Pearl', 'Xie Cloudmane')
+party = ('Lu Bluecliff', 'Captain Liu', 'Shen Pearl', 'Xie Cloudmane', 'Ling Xuchun')
 tokens = scene['tokens']
-assert len(tokens) == 5
-assert len({token['_id'] for token in tokens}) == 5
-assert len({token['actorId'] for token in tokens}) == 5
+assert len(tokens) == 6
+assert len({token['_id'] for token in tokens}) == 6
+assert len({token['actorId'] for token in tokens}) == 6
 actors = {actor['_id']: actor for actor in adventure['actors']}
 size = scene['grid']['size']
-for name, box in zip((*party, 'Autumn'), (1, 1, 1, 1, 3)):
+for name, box in zip((*party, 'Autumn'), (1, 1, 1, 1, 1, 3)):
     token, = (t for t in tokens if name in t['name'])
     actor = actors[token['actorId']]
     assert name in actor['name'] and token['actorLink'] == actor['prototypeToken']['actorLink']
     assert not token['hidden'] and token['texture'] == actor['prototypeToken']['texture']
     left, top = {1: (2262, 540), 3: (2148, 300)}[box]
-    assert left <= token['x'] <= token['x'] + token['width'] * size <= left + 142
+    if name == 'Ling Xuchun':
+        assert token['x'] + size + 10 == left and token['y'] == top + 76
+    else:
+        assert left <= token['x'] <= token['x'] + token['width'] * size <= left + 142
     assert top <= token['y'] <= token['y'] + token['height'] * size <= top + 142
-assert len({(token['x'], token['y']) for token in tokens}) == 5
+assert len({(token['x'], token['y']) for token in tokens}) == 6
 
 flags = scene['flags'][module]
 journal, = (j for j in adventure['journal'] if j['_id'] == scene['journal'] == flags['journal'])

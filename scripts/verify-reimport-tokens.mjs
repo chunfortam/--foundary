@@ -150,7 +150,7 @@ game.scenes.set(customScene.id, customScene);
 // - unlinked NPC token with modified delta (HP/effects)
 // - custom actor token with a stale v14 level id
 // - also move a kit token to verify kit tokens are still updated in place from adventure.json
-const banquet = adventureJson.scenes.find(s => s.tokens.length > 0);
+const banquet = adventureJson.scenes.find(s => s.name.startsWith("1 · "));
 const banquetDoc = game.scenes.get(banquet._id);
 const firstKitToken = banquet.tokens[0];
 banquetDoc.tokens.get(firstKitToken._id).toObject = () => ({...structuredClone(firstKitToken), x: 9999});
