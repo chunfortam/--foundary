@@ -27,8 +27,8 @@ def CARD(t): return f'<div class="card">{t}</div>'
 def prep_html():
     s = H('Reading order and prep', '阅读顺序与准备', 1)
     s += P('Do not read it all. Prepare by session, and by <b>thread</b> (the gaol · the boats · the river) rather than by place. Everything not listed for the next evening is reference you look up at the table.')
-    s += H('If Ling joins as a fourth investigator')
-    s += GM(LING_ADAPTATION + ' Use any pre-placed Ling token for the player, not as an extra ally. Skip any unplayed Autumn confrontation or chase, and count the needles as already secured for the Watchtower. The book’s original encounters below remain for tables playing that thread.')
+    s += H('Ling Xuchun: HO4 The Rogue')
+    s += GM(LING_ADAPTATION + ' Ling has a linked player token in every scene; do not run her as an extra ally. Skip any unplayed Autumn confrontation or chase, and count the needles as already secured for the Watchtower. The book’s original encounters below remain for tables playing that thread.')
     s += H('Once, before anything (about 40 minutes)', '只读一次')
     s += UL(['Player Primer → <b>The story so far</b>.', 'GM runbook → <b>The whole story & timeline</b>, and the GM <b>Who\'s who</b> (just the red lines).',
              'Campaign → <b>How the sandbox runs</b>: the fixed-events table, <i>What the finale needs</i> and <i>The clue web</i> are the three things to hold in your head.'])
@@ -237,6 +237,11 @@ def crossing_html():
     return s
 
 # ---------------------------------------------------------------- 5. TEMPLE
+TEMPLE_BRAWL = 50
+TEMPLE_DODGE = 15
+TEMPLE_ARMOR = 1
+TEMPLE_DAMAGE = '1D6+1'
+
 def temple_html():
     s = H('The Temple', '寺庙', 1)
     s += P('A small temple by the city wall, incense cold, untouched because Kublai honours the Buddha. One main hall and one side hall whose heavy door is shut, seemingly locked from inside. ' + ROLL('Spot Hidden') + ' in the dust: fresh footprints of many sizes.')
@@ -246,6 +251,9 @@ def temple_html():
       '<b>The others</b>: Liu proposes that he and HO3 keep Chen\'s appointment first "so as not to startle the snake". Let Nameless Fang\'s night round, or an Undying disguised as a passer-by, make the rest of the party suspect something.',
       '<b>HO3 and Liu</b>: Chen leads them in by the back gate, asks HO3 to go quietly (make a secret roll for tension). Dead silence; the back hall door is open. Inside, Chen shuts the door and snuffs the candle. In the dark ' + ROLL('1D4+2') + ' Undying wait. Chen: "Set your mind at rest, my lord. We were fortunate: the Lady of the Han received us and ferried us over the sea of suffering to the land of the Buddha. Captain Liu should have come too — why will he never go with the Lady? She misses him so!" Liu\'s face changes; he tells HO3 he should have died with his men rather than live as neither man nor ghost. The old soldiers take their monster form, unarmed, attacking everyone including Liu at random. <b>In the dark all HO3\'s and Liu\'s rolls are at −20</b> until the back door is opened and moonlight comes in. PCs outside arrive next round.',
     ])
+    s += GM(f'<b>House adjustment for four investigators:</b> Use the six hidden Temple Undying instead of rolling the book’s 1D4+2. Each has 19 HP, armour {TEMPLE_ARMOR}, DEX 25, Brawl {TEMPLE_BRAWL}, Dodge {TEMPLE_DODGE}, and an unarmed strike for {TEMPLE_DAMAGE} damage. '
+            'When Chen snuffs the candle, reveal three among the pillars; one bars the back door while the other two close on Liu and HO3. Reveal the other three next round as HO1, HO2 and HO4 arrive from outside. They spread along the pillars rather than bunch together. '
+            'HO1’s flame ignores their armour and lights anyone it reaches; opening the back door still lifts the hall’s −20. HO2 keeps her own armour and the needle’s +10 to Acupoint Strike: a hit to the scar still kills outright. Let HO3 use the bow when he has a clear shot and HO4 use the pillars to flank.')
     s += P('Afterwards Liu explains everything he knows: how the thing in the river turns people into its servants, and that he somehow escaped its control.')
     return s
 
@@ -328,7 +336,7 @@ def riverbank_html():
     s += H('"The goddess comes in dreams" (night, anywhere on the bank)', '神女入梦来')
     s += P('Fog and dim moon; someone wades into the river and stops only when the water is at their shoulders. <b>Not stopped</b>: next moment a spine pierces the chest. The rite takes two rounds — one to pierce, one to inject; pulled out between them the victim dies on the spot. After two rounds the spine detaches from whatever it joins below and leaves a lump on the body; the victim walks away. Stop them now and they are already dead but not yet turned: no response, and any damage kills. <b>Stopped</b> (' + ROLL('DEX') + '): they wake as from a dream — they were asleep at home a moment ago; they have been meeting the Lady of the Han in dreams night after night.')
     s += H('The reeds: forcing the crossing', '芦苇荡 · 三惑迷津')
-    s += P('If the party tries to cross without dealing with Gla\'aki: three PCs and one boatman only. Gla\'aki prefers dreams to fighting. <b>Each failed temptation</b> is answered with reality: they wake in the freezing Han, the boat capsized, the boatman gone, spines circling — swim and fight for one round before the next dream takes them. Three dreams (read-aloud texts in the handouts page "The three temptations"):')
+    s += P('If the party tries to cross without dealing with Gla\'aki: the four investigators and one boatman. Gla\'aki prefers dreams to fighting. <b>Each failed temptation</b> is answered with reality: they wake in the freezing Han, the boat capsized, the boatman gone, spines circling — swim and fight for one round before the next dream takes them. Three dreams (read-aloud texts in the handouts page "The three temptations"):')
     s += UL([
       '<b>1 · The River Lord\'s dream 河伯入梦</b>: beyond the fog, calm open water; a giant turtle surfaces bearing a white-haired immortal fishing with a straight hook, three stools, a tea table, a bucket of small fish. "I am He Bo 冯夷, fishing for all the world. I waited five hundred years for the first fish, three hundred for the second…" A fish in the bucket swells to the size of a warship and swims off. "Mortal cares are heavy; stay and fish with me? One of these fish is a hundred years; one would feed both banks!" <b>Accept = all become Undying Servants, everyone LOST.</b> Refuse and the dream breaks, then the next begins.',
       '<b>2 · The goddess unties her pendant 神女解佩</b>: a goddess in bright robes walks on the fog and tells her story — a maid given to King Zhao of Zhou, drowned with him when the Chu sank the boat, "and do you know what lies on the bed of the Han? Ghosts and dragons waiting to gnaw my flesh. That is the price of loyalty." She seizes a random PC and shows a hideous twisted face: SAN 1/1D3; then, composed again, invites them: the Song is finished, how long will the Mongols last? Drift with her. <b>Accept = LOST.</b> Refuse and she gives the seized PC a jade pendant: its holder is not attacked by Gla\'aki this round.',
@@ -353,7 +361,7 @@ def finale_html():
     s += UL([
       'One spine in the river each round, DEX order. HO1 in the boat: the spine attacks the boat (boatman rolls ' + ROLL('Boat') + '; <b>boat HP 20</b>, sunk at 0). HO1 in the air (Fire-Cloak): 1D2 for the target. <b>Cutting off a spine</b>: Gla\'aki cannot attack with one next round, and <b>loses 8 HP per spine</b>.',
       'Each round HO1 either <b>signals</b> (fire; gunpowder needs ' + ROLL('Luck') + ' in the wet fog; the Fire-Cloak makes HO1 the beacon) or attacks the spine.',
-      '<b>HO2 at the tower\'s foot</b>: each round ' + ROLL('1D3+2') + ' Undying come, in monster form (SAN 1/1D8 first sight, 1/1D4 if seen before). HO2 acts first: ' + ROLL('DEX') + ' — fail / success / Extreme / critical = 1 / 2 / 3 / 4 actions; each action an ' + ROLL('Acupoint Strike') + ' (+10% with the needles) that <b>kills one Undying outright</b>. Other wanderers can hold Servants but not kill them (they do not know the spot, or cannot hit it); blocked and unkilled Servants carry to the next round; unblocked ones attack HO2.',
+      '<b>HO2 and HO4 at the tower\'s foot</b>: each round ' + ROLL('1D3+2') + ' Undying come, in monster form (SAN 1/1D8 first sight, 1/1D4 if seen before). HO2 acts first: ' + ROLL('DEX') + ' — fail / success / Extreme / critical = 1 / 2 / 3 / 4 actions; each action an ' + ROLL('Acupoint Strike') + ' (+10% with the needles) that <b>kills one Undying outright</b>. Other wanderers can hold Servants but not kill them (they do not know the spot, or cannot hit it); blocked and unkilled Servants carry to the next round; unblocked ones attack HO2.',
       '<b>HO3 on the tower</b>: may shoot only in a round HO1 signals: ' + ROLL('Bow') + ' at Gla\'aki; the fire shows only a rough position, so Liu ' + ROLL('Spot Hidden') + ' for the water — success gives HO3 a bonus die. HO3 is nearest the Dream-Call: ' + ROLL('POW') + ' every three rounds, fail = temporary insanity.',
     ])
     s += GM('Gla\'aki: give it about 40–60 HP for the table (each severed spine −8; each God-Arm arrow 1D8+2 with a Hard success doubling). It is a long way off: without the bow nothing on the bank reaches it. Spine: HP 10 (shared with the body), DEX 50, attack 40, 2+1D5, armour 4; fire ignores the armour.')

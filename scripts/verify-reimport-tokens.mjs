@@ -150,7 +150,7 @@ game.scenes.set(customScene.id, customScene);
 // - unlinked NPC token with modified delta (HP/effects)
 // - custom actor token with a stale v14 level id
 // - also move a kit token to verify kit tokens are still updated in place from adventure.json
-const banquet = adventureJson.scenes.find(s => s.tokens.length > 0);
+const banquet = adventureJson.scenes.find(s => s.name.startsWith("1 · "));
 const banquetDoc = game.scenes.get(banquet._id);
 const firstKitToken = banquet.tokens[0];
 banquetDoc.tokens.get(firstKitToken._id).toObject = () => ({...structuredClone(firstKitToken), x: 9999});
@@ -195,6 +195,16 @@ const gmStaleLevel = {
 };
 for (const t of [gmLinked, gmUnlinked, gmStaleLevel]) banquetDoc.tokens.set(t._id, makeTokenDoc(t));
 
+const tea = adventureJson.scenes.find(s => s.name.startsWith('8 · '));
+const kitLing = tea.tokens.find(t => t.name === 'Ling Xuchun 凌序春');
+const keeperLing = {...kitLing, _id: 'keeperPlacedLing', x: 500, y: 650, hidden: true};
+const teaDoc = game.scenes.get(tea._id);
+teaDoc.tokens.delete(kitLing._id);
+teaDoc.tokens.set(keeperLing._id, makeTokenDoc(keeperLing));
+const otherLing = banquet.tokens.find(t => t.actorId === kitLing.actorId);
+const unlinkedLing = {...otherLing, _id: 'keeperUnlinkedHO', actorLink: false};
+banquetDoc.tokens.set(unlinkedLing._id, makeTokenDoc(unlinkedLing));
+
 // Toggle a town-map place tile to confirm existing tile-preservation still works.
 const town = adventureJson.scenes.find(s => s.tiles?.some(t => t.flags?.[MOD]?.place));
 const townDoc = game.scenes.get(town._id);
@@ -205,7 +215,7 @@ townDoc.tiles.get(hiddenPlace._id).hidden = false;
 await reimport();
 const after1 = game.scenes.get(banquet._id);
 const extraFriendly = Number(friendlyScene._id === banquet._id);
-assert.equal(after1.tokens.size, banquet.tokens.length + 3 + extraFriendly);
+assert.equal(after1.tokens.size, banquet.tokens.length + 4 + extraFriendly);
 assert.equal(after1.tokens.get(firstKitToken._id).x, firstKitToken.x, 'kit token updated from adventure.json');
 assert.equal(after1.tokens.get(gmLinked._id).x, 320);
 assert.deepEqual(after1.tokens.get(gmUnlinked._id).toObject().delta, gmUnlinked.delta);
@@ -213,6 +223,10 @@ assert.equal(after1.tokens.get(gmStaleLevel._id).toObject().level, banquet.initi
 assert.equal(game.scenes.get(customScene.id).tokens.has('customSceneTok01'), true);
 assert.equal(game.scenes.get(town._id).tiles.get(hiddenPlace._id).hidden, false);
 assert.equal(game.scenes.has(newKitScene._id), true);
+assert.deepEqual(game.scenes.get(tea._id).tokens.filter(t => t.actorId === kitLing.actorId).map(t => t.toObject()),
+  [keeperLing], 'a pre-existing linked Ling replaces the incoming starter token on the same scene');
+assert.equal(after1.tokens.has(otherLing._id), true, 'an unlinked copy does not suppress the starter token');
+assert.equal(after1.tokens.has(unlinkedLing._id), true);
 const updatedFriendlies = game.scenes.get(friendlyScene._id).tokens;
 assert.equal(updatedFriendlies.get(shippedFriendly._id).toObject().displayBars, 50);
 assert.equal(updatedFriendlies.get(gmFriendly._id).toObject().displayBars, 40);
@@ -245,8 +259,11 @@ assert.equal(after2.tokens.has(gmCopyOfKit._id), true, 'GM copy of kit token is 
 assert.equal(after2.tokens.has(gmLinked._id), true, 'previously placed GM tokens survive repeated re-imports');
 assert.equal(after2.tokens.has(gmUnlinked._id), true);
 assert.equal(after2.tokens.has(gmStaleLevel._id), true);
-assert.equal(after2.tokens.size, nextBanquet.tokens.length + 4 + extraFriendly);
+assert.equal(after2.tokens.size, nextBanquet.tokens.length + 5 + extraFriendly);
 assert.equal(settingsStore.kitTokenIds.includes(removedKitToken._id), false);
+assert.deepEqual(game.scenes.get(tea._id).tokens.filter(t => t.actorId === kitLing.actorId).map(t => t.toObject()),
+  [keeperLing], 'repeated re-import still preserves exactly one linked Ling');
+console.log('PASS: an existing Keeper-placed linked HO4 token keeps its placement and visibility without duplication.');
 
 // 4. Failed importContent does not overwrite saved settings.
 const prevSavedIds = structuredClone(settingsStore.kitTokenIds);

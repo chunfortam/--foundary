@@ -49,7 +49,7 @@ for actor in added_actors:
     assert actor['items'] == []
     for src in (actor['img'], actor['prototypeToken']['texture']['src']):
         assert (root / src.split('/', 2)[2]).is_file(), src
-for scene, number, count, heading in zip(added_scenes, ('B1', 'B2', 'B3'), (7, 9, 5), ('The Guildhall', 'The burning house', 'Seven Treasures jeweller')):
+for scene, number, count, heading in zip(added_scenes, ('B1', 'B2', 'B3'), (8, 10, 6), ('The Guildhall', 'The burning house', 'Seven Treasures jeweller')):
     assert scene['name'].startswith(number + ' · ')
     assert (scene['width'], scene['height'], scene['grid']['size']) == (1536, 1024, 64)
     assert len(scene['tokens']) == count
@@ -60,7 +60,7 @@ for scene, number, count, heading in zip(added_scenes, ('B1', 'B2', 'B3'), (7, 9
     for token in scene['tokens']:
         assert 192 <= token['x'] < 1728 and 128 <= token['y'] < 1152
 assert added_scenes[1]['environment']['darknessLevel'] == 0.4
-print('PASS: Back Street documents: 3 actors, 3 scenes, 3 scene levels, 21 tokens.')
+print('PASS: Back Street documents: 3 actors, 3 scenes, 3 scene levels, 24 tokens.')
 print('PASS: scene dimensions, token counts/visibility/bounds, assets, empty inventories and Back Street journal headings verified.')
 
 for collection in ('actors', 'scenes'):

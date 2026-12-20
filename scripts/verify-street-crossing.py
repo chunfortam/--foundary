@@ -13,7 +13,7 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
 from print_sheets import db_build, skill_value
-from street_release_delta import migrate_friendly_npc_bars, with_numeric_skill_bases
+from street_release_delta import migrate_friendly_npc_bars, reviewed_ho4_change, with_numeric_skill_bases
 
 ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root, text=True)
@@ -76,7 +76,7 @@ for before in old['scenes']:
             name = token['name']
             if 'General Niu' in name or ('Prisoner ' in name and 'Prisoner 2.2' not in name):
                 token.update(hidden=False, sort=1)
-            elif 'Escort horseman' in name or 'Escort foot soldier' in name:
+            elif 'Escort horseman' in name or 'Escort foot soldier' in name or 'Ling Xuchun' in name:
                 token['hidden'] = False
 new_journals = {j['_id']: j for j in new['journal']}
 for journal in old['journal']:
@@ -117,7 +117,8 @@ for key, before in old.items():
         by_id = new_scenes if key == 'scenes' else {doc['_id']: doc for doc in new[key]}
         assert len(by_id) == len(new[key]), key
         for doc in before:
-            assert by_id.get(doc['_id']) == doc, (key, doc['name'])
+            current = by_id.get(doc['_id'])
+            assert current == doc or reviewed_ho4_change(doc, current), (key, doc['name'])
     else:
         assert new[key] == before, key
 
@@ -290,7 +291,7 @@ for part, count, base_name, brawl in (
 print('PASS: Both S1 escorts use the kit’s Mongol soldier stats, with fixed HP 12 and foot Brawl 40 / horse Brawl 45.')
 
 for part in ('Nameless Fang', 'Du Hillwatch', 'Winding Stream', 'Tower Jiang',
-             'Loft Jiang', 'Ling Xuchun', 'Song Zeyi', 'reinforcements (group marker)', 'God-Arm Bow'):
+             'Loft Jiang', 'Song Zeyi', 'reinforcements (group marker)', 'God-Arm Bow'):
     (token,) = named(part)
     assert token['hidden'], token['name']
 assert named(du['name'])[0]['actorId'] == du['_id']
@@ -327,7 +328,7 @@ for name, position in (('Lu Bluecliff', (340, 400, 575, 525)),
                        ('Xie Cloudmane', (320, 714, 900, 860)),
                        ('Ling Xuchun', (320, 714, 900, 860))):
     (pc,) = named(name)
-    assert within(pc, *position), name
+    assert within(pc, *position) and not pc['hidden'], name
 assert not named('Hermit') and not named('Sentry')
 print('PASS: The carts and escort fit past the bend, the party covers the corner and galleries, and reinforcements stay hidden beyond the wreckage.')
 print('PASS: All nine prisoners render above their carts, including Niu in cart 2; all 14 escort soldiers start visible.')

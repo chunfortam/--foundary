@@ -14695,6 +14695,205 @@
    }
   },
   {
+   "_id": "4NDNnhnUTcyt2Acj",
+   "name": "寺庙伏兵 Temple Undying",
+   "type": "creature",
+   "img": "modules/gongruo-session0/assets/portraits/servant.webp",
+   "system": {
+    "characteristics": {
+     "str": {
+      "value": 50
+     },
+     "con": {
+      "value": 125
+     },
+     "siz": {
+      "value": 65
+     },
+     "dex": {
+      "value": 25
+     },
+     "app": {
+      "value": 30
+     },
+     "int": {
+      "value": 50
+     },
+     "pow": {
+      "value": 50
+     },
+     "edu": {
+      "value": 30
+     }
+    },
+    "attribs": {
+     "hp": {
+      "value": 19,
+      "max": 19
+     },
+     "mp": {
+      "value": 10,
+      "max": 10
+     },
+     "lck": {
+      "value": 50
+     },
+     "san": {
+      "value": 50,
+      "max": 99,
+      "dailyLimit": 10
+     },
+     "armor": {
+      "value": 1
+     }
+    },
+    "infos": {
+     "occupation": "",
+     "age": ""
+    },
+    "flags": {
+     "locked": true
+    },
+    "biography": {
+     "personalDescription": {
+      "value": "<p>寺庙中伏击刘卿堂的旧部，脊背注入点仍是死穴。</p><p>Liu’s old soldiers, waiting in the dark at the Temple. A hit to the injection scar with Acupoint Strike still kills outright.</p>"
+     }
+    },
+    "special": {
+     "sanLoss": {
+      "checkPassed": "1",
+      "checkFailled": "1D8"
+     },
+     "attacksPerRound": 1
+    }
+   },
+   "items": [
+    {
+     "_id": "1qTRDfJJCo0YMLE3",
+     "name": "Fighting (Brawl)",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/fighting_brawl.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": 25,
+      "properties": {
+       "fighting": true,
+       "special": true
+      },
+      "skillName": "Brawl",
+      "specialization": "Fighting",
+      "adjustments": {
+       "base": 25,
+       "personal": 25
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.fighting-brawl",
+        "lang": "en",
+        "priority": 0
+       }
+      }
+     },
+     "effects": []
+    },
+    {
+     "_id": "8qwjPHFvNnW0Qi50",
+     "name": "Dodge",
+     "type": "skill",
+     "img": "systems/CoC7/assets/icons/skills/dodge.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "base": "1/2*@DEX",
+      "skillName": "Dodge",
+      "specialization": "",
+      "adjustments": {
+       "base": 12,
+       "personal": 3
+      }
+     },
+     "flags": {
+      "CoC7": {
+       "cocidFlag": {
+        "id": "i.skill.dodge",
+        "lang": "en",
+        "eras": {
+         "standard": true,
+         "modern": true,
+         "modernPulp": true,
+         "pulp": true,
+         "downDarkerTrails": true,
+         "downDarkerTrailsPulp": true,
+         "darkAges": true,
+         "darkAgesPulp": true,
+         "regency": true,
+         "regencyPulp": true,
+         "reignOfTerror": true,
+         "gasLight": true
+        },
+        "priority": 0
+       }
+      }
+     },
+     "effects": []
+    },
+    {
+     "_id": "Rq1f4F9qJjl9AJxe",
+     "name": "擒拿 Grappling strike",
+     "type": "weapon",
+     "img": "systems/CoC7/assets/icons/skills/fighting_brawl.svg",
+     "system": {
+      "description": {
+       "value": ""
+      },
+      "skill": {
+       "main": {
+        "id": "1qTRDfJJCo0YMLE3"
+       }
+      },
+      "range": {
+       "normal": {
+        "damage": "1D6+1"
+       }
+      },
+      "properties": {
+       "rngd": false,
+       "addb": false,
+       "ahdb": false
+      }
+     },
+     "flags": {},
+     "effects": []
+    }
+   ],
+   "effects": [],
+   "flags": {},
+   "folder": "wwnongBdmB6yUFDD",
+   "prototypeToken": {
+    "name": "寺庙伏兵 Temple Undying",
+    "actorLink": false,
+    "disposition": -1,
+    "texture": {
+     "src": "modules/gongruo-session0/assets/tokens/servant.webp"
+    },
+    "width": 1,
+    "height": 1,
+    "sight": {
+     "enabled": false
+    },
+    "displayName": 30,
+    "displayBars": 40,
+    "bar1": {
+     "attribute": "attribs.hp"
+    }
+   }
+  },
+  {
    "_id": "m9wU0RpTDBjn1VbT",
    "name": "茶楼说书人 Teahouse storyteller",
    "type": "npc",
@@ -18067,7 +18266,7 @@
      },
      "text": {
       "format": 1,
-      "content": "<h1>Player Primer: the Han River, 1268 <span class=\"zh-tag\">玩家入门：一二六八年的汉江</span></h1><p>This is a wuxia story set at a real moment in history. You are not superheroes; you are ordinary people in a collapsing world who happen to have skills.</p><h2>The situation <span class=\"zh-tag\">时局</span></h2><p>It is the last years of the Southern Song 宋 dynasty. The court is corrupt, the emperor is busy chasing immortality, and Chancellor Jia 贾似道 runs the government. In the north, Kublai Khan 忽必烈's Mongol cavalry wins every battle.</p><p>Two cities face each other across the Han River: Fencewall 樊城 on the north bank and Southbright 襄阳 on the south. They are the gate to the whole south. Southbright is ringed by water and nearly impregnable; Fencewall is not. A pontoon bridge once joined them; the Mongols 蒙古 cut it.</p><p>On 3 January 1268 the Mongols stormed Fencewall. Magistrate Fan 范天顺 hanged himself rather than surrender; his nephew, Commander Fan 范玉楼, opened the gates. Marshal Ashu 阿术 forbade looting, so life goes on, except for the patrols on every street. In six days the army crosses to attack Southbright.</p><p>And now an unnatural fog has settled on the river. Townsfolk dream of the Lady of the Han 汉江神女; old tales of Red Pine the Rain Master 雨师赤松子 are told again.</p><h2>Who you are <span class=\"zh-tag\">你们是谁</span></h2><p>The book has three pre-built investigators. This kit also offers a fourth, a table adaptation who joins during the campaign.</p><h3>HO1 The Wanderer <span class=\"zh-tag\">HO1 游侠</span></h3><p>Lu Bluecliff 陆青崖 (\"blue cliff\", after the mountain he grew up on), 24. A wanderer of the jianghu 江湖: plainly dressed, a sabre at his hip and a second, finer sword wrapped on his back that he never draws in front of people. Says little, misses nothing. Trained since childhood by a famous hermit swordsman on Mount Crag 岘山, he can run up a wall, land without a sound and cut faster than you can see (Sword 75, Climb 60, Stealth 60, Dodge 60). What he cannot do is talk his way out of trouble (Credit Rating 20). Play him as a man who has decided what is right and will do it, and who is quietly carrying something he cannot tell strangers.</p><h3>HO2 The Merchant Heir <span class=\"zh-tag\">HO2 商贾</span></h3><p>Shen Pearl 沈怀珠 (\"holding a pearl\"), 20. Heir to one of the great pharmacy houses of the capital, Lin'an 临安: silk under a plain travelling coat, soft hands, a medicine chest, and a seal that any branch manager in the empire will bow to. Clever, quick-tongued and used to money solving things (Credit Rating 60, Medicine 65, Persuade / Fast Talk / Charm 50–55, Appraise, Accounting). The family also hands down a secret art, Acupoint Strike 点穴: a finger pressed to the right spot numbs an arm or drops a man (base 50). Not a fighter; thinks sideways. Play her as someone who, until this month, had never once been powerless.</p><h3>HO3 The Commissioner <span class=\"zh-tag\">HO3 命官</span></h3><p>Xie Cloudmane 谢云骧 (\"a horse galloping through clouds\"), 22. Youngest son of one of the great families of the capital and now, with the seal to prove it, an imperial Commissioner sent to relieve the twin cities. Handsome, beautifully educated, raised to be obeyed (APP 75, EDU 80, Credit Rating 75, Persuade 65, Law, History). He has hunted since boyhood and is the best archer at the table (Bow 75); he can hold a sword, barely. He arrived with an army, led for him by his childhood friend Captain Liu 刘卿堂, hot-blooded and generous, who volunteered the moment he heard Xie was going to war. Now he has a wound that will not close and no idea what has happened to Liu and his men. Play him as someone finding out, for the first time, what his name is worth when nobody has to obey it.</p><p>Each of the three original investigators has a reason to leave Fencewall and a secret to keep. They must cross the Han River under the Mongols' noses.</p><p>The fourth investigator can join during the campaign; see the separate Ling Xuchun 凌序春 handout when she enters play.</p><h2>What the jianghu is <span class=\"zh-tag\">什么是江湖</span></h2><p>The jianghu is the world the government cannot reach: sects, wanderers, caravan guards, bandits, quack doctors, storytellers. A wanderer lives by yi, righteousness: help the wronged, repay kindness, repay insult. Lightness 轻功 skill lets you leap walls; inner power and acupoint strikes are the stuff of legend. Think Crouching Tiger, Hidden Dragon; Hero; Kung Fu Hustle.</p><h2>A note on history <span class=\"zh-tag\">历史提示</span></h2><p>The scenario bends history (the real siege lasted until 1273). You can change what happens to people here; you cannot change how the war ends.</p>"
+      "content": "<h1>Player Primer: the Han River, 1268 <span class=\"zh-tag\">玩家入门：一二六八年的汉江</span></h1><p>This is a wuxia story set at a real moment in history. You are not superheroes; you are ordinary people in a collapsing world who happen to have skills.</p><h2>The situation <span class=\"zh-tag\">时局</span></h2><p>It is the last years of the Southern Song 宋 dynasty. The court is corrupt, the emperor is busy chasing immortality, and Chancellor Jia 贾似道 runs the government. In the north, Kublai Khan 忽必烈's Mongol cavalry wins every battle.</p><p>Two cities face each other across the Han River: Fencewall 樊城 on the north bank and Southbright 襄阳 on the south. They are the gate to the whole south. Southbright is ringed by water and nearly impregnable; Fencewall is not. A pontoon bridge once joined them; the Mongols 蒙古 cut it.</p><p>On 3 January 1268 the Mongols stormed Fencewall. Magistrate Fan 范天顺 hanged himself rather than surrender; his nephew, Commander Fan 范玉楼, opened the gates. Marshal Ashu 阿术 forbade looting, so life goes on, except for the patrols on every street. In six days the army crosses to attack Southbright.</p><p>And now an unnatural fog has settled on the river. Townsfolk dream of the Lady of the Han 汉江神女; old tales of Red Pine the Rain Master 雨师赤松子 are told again.</p><h2>Who you are <span class=\"zh-tag\">你们是谁</span></h2><p>The book has three pre-built investigators. This table adds a fourth.</p><h3>HO1 The Wanderer <span class=\"zh-tag\">HO1 游侠</span></h3><p>Lu Bluecliff 陆青崖 (\"blue cliff\", after the mountain he grew up on), 24. A wanderer of the jianghu 江湖: plainly dressed, a sabre at his hip and a second, finer sword wrapped on his back that he never draws in front of people. Says little, misses nothing. Trained since childhood by a famous hermit swordsman on Mount Crag 岘山, he can run up a wall, land without a sound and cut faster than you can see (Sword 75, Climb 60, Stealth 60, Dodge 60). What he cannot do is talk his way out of trouble (Credit Rating 20). Play him as a man who has decided what is right and will do it, and who is quietly carrying something he cannot tell strangers.</p><h3>HO2 The Merchant Heir <span class=\"zh-tag\">HO2 商贾</span></h3><p>Shen Pearl 沈怀珠 (\"holding a pearl\"), 20. Heir to one of the great pharmacy houses of the capital, Lin'an 临安: silk under a plain travelling coat, soft hands, a medicine chest, and a seal that any branch manager in the empire will bow to. Clever, quick-tongued and used to money solving things (Credit Rating 60, Medicine 65, Persuade / Fast Talk / Charm 50–55, Appraise, Accounting). The family also hands down a secret art, Acupoint Strike 点穴: a finger pressed to the right spot numbs an arm or drops a man (base 50). Not a fighter; thinks sideways. Play her as someone who, until this month, had never once been powerless.</p><h3>HO3 The Commissioner <span class=\"zh-tag\">HO3 命官</span></h3><p>Xie Cloudmane 谢云骧 (\"a horse galloping through clouds\"), 22. Youngest son of one of the great families of the capital and now, with the seal to prove it, an imperial Commissioner sent to relieve the twin cities. Handsome, beautifully educated, raised to be obeyed (APP 75, EDU 80, Credit Rating 75, Persuade 65, Law, History). He has hunted since boyhood and is the best archer at the table (Bow 75); he can hold a sword, barely. He arrived with an army, led for him by his childhood friend Captain Liu 刘卿堂, hot-blooded and generous, who volunteered the moment he heard Xie was going to war. Now he has a wound that will not close and no idea what has happened to Liu and his men. Play him as someone finding out, for the first time, what his name is worth when nobody has to obey it.</p><p>Each of the three original investigators has a reason to leave Fencewall and a secret to keep. They must cross the Han River under the Mongols' noses.</p><h3>HO4 The Rogue <span class=\"zh-tag\">HO4 游侠</span></h3><p>Ling Xuchun 凌序春 is the fourth member of the party. See her separate letter.</p><h2>What the jianghu is <span class=\"zh-tag\">什么是江湖</span></h2><p>The jianghu is the world the government cannot reach: sects, wanderers, caravan guards, bandits, quack doctors, storytellers. A wanderer lives by yi, righteousness: help the wronged, repay kindness, repay insult. Lightness 轻功 skill lets you leap walls; inner power and acupoint strikes are the stuff of legend. Think Crouching Tiger, Hidden Dragon; Hero; Kung Fu Hustle.</p><h2>A note on history <span class=\"zh-tag\">历史提示</span></h2><p>The scenario bends history (the real siege lasted until 1273). You can change what happens to people here; you cannot change how the war ends.</p>"
      },
      "ownership": {
       "default": -1
@@ -18479,7 +18678,7 @@
      },
      "text": {
       "format": 1,
-      "content": "<h1>Reading order and prep <span class=\"zh-tag\">阅读顺序与准备</span></h1><p>Do not read it all. Prepare by session, and by <b>thread</b> (the gaol · the boats · the river) rather than by place. Everything not listed for the next evening is reference you look up at the table.</p><h2>If Ling joins as a fourth investigator</h2><p class=\"gmnote\">Fourth-player adaptation (invented for this table; book p.19–20, 24, 53): Ling keeps her book characteristics, Luck 幸运, and three of the book’s five skill ratings. Dodge lowered to 60 by GM ruling (book 70). Swim lowered to 40 by GM ruling (book 60). The rogue training, extra gear and Acupoint Strike 点穴 at the kit’s untrained 10% are table additions. In this table’s story, the investigators defeated <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn 秋筠</a> and saved <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.6cmk3406bUi3oLcV\" data-id=\"6cmk3406bUi3oLcV\" data-type=\"JournalEntryPage\" data-tooltip=\"Ling Xuchun&#x27;s older brother, leader of the fishermen. He is dying: his wound is rotting and has green mould.\">Ling Daiqiu 凌代秋</a> from the Green Rot 绿腐, which the book says ends with <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a>’s death. Ling has already given them the family needles 绣花针 and joins them in the current scene to repay them. Use her as an investigator, not a separate NPC. No new prologue or secret handout. Use any pre-placed Ling token for the player, not as an extra ally. Skip any unplayed <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> confrontation or chase, and count the needles as already secured for the Watchtower. The book’s original encounters below remain for tables playing that thread.</p><h2>Once, before anything (about 40 minutes) <span class=\"zh-tag\">只读一次</span></h2><ul><li>Player Primer → <b>The story so far</b>.</li><li>GM runbook → <b>The whole story & timeline</b>, and the GM <b>Who's who</b> (just the red lines).</li><li>Campaign → <b>How the sandbox runs</b>: the fixed-events table, <i>What the finale needs</i> and <i>The clue web</i> are the three things to hold in your head.</li></ul><h2>Before the first sandbox evening (Day One, 12 January) <span class=\"zh-tag\">第一个沙盒之夜前</span></h2><ul><li>Session 0 runbook → <b>Extended: Day One</b>.</li><li>Campaign → <b>Front Street</b> only (stalls, the pharmacy & <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.kM5IhXj3tF1ZSG8S\" data-id=\"kM5IhXj3tF1ZSG8S\" data-type=\"JournalEntryPage\" data-tooltip=\"A 19-year-old swordswoman in red, quick to anger.\">Ling Xuchun</a>, the Teahouse, the coffin shop by day, the Wineshop) and <b>Street Crossing: 12 January</b>.</li><li>Skim the Front Street people in Who's who: Du, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Nameless Fang</a>, the Lings, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.7lw9Zd5s6H0iHzgn\" data-id=\"7lw9Zd5s6H0iHzgn\" data-type=\"JournalEntryPage\" data-tooltip=\"Owner of the big restaurant. Kind and generous. He was Magistrate Fan&#x27;s friend and knew about the ritual.\">Wang Wu</a>, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.WwmFdnxda76BYPTZ\" data-id=\"WwmFdnxda76BYPTZ\" data-type=\"JournalEntryPage\" data-tooltip=\"The tea master at the teahouse. Thin, smiling, very skilled. He also helped Magistrate Fan find prisoners for the ritual, and hides it.\">tea master Song</a>, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a>, Chen, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.k3hgpxgZ2HYWzh14\" data-id=\"k3hgpxgZ2HYWzh14\" data-type=\"JournalEntryPage\" data-tooltip=\"A huge, cheerful monk who drinks all day at the wine shop. His body is as hard as iron.\">Huaide</a> the monk. Day one is spent on Front Street whatever they choose.</li></ul><h2>Before each later evening <span class=\"zh-tag\">之后每晚</span></h2><ul><li>At the end of a session ask the players where they mean to go tomorrow; read only those locations (Back Street, Magistracy quarter, Riverbank, Temple are ten minutes each).</li><li>Check <i>The clue web</i>: which thread are they on, and what is its next node? Read that.</li></ul><h2>Fixed points: read the night before <span class=\"zh-tag\">固定事件：前一晚读</span></h2><table><thead><tr><th>When</th><th>Read</th></tr></thead><tbody><tr><td>The 14th</td><td>Front Street → <i>The Wineshop</i> and <i>Planning the rescue</i>.</td></tr><tr><td>The 15th</td><td>Street Crossing → <i>15 January: the rescue of <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a></i>, and the rescue <b>rules card</b>.</td></tr><tr><td>The raid night (17th)</td><td>Riverbank → <i>The Mongol warships</i>; Back Street → <i><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a>'s room</i> (<a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YOaN2PszeOEz32Kv\" data-id=\"YOaN2PszeOEz32Kv\" data-type=\"JournalEntryPage\" data-tooltip=\"Ashu&#x27;s deputy. Cruel, bad-tempered, speaks little Chinese. He killed HO2&#x27;s father.\">Toghan</a>'s note) if they have not found it.</td></tr><tr><td>Once they open <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.VVe68vSiigWxjBs9\" data-id=\"VVe68vSiigWxjBs9\" data-type=\"JournalEntryPage\" data-tooltip=\"The Chinese magistrate who led the defence of Fencewall. He is dead: he hanged himself the night the city fell. People loved him.\">Magistrate Fan</a>'s coffin</td><td>Magistracy quarter → <i>The assassination plan</i>, <i><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a>'s sickroom</i>, <i>The fight</i>, <i>Lockdown</i>.</td></tr><tr><td>The last night</td><td>Finale → <i>The Watchtower</i> and its <b>rules card</b>; then <i>Endings</i>.</td></tr></tbody></table><h2>Never pre-read <span class=\"zh-tag\">不必预读</span></h2><ul><li><b>Optional & personal events</b>: pull one when a scene stalls. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.ZheI0Mq8zL30UzFy\" data-id=\"ZheI0Mq8zL30UzFy\" data-type=\"JournalEntryPage\" data-tooltip=\"HO2&#x27;s foster brother. He pretends to be a doctor. He cannot heal and cannot fight. He sells fake medicine to rich people, steals from them, and gives the money to the poor.\">Doctor Yue</a> is your hint-giver; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a> your rescuer; an Undying ambush your clock.</li><li><b>Handouts</b>: open each when it is found and Show Players.</li></ul>"
+      "content": "<h1>Reading order and prep <span class=\"zh-tag\">阅读顺序与准备</span></h1><p>Do not read it all. Prepare by session, and by <b>thread</b> (the gaol · the boats · the river) rather than by place. Everything not listed for the next evening is reference you look up at the table.</p><h2>Ling Xuchun: HO4 The Rogue</h2><p class=\"gmnote\">Fourth-player adaptation (invented for this table; book p.19–20, 24, 53): Ling keeps her book characteristics, Luck 幸运, and three of the book’s five skill ratings. Dodge lowered to 60 by GM ruling (book 70). Swim lowered to 40 by GM ruling (book 60). The rogue training, extra gear and Acupoint Strike 点穴 at the kit’s untrained 10% are table additions. In this table’s story, the investigators defeated <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn 秋筠</a> and saved <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.6cmk3406bUi3oLcV\" data-id=\"6cmk3406bUi3oLcV\" data-type=\"JournalEntryPage\" data-tooltip=\"Ling Xuchun&#x27;s older brother, leader of the fishermen. He is dying: his wound is rotting and has green mould.\">Ling Daiqiu 凌代秋</a> from the Green Rot 绿腐, which the book says ends with <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a>’s death. Ling has already given them the family needles 绣花针 and joins them in the current scene to repay them. Use her as an investigator, not a separate NPC. No new prologue or secret handout. Ling has a linked player token in every scene; do not run her as an extra ally. Skip any unplayed <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> confrontation or chase, and count the needles as already secured for the Watchtower. The book’s original encounters below remain for tables playing that thread.</p><h2>Once, before anything (about 40 minutes) <span class=\"zh-tag\">只读一次</span></h2><ul><li>Player Primer → <b>The story so far</b>.</li><li>GM runbook → <b>The whole story & timeline</b>, and the GM <b>Who's who</b> (just the red lines).</li><li>Campaign → <b>How the sandbox runs</b>: the fixed-events table, <i>What the finale needs</i> and <i>The clue web</i> are the three things to hold in your head.</li></ul><h2>Before the first sandbox evening (Day One, 12 January) <span class=\"zh-tag\">第一个沙盒之夜前</span></h2><ul><li>Session 0 runbook → <b>Extended: Day One</b>.</li><li>Campaign → <b>Front Street</b> only (stalls, the pharmacy & <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.kM5IhXj3tF1ZSG8S\" data-id=\"kM5IhXj3tF1ZSG8S\" data-type=\"JournalEntryPage\" data-tooltip=\"A 19-year-old swordswoman in red, quick to anger.\">Ling Xuchun</a>, the Teahouse, the coffin shop by day, the Wineshop) and <b>Street Crossing: 12 January</b>.</li><li>Skim the Front Street people in Who's who: Du, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Nameless Fang</a>, the Lings, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.7lw9Zd5s6H0iHzgn\" data-id=\"7lw9Zd5s6H0iHzgn\" data-type=\"JournalEntryPage\" data-tooltip=\"Owner of the big restaurant. Kind and generous. He was Magistrate Fan&#x27;s friend and knew about the ritual.\">Wang Wu</a>, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.WwmFdnxda76BYPTZ\" data-id=\"WwmFdnxda76BYPTZ\" data-type=\"JournalEntryPage\" data-tooltip=\"The tea master at the teahouse. Thin, smiling, very skilled. He also helped Magistrate Fan find prisoners for the ritual, and hides it.\">tea master Song</a>, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a>, Chen, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.k3hgpxgZ2HYWzh14\" data-id=\"k3hgpxgZ2HYWzh14\" data-type=\"JournalEntryPage\" data-tooltip=\"A huge, cheerful monk who drinks all day at the wine shop. His body is as hard as iron.\">Huaide</a> the monk. Day one is spent on Front Street whatever they choose.</li></ul><h2>Before each later evening <span class=\"zh-tag\">之后每晚</span></h2><ul><li>At the end of a session ask the players where they mean to go tomorrow; read only those locations (Back Street, Magistracy quarter, Riverbank, Temple are ten minutes each).</li><li>Check <i>The clue web</i>: which thread are they on, and what is its next node? Read that.</li></ul><h2>Fixed points: read the night before <span class=\"zh-tag\">固定事件：前一晚读</span></h2><table><thead><tr><th>When</th><th>Read</th></tr></thead><tbody><tr><td>The 14th</td><td>Front Street → <i>The Wineshop</i> and <i>Planning the rescue</i>.</td></tr><tr><td>The 15th</td><td>Street Crossing → <i>15 January: the rescue of <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YpABt1SLjouUpZvR\" data-id=\"YpABt1SLjouUpZvR\" data-type=\"JournalEntryPage\" data-tooltip=\"The garrison&#x27;s second-in-command and a famous archer. He refused to surrender. The Mongols cut the tendons in his hands and put him in gaol.\">Niu</a></i>, and the rescue <b>rules card</b>.</td></tr><tr><td>The raid night (17th)</td><td>Riverbank → <i>The Mongol warships</i>; Back Street → <i><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a>'s room</i> (<a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.YOaN2PszeOEz32Kv\" data-id=\"YOaN2PszeOEz32Kv\" data-type=\"JournalEntryPage\" data-tooltip=\"Ashu&#x27;s deputy. Cruel, bad-tempered, speaks little Chinese. He killed HO2&#x27;s father.\">Toghan</a>'s note) if they have not found it.</td></tr><tr><td>Once they open <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.VVe68vSiigWxjBs9\" data-id=\"VVe68vSiigWxjBs9\" data-type=\"JournalEntryPage\" data-tooltip=\"The Chinese magistrate who led the defence of Fencewall. He is dead: he hanged himself the night the city fell. People loved him.\">Magistrate Fan</a>'s coffin</td><td>Magistracy quarter → <i>The assassination plan</i>, <i><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a>'s sickroom</i>, <i>The fight</i>, <i>Lockdown</i>.</td></tr><tr><td>The last night</td><td>Finale → <i>The Watchtower</i> and its <b>rules card</b>; then <i>Endings</i>.</td></tr></tbody></table><h2>Never pre-read <span class=\"zh-tag\">不必预读</span></h2><ul><li><b>Optional & personal events</b>: pull one when a scene stalls. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.ZheI0Mq8zL30UzFy\" data-id=\"ZheI0Mq8zL30UzFy\" data-type=\"JournalEntryPage\" data-tooltip=\"HO2&#x27;s foster brother. He pretends to be a doctor. He cannot heal and cannot fight. He sells fake medicine to rich people, steals from them, and gives the money to the poor.\">Doctor Yue</a> is your hint-giver; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a> your rescuer; an Undying ambush your clock.</li><li><b>Handouts</b>: open each when it is found and Show Players.</li></ul>"
      },
      "ownership": {
       "default": -1
@@ -18564,7 +18763,7 @@
      },
      "text": {
       "format": 1,
-      "content": "<h1>The Temple <span class=\"zh-tag\">寺庙</span></h1><p>A small temple by the city wall, incense cold, untouched because Kublai honours the Buddha. One main hall and one side hall whose heavy door is shut, seemingly locked from inside. <b class=\"roll\">Spot Hidden</b> in the dust: fresh footprints of many sizes.</p><h2>Night at the temple <span class=\"zh-tag\">夜战山寺</span></h2><p>Fires after the day's three rounds, on the night after Chen's invitation (Optional: \"Rashomon alley\"). If the party told the monk about the locked hall or the prints, he arrives during the fight.</p><ul><li><b>The others</b>: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> proposes that he and HO3 keep Chen's appointment first \"so as not to startle the snake\". Let <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Nameless Fang</a>'s night round, or an Undying disguised as a passer-by, make the rest of the party suspect something.</li><li><b>HO3 and <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a></b>: Chen leads them in by the back gate, asks HO3 to go quietly (make a secret roll for tension). Dead silence; the back hall door is open. Inside, Chen shuts the door and snuffs the candle. In the dark <b class=\"roll\">1D4+2</b> Undying wait. Chen: \"Set your mind at rest, my lord. We were fortunate: the Lady of the Han received us and ferried us over the sea of suffering to the land of the Buddha. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Captain Liu</a> should have come too — why will he never go with the Lady? She misses him so!\" <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a>'s face changes; he tells HO3 he should have died with his men rather than live as neither man nor ghost. The old soldiers take their monster form, unarmed, attacking everyone including <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> at random. <b>In the dark all HO3's and <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a>'s rolls are at −20</b> until the back door is opened and moonlight comes in. PCs outside arrive next round.</li></ul><p>Afterwards <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> explains everything he knows: how the thing in the river turns people into its servants, and that he somehow escaped its control.</p>"
+      "content": "<h1>The Temple <span class=\"zh-tag\">寺庙</span></h1><p>A small temple by the city wall, incense cold, untouched because Kublai honours the Buddha. One main hall and one side hall whose heavy door is shut, seemingly locked from inside. <b class=\"roll\">Spot Hidden</b> in the dust: fresh footprints of many sizes.</p><h2>Night at the temple <span class=\"zh-tag\">夜战山寺</span></h2><p>Fires after the day's three rounds, on the night after Chen's invitation (Optional: \"Rashomon alley\"). If the party told the monk about the locked hall or the prints, he arrives during the fight.</p><ul><li><b>The others</b>: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> proposes that he and HO3 keep Chen's appointment first \"so as not to startle the snake\". Let <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.pqTbZKjgScmDfVFZ\" data-id=\"pqTbZKjgScmDfVFZ\" data-type=\"JournalEntryPage\" data-tooltip=\"A 16-year-old night watchman. Very strong, honest, bad at talking. Niu looked after him.\">Nameless Fang</a>'s night round, or an Undying disguised as a passer-by, make the rest of the party suspect something.</li><li><b>HO3 and <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a></b>: Chen leads them in by the back gate, asks HO3 to go quietly (make a secret roll for tension). Dead silence; the back hall door is open. Inside, Chen shuts the door and snuffs the candle. In the dark <b class=\"roll\">1D4+2</b> Undying wait. Chen: \"Set your mind at rest, my lord. We were fortunate: the Lady of the Han received us and ferried us over the sea of suffering to the land of the Buddha. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Captain Liu</a> should have come too — why will he never go with the Lady? She misses him so!\" <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a>'s face changes; he tells HO3 he should have died with his men rather than live as neither man nor ghost. The old soldiers take their monster form, unarmed, attacking everyone including <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> at random. <b>In the dark all HO3's and <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a>'s rolls are at −20</b> until the back door is opened and moonlight comes in. PCs outside arrive next round.</li></ul><p class=\"gmnote\"><b>House adjustment for four investigators:</b> Use the six hidden Temple Undying instead of rolling the book’s 1D4+2. Each has 19 HP, armour 1, DEX 25, Brawl 50, Dodge 15, and an unarmed strike for 1D6+1 damage. When Chen snuffs the candle, reveal three among the pillars; one bars the back door while the other two close on <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> and HO3. Reveal the other three next round as HO1, HO2 and HO4 arrive from outside. They spread along the pillars rather than bunch together. HO1’s flame ignores their armour and lights anyone it reaches; opening the back door still lifts the hall’s −20. HO2 keeps her own armour and the needle’s +10 to Acupoint Strike: a hit to the scar still kills outright. Let HO3 use the bow when he has a clear shot and HO4 use the pillars to flank.</p><p>Afterwards <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> explains everything he knows: how the thing in the river turns people into its servants, and that he somehow escaped its control.</p>"
      },
      "ownership": {
       "default": -1
@@ -18598,7 +18797,7 @@
      },
      "text": {
       "format": 1,
-      "content": "<h1>The riverbank <span class=\"zh-tag\">汉江沿岸</span></h1><p>The Mongols garrison the high dock walls; few soldiers near the water itself. East dock: fishermen's huts. West dock: several Mongol warships moored, and desolation — a tall tower, a ruined pavilion, endless slender reeds.</p><h2>East dock: the fishermen's huts <span class=\"zh-tag\">东码头 · 渔民棚屋</span></h2><p>A straggle of huts along the dock edge. The fishermen are warm even in want: tea and salt fish. Boats: the Mongols forbid any private boat, and nobody could sail in this fog anyway. The warships: \"the Mongols can't build ships and the Song craftsmen they dragged off are no masters — that keel, that deck, those gunwales — anyone who knew his trade could snap them.\" <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.VVe68vSiigWxjBs9\" data-id=\"VVe68vSiigWxjBs9\" data-type=\"JournalEntryPage\" data-tooltip=\"The Chinese magistrate who led the defence of Fencewall. He is dead: he hanged himself the night the city fell. People loved him.\">Magistrate Fan</a>: \"took a crowd to the west dock the other day, sacrificing to some god, maybe.\" Strange things: people climbing out of the Han at night; whole families running to the bank; \"a dragon — I saw it lift its head and stare at the Mongols on the shore!\" <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a>: \"a fine young gentleman washed up a few nights ago, unhurt but for a bruised wound on his back crawling with red lines.\" A boatman: <b><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.6cmk3406bUi3oLcV\" data-id=\"6cmk3406bUi3oLcV\" data-type=\"JournalEntryPage\" data-tooltip=\"Ling Xuchun&#x27;s older brother, leader of the fishermen. He is dying: his wound is rotting and has green mould.\">Ling Daiqiu</a></b>, their undisputed leader.</p><p>The fishermen will not join the raid unless <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.6cmk3406bUi3oLcV\" data-id=\"6cmk3406bUi3oLcV\" data-type=\"JournalEntryPage\" data-tooltip=\"Ling Xuchun&#x27;s older brother, leader of the fishermen. He is dying: his wound is rotting and has green mould.\">Ling Daiqiu</a> asks them. With him, plan it here: on the feast night the ships are thinly held; the fishermen and local wanderers deal with the ships and their crews, the party keeps the shore guard busy. \"Seven men on each ship, nearly thirty on the dock; half that on feast night. You gentlemen can't swim, so keep the shore men busy — drink and eat with them till they're stupid! We'll slip aboard and hole their hulls, then a fire to burn their southern dream!\"</p><h2>The Mongol warships: \"Sink the ships, deny the crossing\" <span class=\"zh-tag\">蒙古战船驻扎地 · 沉舟绝渡</span></h2><p>Moored by the east dock, too well patrolled to approach — except on the night of the feast (17th), while <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> lives. The party goes in with <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.7lw9Zd5s6H0iHzgn\" data-id=\"7lw9Zd5s6H0iHzgn\" data-type=\"JournalEntryPage\" data-tooltip=\"Owner of the big restaurant. Kind and generous. He was Magistrate Fan&#x27;s friend and knew about the ritual.\">Wang Wu</a>'s delivery carts. <b class=\"roll\">1D10+5</b> soldiers have deserted their posts to eat; almost all are <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.z7COKPNBiuvc4WWE\" data-id=\"z7COKPNBiuvc4WWE\" data-type=\"JournalEntryPage\" data-tooltip=\"Chinese soldiers whose general joined the Mongols, so they did too. They guard the warships. Ordinary homesick men.\">Song turncoats</a>; their <b>centurion</b> invites the party to join them.</p><p>Leave a few jars and some meat here; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> takes the carts from ship to ship. The fishermen slip off the carts into the water to hole the hulls; the wanderers board to deal with the crews. Meanwhile the soldiers talk: home towns and families (the centurion has two small children), old trades (farmers, fishermen, pedlars), \"we just followed our general; he surrendered, so we are Mongols now\", and how the Mongols treat Song men like pigs and dogs. <b>Each topic</b>, secretly roll the centurion's <b class=\"roll\">Listen 50</b> for all of them; <b>two successes</b> and he notices the ships: \"When the farthest ship began to rock, the centurion came back from his dream of wine and grease to the cold. He gripped his weapon and stared at you in disbelief; the others came awake too, though the drink made their hands shake.\"</p><ul><li>Combat. If the party poisoned the food, every soldier dies one round later.</li><li>Soldiers: HP 10, STR 60, DEX 50, Blade 40, no armour, DB 0.</li><li>Any soldier but the centurion below half HP leaves the fight to raise the alarm. Distance starts at 0; at 2 he is away. Each round he rolls <b class=\"roll\">DEX</b> to gain 1; a PC needs a combined <b class=\"roll\">DEX + fighting skill</b> to stop and strike him; bows need no DEX roll.</li><li><b>One escapes</b> = alarm: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> sends men at once; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a>, as commander of the vanguard, is executed under military law; every fisherman in the raid dies when the relief arrives. <b>None escapes</b>: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a> has time to leave; fishermen's losses by a GM 1D100.</li></ul><blockquote class=\"read\">The Han is blacker still at night under the low cloud, a pool of black water deep enough to eat a man. It has: Song flesh and Mongol flesh, men's blood and women's, the bones of wanderers, travellers, fishermen and generals crunched and swallowed. And now these monsters that boasted of conquering seas will sleep on its bank and never again grind a single inch of ground for their great lord.</blockquote><p>Afterwards the assassination is still possible: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a>'s wound worsens and he seeks a cure more desperately.</p><h2>West dock: the Pavilion of the Untied Pendant <span class=\"zh-tag\">西码头 · 解佩亭</span></h2><p>On the north bank, named for Zheng Jiaofu and the goddess; once a place for viewing the river, now ruined, reeking. Rotting corpses and the stone lie under the debris; <b class=\"roll\">STR</b> to shift it. HO3 finds a token of <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Captain Liu</a>'s here, suggesting his death. <b>The bodies</b>: swollen, discoloured, unrecognisable, marks of violent impact, wounds a pulp: SAN 1/1D3; <b class=\"roll\">Spot Hidden</b>: prison clothes, tattooed faces. <b>The stone</b>: strange, twisting and rounded, full of holes; <b class=\"roll\">Idea / EDU</b>: a Grand Lake Stone, the Daoist \"cave-heaven\"; Spot Hidden on the base: the seal \"七宝行 Seven Treasures\".</p><h2>\"The goddess comes in dreams\" (night, anywhere on the bank) <span class=\"zh-tag\">神女入梦来</span></h2><p>Fog and dim moon; someone wades into the river and stops only when the water is at their shoulders. <b>Not stopped</b>: next moment a spine pierces the chest. The rite takes two rounds — one to pierce, one to inject; pulled out between them the victim dies on the spot. After two rounds the spine detaches from whatever it joins below and leaves a lump on the body; the victim walks away. Stop them now and they are already dead but not yet turned: no response, and any damage kills. <b>Stopped</b> (<b class=\"roll\">DEX</b>): they wake as from a dream — they were asleep at home a moment ago; they have been meeting the Lady of the Han in dreams night after night.</p><h2>The reeds: forcing the crossing <span class=\"zh-tag\">芦苇荡 · 三惑迷津</span></h2><p>If the party tries to cross without dealing with <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a>: three PCs and one boatman only. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a> prefers dreams to fighting. <b>Each failed temptation</b> is answered with reality: they wake in the freezing Han, the boat capsized, the boatman gone, spines circling — swim and fight for one round before the next dream takes them. Three dreams (read-aloud texts in the handouts page \"The three temptations\"):</p><ul><li><b>1 · The River Lord's dream 河伯入梦</b>: beyond the fog, calm open water; a giant turtle surfaces bearing a white-haired immortal fishing with a straight hook, three stools, a tea table, a bucket of small fish. \"I am He Bo 冯夷, fishing for all the world. I waited five hundred years for the first fish, three hundred for the second…\" A fish in the bucket swells to the size of a warship and swims off. \"Mortal cares are heavy; stay and fish with me? One of these fish is a hundred years; one would feed both banks!\" <b>Accept = all become <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.LtakWF2cG5lBaOaU\" data-id=\"LtakWF2cG5lBaOaU\" data-type=\"JournalEntryPage\" data-tooltip=\"People killed by the river monster and brought back. By day they look normal. At night they become monsters with spines.\">Undying Servants</a>, everyone LOST.</b> Refuse and the dream breaks, then the next begins.</li><li><b>2 · The goddess unties her pendant 神女解佩</b>: a goddess in bright robes walks on the fog and tells her story — a maid given to King Zhao of Zhou, drowned with him when the Chu sank the boat, \"and do you know what lies on the bed of the Han? Ghosts and dragons waiting to gnaw my flesh. That is the price of loyalty.\" She seizes a random PC and shows a hideous twisted face: SAN 1/1D3; then, composed again, invites them: the Song is finished, how long will the Mongols last? Drift with her. <b>Accept = LOST.</b> Refuse and she gives the seized PC a jade pendant: its holder is not attacked by <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a> this round.</li><li><b>3 · The <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Many-Headed Fish 何罗鱼</a></b>: a fish with one head and ten bodies rises, crying like a bird, the ten bodies swimming ten ways and shaking the whole river. <b class=\"roll\">POW</b>: fail and you believe you are a fish and leap in; others may <b class=\"roll\">STR</b> to hold you while feeling the same pull. Twice. Whoever still knows they are human finds the weapon in their hand and the fish before them. The dream ends when they attack: they are washed up on the Southbright shore.</li></ul><p>→ <b>Ending 2</b>.</p>"
+      "content": "<h1>The riverbank <span class=\"zh-tag\">汉江沿岸</span></h1><p>The Mongols garrison the high dock walls; few soldiers near the water itself. East dock: fishermen's huts. West dock: several Mongol warships moored, and desolation — a tall tower, a ruined pavilion, endless slender reeds.</p><h2>East dock: the fishermen's huts <span class=\"zh-tag\">东码头 · 渔民棚屋</span></h2><p>A straggle of huts along the dock edge. The fishermen are warm even in want: tea and salt fish. Boats: the Mongols forbid any private boat, and nobody could sail in this fog anyway. The warships: \"the Mongols can't build ships and the Song craftsmen they dragged off are no masters — that keel, that deck, those gunwales — anyone who knew his trade could snap them.\" <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.VVe68vSiigWxjBs9\" data-id=\"VVe68vSiigWxjBs9\" data-type=\"JournalEntryPage\" data-tooltip=\"The Chinese magistrate who led the defence of Fencewall. He is dead: he hanged himself the night the city fell. People loved him.\">Magistrate Fan</a>: \"took a crowd to the west dock the other day, sacrificing to some god, maybe.\" Strange things: people climbing out of the Han at night; whole families running to the bank; \"a dragon — I saw it lift its head and stare at the Mongols on the shore!\" <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a>: \"a fine young gentleman washed up a few nights ago, unhurt but for a bruised wound on his back crawling with red lines.\" A boatman: <b><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.6cmk3406bUi3oLcV\" data-id=\"6cmk3406bUi3oLcV\" data-type=\"JournalEntryPage\" data-tooltip=\"Ling Xuchun&#x27;s older brother, leader of the fishermen. He is dying: his wound is rotting and has green mould.\">Ling Daiqiu</a></b>, their undisputed leader.</p><p>The fishermen will not join the raid unless <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.6cmk3406bUi3oLcV\" data-id=\"6cmk3406bUi3oLcV\" data-type=\"JournalEntryPage\" data-tooltip=\"Ling Xuchun&#x27;s older brother, leader of the fishermen. He is dying: his wound is rotting and has green mould.\">Ling Daiqiu</a> asks them. With him, plan it here: on the feast night the ships are thinly held; the fishermen and local wanderers deal with the ships and their crews, the party keeps the shore guard busy. \"Seven men on each ship, nearly thirty on the dock; half that on feast night. You gentlemen can't swim, so keep the shore men busy — drink and eat with them till they're stupid! We'll slip aboard and hole their hulls, then a fire to burn their southern dream!\"</p><h2>The Mongol warships: \"Sink the ships, deny the crossing\" <span class=\"zh-tag\">蒙古战船驻扎地 · 沉舟绝渡</span></h2><p>Moored by the east dock, too well patrolled to approach — except on the night of the feast (17th), while <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> lives. The party goes in with <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.7lw9Zd5s6H0iHzgn\" data-id=\"7lw9Zd5s6H0iHzgn\" data-type=\"JournalEntryPage\" data-tooltip=\"Owner of the big restaurant. Kind and generous. He was Magistrate Fan&#x27;s friend and knew about the ritual.\">Wang Wu</a>'s delivery carts. <b class=\"roll\">1D10+5</b> soldiers have deserted their posts to eat; almost all are <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.z7COKPNBiuvc4WWE\" data-id=\"z7COKPNBiuvc4WWE\" data-type=\"JournalEntryPage\" data-tooltip=\"Chinese soldiers whose general joined the Mongols, so they did too. They guard the warships. Ordinary homesick men.\">Song turncoats</a>; their <b>centurion</b> invites the party to join them.</p><p>Leave a few jars and some meat here; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> takes the carts from ship to ship. The fishermen slip off the carts into the water to hole the hulls; the wanderers board to deal with the crews. Meanwhile the soldiers talk: home towns and families (the centurion has two small children), old trades (farmers, fishermen, pedlars), \"we just followed our general; he surrendered, so we are Mongols now\", and how the Mongols treat Song men like pigs and dogs. <b>Each topic</b>, secretly roll the centurion's <b class=\"roll\">Listen 50</b> for all of them; <b>two successes</b> and he notices the ships: \"When the farthest ship began to rock, the centurion came back from his dream of wine and grease to the cold. He gripped his weapon and stared at you in disbelief; the others came awake too, though the drink made their hands shake.\"</p><ul><li>Combat. If the party poisoned the food, every soldier dies one round later.</li><li>Soldiers: HP 10, STR 60, DEX 50, Blade 40, no armour, DB 0.</li><li>Any soldier but the centurion below half HP leaves the fight to raise the alarm. Distance starts at 0; at 2 he is away. Each round he rolls <b class=\"roll\">DEX</b> to gain 1; a PC needs a combined <b class=\"roll\">DEX + fighting skill</b> to stop and strike him; bows need no DEX roll.</li><li><b>One escapes</b> = alarm: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> sends men at once; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a>, as commander of the vanguard, is executed under military law; every fisherman in the raid dies when the relief arrives. <b>None escapes</b>: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a> has time to leave; fishermen's losses by a GM 1D100.</li></ul><blockquote class=\"read\">The Han is blacker still at night under the low cloud, a pool of black water deep enough to eat a man. It has: Song flesh and Mongol flesh, men's blood and women's, the bones of wanderers, travellers, fishermen and generals crunched and swallowed. And now these monsters that boasted of conquering seas will sleep on its bank and never again grind a single inch of ground for their great lord.</blockquote><p>Afterwards the assassination is still possible: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a>'s wound worsens and he seeks a cure more desperately.</p><h2>West dock: the Pavilion of the Untied Pendant <span class=\"zh-tag\">西码头 · 解佩亭</span></h2><p>On the north bank, named for Zheng Jiaofu and the goddess; once a place for viewing the river, now ruined, reeking. Rotting corpses and the stone lie under the debris; <b class=\"roll\">STR</b> to shift it. HO3 finds a token of <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Captain Liu</a>'s here, suggesting his death. <b>The bodies</b>: swollen, discoloured, unrecognisable, marks of violent impact, wounds a pulp: SAN 1/1D3; <b class=\"roll\">Spot Hidden</b>: prison clothes, tattooed faces. <b>The stone</b>: strange, twisting and rounded, full of holes; <b class=\"roll\">Idea / EDU</b>: a Grand Lake Stone, the Daoist \"cave-heaven\"; Spot Hidden on the base: the seal \"七宝行 Seven Treasures\".</p><h2>\"The goddess comes in dreams\" (night, anywhere on the bank) <span class=\"zh-tag\">神女入梦来</span></h2><p>Fog and dim moon; someone wades into the river and stops only when the water is at their shoulders. <b>Not stopped</b>: next moment a spine pierces the chest. The rite takes two rounds — one to pierce, one to inject; pulled out between them the victim dies on the spot. After two rounds the spine detaches from whatever it joins below and leaves a lump on the body; the victim walks away. Stop them now and they are already dead but not yet turned: no response, and any damage kills. <b>Stopped</b> (<b class=\"roll\">DEX</b>): they wake as from a dream — they were asleep at home a moment ago; they have been meeting the Lady of the Han in dreams night after night.</p><h2>The reeds: forcing the crossing <span class=\"zh-tag\">芦苇荡 · 三惑迷津</span></h2><p>If the party tries to cross without dealing with <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a>: the four investigators and one boatman. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a> prefers dreams to fighting. <b>Each failed temptation</b> is answered with reality: they wake in the freezing Han, the boat capsized, the boatman gone, spines circling — swim and fight for one round before the next dream takes them. Three dreams (read-aloud texts in the handouts page \"The three temptations\"):</p><ul><li><b>1 · The River Lord's dream 河伯入梦</b>: beyond the fog, calm open water; a giant turtle surfaces bearing a white-haired immortal fishing with a straight hook, three stools, a tea table, a bucket of small fish. \"I am He Bo 冯夷, fishing for all the world. I waited five hundred years for the first fish, three hundred for the second…\" A fish in the bucket swells to the size of a warship and swims off. \"Mortal cares are heavy; stay and fish with me? One of these fish is a hundred years; one would feed both banks!\" <b>Accept = all become <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.LtakWF2cG5lBaOaU\" data-id=\"LtakWF2cG5lBaOaU\" data-type=\"JournalEntryPage\" data-tooltip=\"People killed by the river monster and brought back. By day they look normal. At night they become monsters with spines.\">Undying Servants</a>, everyone LOST.</b> Refuse and the dream breaks, then the next begins.</li><li><b>2 · The goddess unties her pendant 神女解佩</b>: a goddess in bright robes walks on the fog and tells her story — a maid given to King Zhao of Zhou, drowned with him when the Chu sank the boat, \"and do you know what lies on the bed of the Han? Ghosts and dragons waiting to gnaw my flesh. That is the price of loyalty.\" She seizes a random PC and shows a hideous twisted face: SAN 1/1D3; then, composed again, invites them: the Song is finished, how long will the Mongols last? Drift with her. <b>Accept = LOST.</b> Refuse and she gives the seized PC a jade pendant: its holder is not attacked by <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a> this round.</li><li><b>3 · The <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Many-Headed Fish 何罗鱼</a></b>: a fish with one head and ten bodies rises, crying like a bird, the ten bodies swimming ten ways and shaking the whole river. <b class=\"roll\">POW</b>: fail and you believe you are a fish and leap in; others may <b class=\"roll\">STR</b> to hold you while feeling the same pull. Twice. Whoever still knows they are human finds the weapon in their hand and the fish before them. The dream ends when they attack: they are washed up on the Southbright shore.</li></ul><p>→ <b>Ending 2</b>.</p>"
      },
      "ownership": {
       "default": -1
@@ -18615,7 +18814,7 @@
      },
      "text": {
       "format": 1,
-      "content": "<h1>The Watchtower: the last night <span class=\"zh-tag\">塔楼 · 决战</span></h1><p>The night of the lockdown, or the night the party chooses to end it. <b>Show the players the rules card \"The Watchtower\".</b> The tower is about fifteen zhang (50 m), all timber; climbing it is <b class=\"roll\">CON</b>. Two soldiers below and one above. If <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.iRyQyeK7dNJr8dJf\" data-id=\"iRyQyeK7dNJr8dJf\" data-type=\"JournalEntryPage\" data-tooltip=\"Magistrate Fan&#x27;s nephew, about 28, a scholar. He opened the gates to the Mongols and now runs the town for them. He looks like a traitor.\">Commander Fan</a> was executed his head hangs from the tower: SAN 0/1.</p><h2>Preparation <span class=\"zh-tag\">准备阶段</span></h2><ul><li><b>HO1</b> meets the boatman alone in the reeds. Unless the party neither killed <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> nor sank the ships, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a> is there chatting with the boatman: he wants to be bait with HO1, for friendship, not gain. If HO1 never won the monk's golden kasaya, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a> can hand it over (drop this to raise difficulty). HO1 may leave him on the bank. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a>: \"Could you really leave a helpless civilian like me in this den of wolves? Take me with you, hero — I cannot close my eyes at night in this town. If you succeed I cross with you; if you fail I have no foothold here either. Let us gamble together.\"</li><li><b>HO2</b>: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.ZheI0Mq8zL30UzFy\" data-id=\"ZheI0Mq8zL30UzFy\" data-type=\"JournalEntryPage\" data-tooltip=\"HO2&#x27;s foster brother. He pretends to be a doctor. He cannot heal and cannot fight. He sells fake medicine to rich people, steals from them, and gives the money to the poor.\">Doctor Yue</a>, if alive, walks HO2 to the foot of the tower and confesses: \"I was at the river the day Fencewall surrendered. I should not have gone. If I had not come to spy on the bank pretending to be a messenger, if the men preparing the rite had not seen me, if they had not started early… <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Captain Liu</a> and his men would have crossed safely.\"</li><li><b>HO3</b>: on the tower, close enough to touch the sky, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> talks to ease the nerves: what HO3 will do afterwards; what he himself now is.</li></ul><h2>The fight <span class=\"zh-tag\">战斗</span></h2><p><b>HO1 on the water</b>: through the fog, two spine attacks before mid-river (the boatman dodges automatically). Then in the boat's light HO1 and the boatman see <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a>: <b>SAN 1D3/1D20</b>; HO1 does not go mad (for the story's sake).</p><blockquote class=\"read\">As on the night you first tried to leave, a leaf of a boat slides out over the heaving Han. The fog swallows everything; under the water, a muffled roaring. Thin quick shadows flick beneath the surface and in a blink break it, driving at the boat. The boatman leans on his pole, the hull swings, and two spines miss. Then something vast rises slowly under the water: an oval, slug-like body bristling with metallic spines that throw back colours like oil on water; one end foul as a catfish, porous and unclean; three eye-stalks growing from its head with huge eyeballs at their ends; under its belly hundreds of pale short feet, working. And beside your boat one spine waits.</blockquote><ul><li>One spine in the river each round, DEX order. HO1 in the boat: the spine attacks the boat (boatman rolls <b class=\"roll\">Boat</b>; <b>boat HP 20</b>, sunk at 0). HO1 in the air (Fire-Cloak): 1D2 for the target. <b>Cutting off a spine</b>: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a> cannot attack with one next round, and <b>loses 8 HP per spine</b>.</li><li>Each round HO1 either <b>signals</b> (fire; gunpowder needs <b class=\"roll\">Luck</b> in the wet fog; the Fire-Cloak makes HO1 the beacon) or attacks the spine.</li><li><b>HO2 at the tower's foot</b>: each round <b class=\"roll\">1D3+2</b> Undying come, in monster form (SAN 1/1D8 first sight, 1/1D4 if seen before). HO2 acts first: <b class=\"roll\">DEX</b> — fail / success / Extreme / critical = 1 / 2 / 3 / 4 actions; each action an <b class=\"roll\">Acupoint Strike</b> (+10% with the needles) that <b>kills one Undying outright</b>. Other wanderers can hold Servants but not kill them (they do not know the spot, or cannot hit it); blocked and unkilled Servants carry to the next round; unblocked ones attack HO2.</li><li><b>HO3 on the tower</b>: may shoot only in a round HO1 signals: <b class=\"roll\">Bow</b> at <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a>; the fire shows only a rough position, so <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> <b class=\"roll\">Spot Hidden</b> for the water — success gives HO3 a bonus die. HO3 is nearest the Dream-Call: <b class=\"roll\">POW</b> every three rounds, fail = temporary insanity.</li></ul><p class=\"gmnote\"><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a>: give it about 40–60 HP for the table (each severed spine −8; each God-Arm arrow 1D8+2 with a Hard success doubling). It is a long way off: without the bow nothing on the bank reaches it. Spine: HP 10 (shared with the body), DEX 50, attack 40, 2+1D5, armour 4; fire ignores the armour.</p><p><b>At 0 HP</b>: from the boat HO1 watches the fluids drain from the body and the husk crumble to dust; HO3 feels the calling that has been in his head for a week stop; every Servant at HO2's feet turns and leaves. The fog lifts from the river, and across the water Southbright stands clear.</p>"
+      "content": "<h1>The Watchtower: the last night <span class=\"zh-tag\">塔楼 · 决战</span></h1><p>The night of the lockdown, or the night the party chooses to end it. <b>Show the players the rules card \"The Watchtower\".</b> The tower is about fifteen zhang (50 m), all timber; climbing it is <b class=\"roll\">CON</b>. Two soldiers below and one above. If <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.iRyQyeK7dNJr8dJf\" data-id=\"iRyQyeK7dNJr8dJf\" data-type=\"JournalEntryPage\" data-tooltip=\"Magistrate Fan&#x27;s nephew, about 28, a scholar. He opened the gates to the Mongols and now runs the town for them. He looks like a traitor.\">Commander Fan</a> was executed his head hangs from the tower: SAN 0/1.</p><h2>Preparation <span class=\"zh-tag\">准备阶段</span></h2><ul><li><b>HO1</b> meets the boatman alone in the reeds. Unless the party neither killed <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.BygFZ7MZYbj4xnC1\" data-id=\"BygFZ7MZYbj4xnC1\" data-type=\"JournalEntryPage\" data-tooltip=\"The Mongol commander. Very big, very strong, very smart. HO1 cut his shoulder with a poisoned sword, and the wound will never heal (every roll he makes has a penalty die).\">Ashu</a> nor sank the ships, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a> is there chatting with the boatman: he wants to be bait with HO1, for friendship, not gain. If HO1 never won the monk's golden kasaya, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a> can hand it over (drop this to raise difficulty). HO1 may leave him on the bank. <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.wSbtdcew4pswLyxo\" data-id=\"wSbtdcew4pswLyxo\" data-type=\"JournalEntryPage\" data-tooltip=\"A Chinese general who now serves the Mongols. He is HO1&#x27;s old classmate: they had the same sword teacher for one year. He is polite, clever and afraid of dying.\">Duan</a>: \"Could you really leave a helpless civilian like me in this den of wolves? Take me with you, hero — I cannot close my eyes at night in this town. If you succeed I cross with you; if you fail I have no foothold here either. Let us gamble together.\"</li><li><b>HO2</b>: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.ZheI0Mq8zL30UzFy\" data-id=\"ZheI0Mq8zL30UzFy\" data-type=\"JournalEntryPage\" data-tooltip=\"HO2&#x27;s foster brother. He pretends to be a doctor. He cannot heal and cannot fight. He sells fake medicine to rich people, steals from them, and gives the money to the poor.\">Doctor Yue</a>, if alive, walks HO2 to the foot of the tower and confesses: \"I was at the river the day Fencewall surrendered. I should not have gone. If I had not come to spy on the bank pretending to be a messenger, if the men preparing the rite had not seen me, if they had not started early… <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Captain Liu</a> and his men would have crossed safely.\"</li><li><b>HO3</b>: on the tower, close enough to touch the sky, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> talks to ease the nerves: what HO3 will do afterwards; what he himself now is.</li></ul><h2>The fight <span class=\"zh-tag\">战斗</span></h2><p><b>HO1 on the water</b>: through the fog, two spine attacks before mid-river (the boatman dodges automatically). Then in the boat's light HO1 and the boatman see <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a>: <b>SAN 1D3/1D20</b>; HO1 does not go mad (for the story's sake).</p><blockquote class=\"read\">As on the night you first tried to leave, a leaf of a boat slides out over the heaving Han. The fog swallows everything; under the water, a muffled roaring. Thin quick shadows flick beneath the surface and in a blink break it, driving at the boat. The boatman leans on his pole, the hull swings, and two spines miss. Then something vast rises slowly under the water: an oval, slug-like body bristling with metallic spines that throw back colours like oil on water; one end foul as a catfish, porous and unclean; three eye-stalks growing from its head with huge eyeballs at their ends; under its belly hundreds of pale short feet, working. And beside your boat one spine waits.</blockquote><ul><li>One spine in the river each round, DEX order. HO1 in the boat: the spine attacks the boat (boatman rolls <b class=\"roll\">Boat</b>; <b>boat HP 20</b>, sunk at 0). HO1 in the air (Fire-Cloak): 1D2 for the target. <b>Cutting off a spine</b>: <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a> cannot attack with one next round, and <b>loses 8 HP per spine</b>.</li><li>Each round HO1 either <b>signals</b> (fire; gunpowder needs <b class=\"roll\">Luck</b> in the wet fog; the Fire-Cloak makes HO1 the beacon) or attacks the spine.</li><li><b>HO2 and HO4 at the tower's foot</b>: each round <b class=\"roll\">1D3+2</b> Undying come, in monster form (SAN 1/1D8 first sight, 1/1D4 if seen before). HO2 acts first: <b class=\"roll\">DEX</b> — fail / success / Extreme / critical = 1 / 2 / 3 / 4 actions; each action an <b class=\"roll\">Acupoint Strike</b> (+10% with the needles) that <b>kills one Undying outright</b>. Other wanderers can hold Servants but not kill them (they do not know the spot, or cannot hit it); blocked and unkilled Servants carry to the next round; unblocked ones attack HO2.</li><li><b>HO3 on the tower</b>: may shoot only in a round HO1 signals: <b class=\"roll\">Bow</b> at <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a>; the fire shows only a rough position, so <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Liu</a> <b class=\"roll\">Spot Hidden</b> for the water — success gives HO3 a bonus die. HO3 is nearest the Dream-Call: <b class=\"roll\">POW</b> every three rounds, fail = temporary insanity.</li></ul><p class=\"gmnote\"><a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.IoNhkkZNuzZjT3DF\" data-id=\"IoNhkkZNuzZjT3DF\" data-type=\"JournalEntryPage\" data-tooltip=\"The monster in the river: a giant slug with metal spines and three eyes on stalks. It makes the fog. In the Chinese books it is called the He Luo fish.\">Gla'aki</a>: give it about 40–60 HP for the table (each severed spine −8; each God-Arm arrow 1D8+2 with a Hard success doubling). It is a long way off: without the bow nothing on the bank reaches it. Spine: HP 10 (shared with the body), DEX 50, attack 40, 2+1D5, armour 4; fire ignores the armour.</p><p><b>At 0 HP</b>: from the boat HO1 watches the fluids drain from the body and the husk crumble to dust; HO3 feels the calling that has been in his head for a week stop; every Servant at HO2's feet turns and leaves. The fog lifts from the river, and across the water Southbright stands clear.</p>"
      },
      "ownership": {
       "default": -1
@@ -18826,7 +19025,7 @@
      },
      "text": {
       "format": 1,
-      "content": "<h2>From the theatre to the reeds <span class=\"zh-tag\">李家瓦子至芦苇荡</span></h2><p>When <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> bolts from the Li Family Theatre 李家瓦子, switch to this chase map. <strong>Start:</strong> Bluecliff, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Captain Liu</a>, Shen and Xie at <strong>1</strong>; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn 秋筠</a> at <strong>3</strong>. Use these fixed positions; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> is already on the gallery roof and does not roll for starting there.</p><p><strong>Reveal the route:</strong> Stops 6–9 and the routes to them start hidden. Use a player account on the table TV; the Keeper’s own view can show hidden tiles. Drag <strong>Reveal Next Chase Stop</strong> from the Macros directory to your hotbar. With this scene open, run it when anyone — <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> or a pursuer — first reaches each hidden stop (6–9) in order. It reveals the next hidden stop and its incoming path after the highest visible stop, or starts at 6 if none is visible. Use the individual controls below if you need to reveal a stop out of order.</p><p>To show or hide a specific stop or the street shortcut on the table TV, run <strong>Show or Hide Chase Stops</strong> and select it. Use <strong>Hide all</strong> in that dialog or run <strong>Hide Chase Stops</strong> to hide stops 6–9 and the shortcut again. This does not move any tokens.</p><p><strong>Street shortcut (GM invention, not a CoC7 rulebook rule):</strong> When <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> reaches stop 5, a player may roll <strong>Navigate, Idea or Spot Hidden</strong> to guess where she is heading. On a success, run <strong>Reveal Whole Chase Route</strong> from the Macros directory to reveal stops 6–9, their paths and the shortcut all at once. Any pursuer still at stop 1 or 2 can then leave by the theatre gate and reach stop 7 for <strong>2 moves, no roll</strong>. Pursuers already on the roofs must follow the main route stop by stop. A pursuer who reaches 7 before <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> can wait to cut her off.</p><p><strong>Speed check:</strong> Each runner rolls CON once. Failure: MOV −1; Regular or Hard success: no change; Extreme or Critical success: MOV +1. Use adjusted MOV for this chase only. Keep the fixed opening positions rather than dropping runners by speed.</p><p><strong>Rounds:</strong> Take turns in descending DEX order. Each runner gets <strong>1 + (their adjusted MOV − the slowest runner’s adjusted MOV)</strong> movement actions per round. Every location costs 1 move to enter; the map marks which entries also require a roll. Spend one or two extra actions for one or two bonus dice on a cautious hazard check. At the same location, spend an action to try to grab or stop <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a>; sharing a box does not itself catch her.</p><p><strong>Hazards:</strong> Check the roll as each runner enters a marked location. On failure, they get through but lose 1D3 movement actions (carry any deficit into later rounds) and suffer the listed fall damage where applicable. At 6, a failed jump puts them at street level; the route continues at 7.</p><ol><li><strong>Tea room:</strong> 1 move, no roll.</li><li><strong>Courtyard (Dry pool):</strong> 1 move, no roll.</li><li><strong>Gallery roof:</strong> 1 move plus roll — Climb or Jump.</li><li><strong>Stage roof (Rotten tiles):</strong> 1 move plus roll — DEX; on failure, fall for 1D6 damage.</li><li><strong>Festival arch (彩楼):</strong> 1 move plus roll — Climb or Jump; on failure, fall for 1D6 damage.</li><li><strong>Gap over the alley:</strong> 1 move plus roll — Jump; on failure, fall to street level for 1D6 damage.</li><li><strong>Front Street (Crowd with a Mongol patrol):</strong> 1 move plus roll — DEX or Stealth.</li><li><strong>Riverside alley:</strong> 1 move, no roll.</li><li><strong>The reeds:</strong> 1 move, no roll — <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> escapes.</li></ol><p><strong>End:</strong> If <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> reaches 9 before she is stopped, she disappears into the reeds 芦苇荡. If they stop her first, return to the theatre notes for the confrontation.</p>"
+      "content": "<h2>From the theatre to the reeds <span class=\"zh-tag\">李家瓦子至芦苇荡</span></h2><p>When <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> bolts from the Li Family Theatre 李家瓦子, switch to this chase map. <strong>Start:</strong> Bluecliff, <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.J2ulEKIJSG9Vnay5\" data-id=\"J2ulEKIJSG9Vnay5\" data-type=\"JournalEntryPage\" data-tooltip=\"HO3&#x27;s best friend since childhood, and the officer who led HO3&#x27;s soldiers. He drowned with them on 3 January and came back alive, but changed: no heartbeat, cannot be poisoned, a red web mark on his back. He does not understand what happened to him.\">Captain Liu</a>, Shen, Xie and Ling at <strong>1</strong>; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn 秋筠</a> at <strong>3</strong>. Use these fixed positions; <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> is already on the gallery roof and does not roll for starting there.</p><p><strong>Reveal the route:</strong> Stops 6–9 and the routes to them start hidden. Use a player account on the table TV; the Keeper’s own view can show hidden tiles. Drag <strong>Reveal Next Chase Stop</strong> from the Macros directory to your hotbar. With this scene open, run it when anyone — <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> or a pursuer — first reaches each hidden stop (6–9) in order. It reveals the next hidden stop and its incoming path after the highest visible stop, or starts at 6 if none is visible. Use the individual controls below if you need to reveal a stop out of order.</p><p>To show or hide a specific stop or the street shortcut on the table TV, run <strong>Show or Hide Chase Stops</strong> and select it. Use <strong>Hide all</strong> in that dialog or run <strong>Hide Chase Stops</strong> to hide stops 6–9 and the shortcut again. This does not move any tokens.</p><p><strong>Street shortcut (GM invention, not a CoC7 rulebook rule):</strong> When <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> reaches stop 5, a player may roll <strong>Navigate, Idea or Spot Hidden</strong> to guess where she is heading. On a success, run <strong>Reveal Whole Chase Route</strong> from the Macros directory to reveal stops 6–9, their paths and the shortcut all at once. Any pursuer still at stop 1 or 2 can then leave by the theatre gate and reach stop 7 for <strong>2 moves, no roll</strong>. Pursuers already on the roofs must follow the main route stop by stop. A pursuer who reaches 7 before <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> can wait to cut her off.</p><p><strong>Speed check:</strong> Each runner rolls CON once. Failure: MOV −1; Regular or Hard success: no change; Extreme or Critical success: MOV +1. Use adjusted MOV for this chase only. Keep the fixed opening positions rather than dropping runners by speed.</p><p><strong>Rounds:</strong> Take turns in descending DEX order. Each runner gets <strong>1 + (their adjusted MOV − the slowest runner’s adjusted MOV)</strong> movement actions per round. Every location costs 1 move to enter; the map marks which entries also require a roll. Spend one or two extra actions for one or two bonus dice on a cautious hazard check. At the same location, spend an action to try to grab or stop <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a>; sharing a box does not itself catch her.</p><p><strong>Hazards:</strong> Check the roll as each runner enters a marked location. On failure, they get through but lose 1D3 movement actions (carry any deficit into later rounds) and suffer the listed fall damage where applicable. At 6, a failed jump puts them at street level; the route continues at 7.</p><ol><li><strong>Tea room:</strong> 1 move, no roll.</li><li><strong>Courtyard (Dry pool):</strong> 1 move, no roll.</li><li><strong>Gallery roof:</strong> 1 move plus roll — Climb or Jump.</li><li><strong>Stage roof (Rotten tiles):</strong> 1 move plus roll — DEX; on failure, fall for 1D6 damage.</li><li><strong>Festival arch (彩楼):</strong> 1 move plus roll — Climb or Jump; on failure, fall for 1D6 damage.</li><li><strong>Gap over the alley:</strong> 1 move plus roll — Jump; on failure, fall to street level for 1D6 damage.</li><li><strong>Front Street (Crowd with a Mongol patrol):</strong> 1 move plus roll — DEX or Stealth.</li><li><strong>Riverside alley:</strong> 1 move, no roll.</li><li><strong>The reeds:</strong> 1 move, no roll — <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> escapes.</li></ol><p><strong>End:</strong> If <a class=\"content-link npc-link\" draggable=\"true\" data-link data-uuid=\"JournalEntry.EXjALCe12pcGQx5D.JournalEntryPage.uZhGfL5ZrQRSqcRm\" data-id=\"uZhGfL5ZrQRSqcRm\" data-type=\"JournalEntryPage\" data-tooltip=\"A young woman in a white veil living in the ruined theatre. She says she wants to cross the river to her husband. She is lying.\">Autumn</a> reaches 9 before she is stopped, she disappears into the reeds 芦苇荡. If they stop her first, return to the theatre notes for the confrontation.</p>"
      },
      "ownership": {
       "default": -1
@@ -19485,7 +19684,36 @@
      "enabled": true
     }
    },
-   "tokens": [],
+   "tokens": [
+    {
+     "_id": "2datjUUnhwmhi376",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 128,
+     "y": 768,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    }
+   ],
    "walls": [],
    "lights": [],
    "notes": [],
@@ -19559,7 +19787,36 @@
      "enabled": true
     }
    },
-   "tokens": [],
+   "tokens": [
+    {
+     "_id": "Ih4MOEE8Wk7GZ8xF",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 128,
+     "y": 768,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    }
+   ],
    "walls": [],
    "lights": [],
    "notes": [],
@@ -19633,7 +19890,36 @@
      "enabled": true
     }
    },
-   "tokens": [],
+   "tokens": [
+    {
+     "_id": "gu0vOzCVOd1iLbwG",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 128,
+     "y": 768,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    }
+   ],
    "walls": [],
    "lights": [],
    "notes": [],
@@ -19773,6 +20059,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_wanderer.webp"
      },
      "x": 1280,
+     "y": 1740,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "MnAe3T0979TFsdl6",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 1472,
      "y": 1740,
      "width": 1,
      "height": 1,
@@ -20100,6 +20414,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_merchant.webp"
      },
      "x": 2035,
+     "y": 1305,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "Vyh7fTvoOOEK8X3Z",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 2201,
      "y": 1305,
      "width": 1,
      "height": 1,
@@ -20615,6 +20957,34 @@
      "flags": {}
     },
     {
+     "_id": "YTnpby2HfH9njJjp",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 486,
+     "y": 819,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "3iceC2ea3t9mVMrl",
      "name": "骑兵 Horseman 1",
      "actorId": "sMAiUNPacfgVOBNK",
@@ -20922,6 +21292,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 486,
+     "y": 1299,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "g4kLIc89CLqD7IBU",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 576,
      "y": 1299,
      "width": 1,
      "height": 1,
@@ -21409,6 +21807,34 @@
      "flags": {}
     },
     {
+     "_id": "08FCW06pww7PhVJj",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 2764,
+     "y": 358,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "guy0zSvedZIiGKOV",
      "name": "曲流 Winding Stream",
      "actorId": "cz33T31uYlNeFKCN",
@@ -21688,6 +22114,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 896,
+     "y": 819,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "zonbt1Wwh21nbyr3",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 774,
      "y": 819,
      "width": 1,
      "height": 1,
@@ -21991,7 +22445,7 @@
      "width": 1,
      "height": 1,
      "disposition": 1,
-     "hidden": true,
+     "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
      "displayBars": 50,
@@ -22673,7 +23127,7 @@
    },
    "sort": 1000000,
    "initial": null,
-   "description": "<p>行动轮用的城图：每天早/中/晚各一轮，把调查员标记拖到要去的地方。前街在下、后街在上、街口居中、衙署一带在左上、汉江沿岸在城外。</p><p>The town map for the action rounds: drag the investigator tokens to where they go each round. Front Street below, Back Street above, the Street Crossing between, the Magistracy quarter top-left, the riverbank outside the wall.</p><p><b>GM:</b> reveal Ling Xuchun 凌序春’s token once she joins the party. Each place label can also be shown or hidden. Run the macro “城图 Town map: places” (Macro Directory; drag it to your hotbar) and tick the places the players know. Five start hidden: the Wineshop, the Lings, the burning house, the widow’s house, the reeds.</p>",
+   "description": "<p>行动轮用的城图：每天早/中/晚各一轮，把调查员标记拖到要去的地方。前街在下、后街在上、街口居中、衙署一带在左上、汉江沿岸在城外。</p><p>The town map for the action rounds: drag the investigator tokens to where they go each round. Front Street below, Back Street above, the Street Crossing between, the Magistracy quarter top-left, the riverbank outside the wall.</p><p><b>GM:</b> all four investigator tokens, including Ling Xuchun 凌序春 (HO4), start visible. Each place label can also be shown or hidden. Run the macro “城图 Town map: places” (Macro Directory; drag it to your hotbar) and tick the places the players know. Five start hidden: the Wineshop, the Lings, the burning house, the widow’s house, the reeds.</p>",
    "playlist": "YpCxBKaF2V5yJedP",
    "playlistSound": "1bPiTvYhBY59l52e",
    "navOrder": 1000000,
@@ -22795,6 +23249,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 832,
+     "y": 844,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "o4CzzCtzYtLcnG00",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 921,
      "y": 844,
      "width": 1,
      "height": 1,
@@ -23289,8 +23771,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
      },
-     "x": 768,
-     "y": 486,
+     "x": 1152,
+     "y": 832,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -23327,7 +23809,7 @@
    },
    "sort": 1200000,
    "initial": null,
-   "description": "<p>前街上HO2家的分号：初访时关着门，两个伙计在里面忙。掌柜在柜台后；凌序春在柜台前为药价争吵（「求药」，初访时）。左侧是诊脉桌，左上是库房（两张古方），右侧是药炉与晾药架。</p><p>HO2's family branch on Front Street: shut on the first visit, two clerks busy inside. The manager is behind the counter. Pulse-taking table on the left, storeroom top-left (the two old recipes), stove and drying racks on the right. GM convenience: the shop layout is our own; the book only names who is there.</p><p>Book staging: Ling Xuchun 凌序春 argues over prices on the first visit (\"A plea for medicine\"). If she has already joined the party as a PC, keep her linked token for the player and skip the argument.</p>",
+   "description": "<p>前街上HO2家的分号：初访时关着门，两个伙计在里面忙。掌柜在柜台后；HO4凌序春与调查员从入口进来。左侧是诊脉桌，左上是库房（两张古方），右侧是药炉与晾药架。</p><p>HO2's family branch on Front Street: shut on the first visit, two clerks busy inside. The manager is behind the counter. Pulse-taking table on the left, storeroom top-left (the two old recipes), stove and drying racks on the right. GM convenience: the shop layout is our own; the book only names who is there.</p><p>HO4 Ling Xuchun 凌序春 starts with the investigators. Skip the book’s first-visit argument over medicine prices.</p>",
    "playlist": "YpCxBKaF2V5yJedP",
    "playlistSound": "jJw6DQrbF8UBxonO",
    "navOrder": 1200000,
@@ -23449,6 +23931,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 857,
+     "y": 921,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "OCcjQQmtcncpLQK7",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 947,
      "y": 921,
      "width": 1,
      "height": 1,
@@ -23740,9 +24250,37 @@
      "flags": {}
     },
     {
+     "_id": "JyfLDFgdZ0wBYGqn",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 998,
+     "y": 972,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "pGGFbycFDLORdvAN",
      "name": "不死仆从 Undying 1",
-     "actorId": "6cuZ2fchw56oQwoe",
+     "actorId": "4NDNnhnUTcyt2Acj",
      "actorLink": false,
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/servant.webp"
@@ -23770,7 +24308,7 @@
     {
      "_id": "fDH7ZGTVvV5nWSgj",
      "name": "不死仆从 Undying 2",
-     "actorId": "6cuZ2fchw56oQwoe",
+     "actorId": "4NDNnhnUTcyt2Acj",
      "actorLink": false,
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/servant.webp"
@@ -23798,7 +24336,7 @@
     {
      "_id": "kwzGBmFYBzT6UDQ3",
      "name": "不死仆从 Undying 3",
-     "actorId": "6cuZ2fchw56oQwoe",
+     "actorId": "4NDNnhnUTcyt2Acj",
      "actorLink": false,
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/servant.webp"
@@ -23826,13 +24364,69 @@
     {
      "_id": "sE3LjuqMPWhuuRqU",
      "name": "不死仆从 Undying 4",
-     "actorId": "6cuZ2fchw56oQwoe",
+     "actorId": "4NDNnhnUTcyt2Acj",
      "actorLink": false,
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/servant.webp"
      },
      "x": 1190,
      "y": 473,
+     "width": 1,
+     "height": 1,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "3a9ulzsN4gAH9aBf",
+     "name": "不死仆从 Undying 5",
+     "actorId": "4NDNnhnUTcyt2Acj",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/servant.webp"
+     },
+     "x": 1331,
+     "y": 518,
+     "width": 1,
+     "height": 1,
+     "disposition": -1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "9BhzqDhbbvxe1iux",
+     "name": "不死仆从 Undying 6",
+     "actorId": "4NDNnhnUTcyt2Acj",
+     "actorLink": false,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/servant.webp"
+     },
+     "x": 1088,
+     "y": 486,
      "width": 1,
      "height": 1,
      "disposition": -1,
@@ -23869,7 +24463,7 @@
    },
    "sort": 1400000,
    "initial": null,
-   "description": "<p>偏殿在右，门从内锁；伏击的不死仆从（1D4+2）隐藏其中。黑暗中HO3与刘卿堂检定−20，直到后门打开。</p><p>Side hall on the right, locked from inside; the ambushers (1D4+2) are hidden tokens there. In the dark HO3 and Liu roll at −20 until the back door is opened.</p>",
+   "description": "<p>偏殿在右，门从内锁；六名不死仆从藏在殿内。先显示三名；下一轮，HO1、HO2与HO4从外接应时，再显示其余三名。黑暗中HO3与刘卿堂检定−20，直到后门打开。</p><p>Six Undying start hidden in the locked side hall on the right. Reveal three when the candle goes out, then three more when HO1, HO2 and HO4 arrive from outside next round. HO3 and Liu roll at −20 in the dark until the back door opens. See the Temple journal for the table stats and how fire and Acupoint Strike work.</p>",
    "playlist": "YpCxBKaF2V5yJedP",
    "playlistSound": "fQYQPIwr3veAVZEc",
    "navOrder": 1400000,
@@ -24019,6 +24613,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 819,
+     "y": 985,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "MlhweiVCggDIL5B6",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 908,
      "y": 985,
      "width": 1,
      "height": 1,
@@ -24275,6 +24897,34 @@
      },
      "sight": {
       "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "F3iKGu1mSV6VRT1z",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 947,
+     "y": 934,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
      },
      "elevation": 0,
      "rotation": 0,
@@ -24589,6 +25239,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 652,
+     "y": 614,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "hFlukzLY6bsS1kbu",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 755,
      "y": 614,
      "width": 1,
      "height": 1,
@@ -24964,6 +25642,34 @@
      "flags": {}
     },
     {
+     "_id": "SwKwWX1zKFGSm7M9",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 256,
+     "y": 755,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "Xv6mwF3MIM4888Rp",
      "name": "牛富（深牢）Niu, in the deep cells",
      "actorId": "3IbyPoTCGAi5gArl",
@@ -25300,6 +26006,34 @@
      },
      "x": 691,
      "y": 768,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "lN6Rs089BOmd6aws",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 768,
+     "y": 793,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -25786,6 +26520,34 @@
      "flags": {}
     },
     {
+     "_id": "Fpm7WTsrUXYplHRh",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 1491,
+     "y": 684,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "wzJbpV7be6LyRDsa",
      "name": "姜楼 Tower Jiang",
      "actorId": "TXjrjBcnzeKJ1zb6",
@@ -26197,6 +26959,34 @@
      "flags": {}
     },
     {
+     "_id": "kxDYNz3Fw9Z70eMp",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 908,
+     "y": 921,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "wCSVSksjlPpdyr5y",
      "name": "格拉基脊刺 Gla'aki's spine",
      "actorId": "GWjWiX7DTF0B365I",
@@ -26392,6 +27182,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 812,
+     "y": 659,
+     "width": 0.8,
+     "height": 0.8,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "TW2U4EtgGF2CvTOC",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 896,
      "y": 659,
      "width": 0.8,
      "height": 0.8,
@@ -26625,7 +27443,7 @@
    },
    "sort": 2200000,
    "initial": null,
-   "description": "<p>原书第38–39页：三名调查员与一名未具名船夫强渡。依次显示河伯冯夷、汉水女神、何罗鱼，一次只显示一个梦象；三者均为格拉基的梦中诱饵。河伯与女神标记仅为主持人便利用的梦象美术，并非独立人物。梦境破裂时隐藏梦象、倾覆渡船和失踪的船夫，显示环船脊刺，游泳与战斗一轮后进入下一梦。第三梦攻击何罗鱼后冲上襄阳岸。</p><p>Book pp.38–39: three PCs and one unnamed boatman force the crossing. Reveal the River Lord, the Lady of the Han, then the Many-Headed Fish, one dream image at a time; all three are Gla'aki's lures. He Bo and goddess tokens are GM-convenience art for dream images, not separate people. When a temptation breaks, hide its image, the capsized ferry and missing boatman; reveal the circling spines and swim/fight for one round before the next dream. Attack the fish in the third dream to wash up on the Southbright shore.</p>",
+   "description": "<p>原书第38–39页：三名调查员与一名未具名船夫强渡；本桌另有HO4同行。依次显示河伯冯夷、汉水女神、何罗鱼，一次只显示一个梦象；三者均为格拉基的梦中诱饵。河伯与女神标记仅为主持人便利用的梦象美术，并非独立人物。梦境破裂时隐藏梦象、倾覆渡船和失踪的船夫，显示环船脊刺，游泳与战斗一轮后进入下一梦。第三梦攻击何罗鱼后冲上襄阳岸。</p><p>Book pp.38–39: three PCs and one unnamed boatman force the crossing; HO4 joins them at this table. Reveal the River Lord, the Lady of the Han, then the Many-Headed Fish, one dream image at a time; all three are Gla'aki's lures. He Bo and goddess tokens are GM-convenience art for dream images, not separate people. When a temptation breaks, hide its image, the capsized ferry and missing boatman; reveal the circling spines and swim/fight for one round before the next dream. Attack the fish in the third dream to wash up on the Southbright shore.</p>",
    "playlist": "YpCxBKaF2V5yJedP",
    "playlistSound": "S1Bt8Gk3GiksGYAk",
    "navOrder": 2200000,
@@ -26748,6 +27566,34 @@
      },
      "x": 755,
      "y": 870,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "Vh7dqHhVfzf2VKnl",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 652,
+     "y": 928,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -27120,7 +27966,7 @@
    },
    "sort": 2300000,
    "initial": null,
-   "description": "<p>决战：格拉基画在江心雾中。HO1乘船在江上（拖动小船标记），HO2守塔下（每轮1D3+2不死仆从，隐藏标记逐个显示），HO3与刘卿堂在塔顶。每砍断一根脊刺格拉基−8。</p><p>The finale: Gla'aki is painted into the fog at mid-river. HO1 is in the boat (drag it), HO2 holds the foot of the tower (reveal 1D3+2 Undying a round), HO3 and Liu are on top. Each severed spine takes 8 off Gla'aki.</p>",
+   "description": "<p>决战：格拉基画在江心雾中。HO1乘船在江上（拖动小船标记），HO2与HO4守塔下（每轮1D3+2不死仆从，隐藏标记逐个显示），HO3与刘卿堂在塔顶。每砍断一根脊刺格拉基−8。</p><p>The finale: Gla'aki is painted into the fog at mid-river. HO1 is in the boat (drag it), HO2 and HO4 hold the foot of the tower (reveal 1D3+2 Undying a round), HO3 and Liu are on top. Each severed spine takes 8 off Gla'aki.</p>",
    "playlist": "YpCxBKaF2V5yJedP",
    "playlistSound": "AoDfe0SzpOOiMH5X",
    "navOrder": 2300000,
@@ -27177,6 +28023,34 @@
     }
    },
    "tokens": [
+    {
+     "_id": "kyTUGPR8a5bN5FXg",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 928,
+     "y": 1024,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
     {
      "_id": "p7NjxoRByh6CPFGo",
      "name": "许德显 Prefect Xu",
@@ -27393,6 +28267,34 @@
    },
    "tokens": [
     {
+     "_id": "KrGAVNQopPiV4R36",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 928,
+     "y": 1024,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "ZDwNQb2uAH9shoif",
      "name": "官学儒生一 Academy scholar 1",
      "actorId": "IcJQyhhHQkSaKosP",
@@ -27523,6 +28425,34 @@
     }
    },
    "tokens": [
+    {
+     "_id": "ho0a5xa8zPaew2Iv",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 928,
+     "y": 1024,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
     {
      "_id": "DDbsBxGA2rmN9pz6",
      "name": "孔礼岳 Kong Liyue",
@@ -27823,6 +28753,34 @@
      "flags": {}
     },
     {
+     "_id": "ajFHCAqNdRDfS04g",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 1024,
+     "y": 1088,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "Ee0r7GckJRVssmbn",
      "name": "段游衍 Duan Driftwood",
      "actorId": "E96GK825kFXk3LZk",
@@ -28074,6 +29032,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 960,
+     "y": 1088,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "sMpPwzh3UyzIWTAx",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 1024,
      "y": 1088,
      "width": 1,
      "height": 1,
@@ -28421,6 +29407,34 @@
      "flags": {}
     },
     {
+     "_id": "Ow0FpzKGU5eiFpjc",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 1024,
+     "y": 1088,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "ST7BZ5mh5KiWPwlL",
      "name": "七宝行掌柜 Seven Treasures manager",
      "actorId": "BRkBNpMRs7fVaT5M",
@@ -28644,6 +29658,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_merchant.webp"
      },
      "x": 928,
+     "y": 640,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "dGFrb3BNyxA1hPos",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 1024,
      "y": 640,
      "width": 1,
      "height": 1,
@@ -28907,6 +29949,34 @@
      "flags": {}
     },
     {
+     "_id": "aRPBvniOl8rx4uSw",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 960,
+     "y": 832,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
      "_id": "v8HBl4lp42Gj0dMw",
      "name": "兀良哈·脱欢 General Toghan",
      "actorId": "3LEbrX7jwD9sqwo2",
@@ -29150,34 +30220,6 @@
      "flags": {}
     },
     {
-     "_id": "mJphLRdmBNhZMzgk",
-     "name": "Ling Xuchun 凌序春",
-     "actorId": "eSQXsGFRLRPvcwGB",
-     "actorLink": true,
-     "texture": {
-      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
-     },
-     "x": 1344,
-     "y": 448,
-     "width": 1,
-     "height": 1,
-     "disposition": 1,
-     "hidden": false,
-     "level": "defaultLevel0000",
-     "displayName": 50,
-     "displayBars": 50,
-     "bar1": {
-      "attribute": "attribs.hp"
-     },
-     "sight": {
-      "enabled": true
-     },
-     "elevation": 0,
-     "rotation": 0,
-     "alpha": 1,
-     "flags": {}
-    },
-    {
      "_id": "GeYZibqxicIpE2g6",
      "name": "陆青崖 Lu Bluecliff",
      "actorId": "P3bXoyW19h7TmI25",
@@ -29260,6 +30302,34 @@
      "rotation": 0,
      "alpha": 1,
      "flags": {}
+    },
+    {
+     "_id": "mJphLRdmBNhZMzgk",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 1088,
+     "y": 1024,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
     }
    ],
    "walls": [],
@@ -29279,7 +30349,7 @@
    },
    "sort": 3200000,
    "initial": null,
-   "description": "<p>凌代秋卧病在右上床榻，凌序春在旁；调查员从下方巷门来。来访段落在药铺标题之下。杀死秋筠才会解除绿腐。</p><p>Book staging: Ling Daiqiu 凌代秋 lies on the bed top-right, Ling Xuchun 凌序春 beside him; the investigators arrive at the lane door below. The visit is under the pharmacy heading. Killing Autumn 秋筠 ends Green Rot 绿腐. If Ling is already a PC, play this as a recovery visit, not a search for a cure.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>",
+   "description": "<p>凌代秋在右上床榻休养；HO4凌序春与调查员从下方巷门来。来访段落在药铺标题之下。</p><p>Ling Daiqiu 凌代秋 is recovering on the bed top-right; HO4 Ling Xuchun 凌序春 arrives with the other investigators at the lane door below. The visit is under the pharmacy heading. Play it as a recovery visit, not a search for a cure.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>",
    "playlist": "YpCxBKaF2V5yJedP",
    "playlistSound": "oGl7nfENhiJWpH9c",
    "navOrder": 3200000,
@@ -29485,6 +30555,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 1024,
+     "y": 1024,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "dG7yBgUEKrUXh53h",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 1120,
      "y": 1024,
      "width": 1,
      "height": 1,
@@ -30092,7 +31190,7 @@
      "width": 1,
      "height": 1,
      "disposition": 1,
-     "hidden": true,
+     "hidden": false,
      "level": "defaultLevel0000",
      "displayName": 50,
      "displayBars": 50,
@@ -31907,7 +33005,7 @@
    },
    "sort": 3400000,
    "initial": null,
-   "description": "<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p><p>15 January · book p.28. Show the players the rescue rules card. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; by the GM’s table ruling, all six horsemen and eight foot soldiers are visible at the start. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p><p>S1 starts silent. “Collapse the gate-tower” starts 吾往矣 (Wu Wang Yi) on a loop; “Raise the gate-tower (reset)” stops it. Save your local Ogg audio as assets/music/local/wu_wang_yi.ogg inside the module folder. Without the file, S1 has no music.</p><p>In active S1, run “车队入场 Convoy rides in” to bring the whole convoy in from the north and around the corner. “Collapse the gate-tower” halts it in place. To replay, run “Raise the gate-tower (reset)”, then “车队入场 Convoy rides in” again. Skip the march macro to play with the convoy already staged beyond the bend.</p><p>The book’s reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: no automatic reinforcements; the fallen tower cuts off the north approach. If the Keeper chooses, run “援军到 Reinforcements arrive” in active S1 to bring twelve Mongol horsemen in from the open east end ahead of the convoy, where they block the road. “Raise the gate-tower (reset)” sends those riders back off-map and hides them.</p><p>In the module settings, the Keeper can change “March speed (grid squares per second)” for both the convoy and reinforcements. The default is 0.625; changes apply the next time either group starts moving. Foundry’s Time Stop freezes both groups; unpause to resume from the same spot.</p><p>“Auto-resolve NPC turns” is on by default for S1 combatants, even when S1 is not active or on the Keeper’s canvas. Reposition an NPC during its turn, then click Next Turn. The outgoing NPC attacks its nearest visible opponent from its new position, once per round. The Keeper gets a whisper with the result or the reason an eligible NPC could not attack. Bows are not opposed by Dodge. Mongols fight wanderers and investigators, regardless of token colour. Run General Toghan by hand: he neither attacks automatically nor is picked as an automatic target. Niu, Doctor Yue, prisoners and props are left out. NPC damage is applied; investigators roll physical defence dice and the Keeper applies their damage manually. Without a running combat, activate S1 and run “NPC回合 NPC round” once per round.</p><p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.</p><p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces, and all eight other prisoners are visible. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p><p>The painted gate-tower starts upright over the north approach. The GM rules on how the party brings it down. Leave the old tower token and the old reinforcement group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p><p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>",
+   "description": "<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。HO4与调查员一同显示；只显示调查员已经结识的援手；只有方未名认得牛富。</p><p>15 January · book p.28. Show the players the rescue rules card. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; by the GM’s table ruling, all six horsemen and eight foot soldiers are visible at the start. Reveal Fang when he scouts and signals; only he knows Niu’s face. HO4 starts visible with the party. Reveal only the allies they have met.</p><p>S1 starts silent. “Collapse the gate-tower” starts 吾往矣 (Wu Wang Yi) on a loop; “Raise the gate-tower (reset)” stops it. Save your local Ogg audio as assets/music/local/wu_wang_yi.ogg inside the module folder. Without the file, S1 has no music.</p><p>In active S1, run “车队入场 Convoy rides in” to bring the whole convoy in from the north and around the corner. “Collapse the gate-tower” halts it in place. To replay, run “Raise the gate-tower (reset)”, then “车队入场 Convoy rides in” again. Skip the march macro to play with the convoy already staged beyond the bend.</p><p>The book’s reinforcements arrive after five rounds (pp. 28–29). GM’s table ruling: no automatic reinforcements; the fallen tower cuts off the north approach. If the Keeper chooses, run “援军到 Reinforcements arrive” in active S1 to bring twelve Mongol horsemen in from the open east end ahead of the convoy, where they block the road. “Raise the gate-tower (reset)” sends those riders back off-map and hides them.</p><p>In the module settings, the Keeper can change “March speed (grid squares per second)” for both the convoy and reinforcements. The default is 0.625; changes apply the next time either group starts moving. Foundry’s Time Stop freezes both groups; unpause to resume from the same spot.</p><p>“Auto-resolve NPC turns” is on by default for S1 combatants, even when S1 is not active or on the Keeper’s canvas. Reposition an NPC during its turn, then click Next Turn. The outgoing NPC attacks its nearest visible opponent from its new position, once per round. The Keeper gets a whisper with the result or the reason an eligible NPC could not attack. Bows are not opposed by Dodge. Mongols fight wanderers and investigators, regardless of token colour. Run General Toghan by hand: he neither attacks automatically nor is picked as an automatic target. Niu, Doctor Yue, prisoners and props are left out. NPC damage is applied; investigators roll physical defence dice and the Keeper applies their damage manually. Without a running combat, activate S1 and run “NPC回合 NPC round” once per round.</p><p>GM’s table ruling: General Toghan 兀良哈·脱欢 leads the convoy in addition to the escort on p. 28. His stats are unchanged from “Blood debt: killing Toghan”: STR 75 DEX 60 POW 50 CON 70 APP 55 SIZ 80 INT 50 · HP 15 DB +1D4 · Brawl/Sabre 75, Dodge 70, Spot 60.</p><p>GM’s table ruling: Niu is visible in the middle cart (cart 2) instead of secretly rolling 1D3 as in the book (p. 28). He takes one of its three prisoner spaces, and all eight other prisoners are visible. Leave the unused Prisoner 2.2 marker hidden in the south gallery; it is not part of the convoy.</p><p>The painted gate-tower starts upright over the north approach. The GM rules on how the party brings it down. Leave the old tower token and the old reinforcement group marker hidden. The hidden bow beside Fang is for the handover after the rescue.</p><p>GM convenience: the corner placement, galleries, prop footprints, precise positions, and number of bystander markers are invented staging choices. Adjust them to the party’s plan.</p>",
    "playlist": null,
    "playlistSound": null,
    "navOrder": 3400000,
@@ -32057,6 +33155,34 @@
       "src": "modules/gongruo-session0/assets/tokens/pc_official.webp"
      },
      "x": 2338,
+     "y": 616,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 30,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "DhySadG1oxGvqekc",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 2186,
      "y": 616,
      "width": 1,
      "height": 1,
@@ -32243,7 +33369,7 @@
    },
    "sort": 3500000,
    "initial": null,
-   "description": "<p>Foot chase from the Li Family Theatre 李家瓦子. Bluecliff, Captain Liu, Shen and Xie begin at 1; Autumn begins at 3. Open the linked GM notes to run the chase.</p>",
+   "description": "<p>Foot chase from the Li Family Theatre 李家瓦子. Bluecliff, Captain Liu, Shen, Xie and Ling begin at 1; Autumn begins at 3. Open the linked GM notes to run the chase.</p>",
    "playlist": "YpCxBKaF2V5yJedP",
    "playlistSound": "S5cmyS0FAMp63COP",
    "navOrder": 3500000,
@@ -32299,7 +33425,36 @@
      "enabled": true
     }
    },
-   "tokens": [],
+   "tokens": [
+    {
+     "_id": "vt9OLtiTVVrAXsjh",
+     "name": "Ling Xuchun 凌序春",
+     "actorId": "eSQXsGFRLRPvcwGB",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
+     },
+     "x": 320,
+     "y": 1280,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": true,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    }
+   ],
    "walls": [],
    "lights": [],
    "notes": [],

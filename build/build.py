@@ -281,6 +281,17 @@ npc('spine', '格拉基脊刺 Gla\'aki\'s spine', dict(str=200, con=100, siz=450
 npc('servant', '不死仆从 Undying Servant', dict(str=50, con=105, siz=65, dex=15, app=30, int=50, pow=50, edu=30), [('i.skill.fighting-brawl', 40), ('i.skill.dodge', 10)],
     [weapon('生前武器 Weapon from life', '1D6', 'i.skill.fighting-brawl', addb=True)], '仆', (70, 110, 60, 255),
     '<p>格拉基之仆。人形时生命首次降至一半即显露不死形态（理智1/1D8；目睹分解1/1D10）。弱点：脊背注入点，点穴命中即死；强光使其绿腐。</p>', '<p>Gla\'aki\'s thrall. In human form until first dropped to half HP, then reveals the undying shape (SAN 1/1D8; watching it dissolve 1/1D10). Weak point: the injection scar on the spine; an Acupoint Strike hit kills it outright. Sunlight brings on Green Rot. Not used in session 0; included for later.</p>', atype='creature', hp=17, sanloss=('1', '1D8'))
+_state = random.getstate()
+_temple_ch = dict(str=50, con=125, siz=65, dex=25, app=30, int=50, pow=50, edu=30)
+_temple_brawl = skill('i.skill.fighting-brawl', CP.TEMPLE_BRAWL, _temple_ch, idkey='temple-undying:brawl')
+_temple_dodge = skill('i.skill.dodge', CP.TEMPLE_DODGE, _temple_ch, idkey='temple-undying:dodge')
+random.seed('temple-undying:weapon')
+ACT['temple_undying'] = actor('寺庙伏兵 Temple Undying', 'creature', _temple_ch, [_temple_brawl, _temple_dodge],
+    [weapon('擒拿 Grappling strike', CP.TEMPLE_DAMAGE, skill_id=_temple_brawl['_id'], img='systems/CoC7/assets/icons/skills/fighting_brawl.svg')], [],
+    ACT['servant']['prototypeToken']['texture']['src'], '<p>寺庙中伏击刘卿堂的旧部，脊背注入点仍是死穴。</p>',
+    '<p>Liu’s old soldiers, waiting in the dark at the Temple. A hit to the injection scar with Acupoint Strike still kills outright.</p>',
+    disposition=-1, armor=CP.TEMPLE_ARMOR, sanloss=('1', '1D8'), link=False)
+random.setstate(_state)
 # Civilian roles from the Teahouse scene; invented details are labelled in each biography.
 TEAHOUSE_NPCS = [
     ('storyteller', '茶楼说书人 Teahouse storyteller', 'icons/svg/book.svg',
@@ -367,7 +378,7 @@ FOLD = {k: {'_id': rid('folder:' + k), 'name': n, 'type': t, 'folder': None, 'so
     'f_player': ('玩家手册 Player handouts', 'JournalEntry', '#3b5a8c'), 'f_gm': ('主持人 GM only', 'JournalEntry', '#8c3b3b'), 'f_scene': ('第零次聚会 Session 0', 'Scene', '#5a5a3b')}.items()}
 for k in ('pc1', 'pc2', 'pc3', 'ling_xuchun'): ACT[k]['folder'] = FOLD['f_pc']['_id']
 for k in ('pc1', 'pc2', 'pc3', 'ashu', 'toghan', 'duan', 'niu', 'liu', 'yue', 'boatman', 'qu', 'jiang_tower', 'jiang_loft', 'fan_yulou', 'xu', 'du', 'fang', 'ling_xuchun', 'ling_daiqiu', 'wangwu', 'song', 'autumn', 'chen', 'monk', 'yuying', 'hermit', 'bookseller', 'mistress_wang', 'glaaki', 'pharmacy_manager'): ACT[k]['prototypeToken']['displayName'] = 50  # ALWAYS
-for k in ('spine', 'servant', 'glaaki'): ACT[k]['folder'] = FOLD['f_mon']['_id']
+for k in ('spine', 'servant', 'glaaki', 'temple_undying'): ACT[k]['folder'] = FOLD['f_mon']['_id']
 for k in ('boat', 'wagon'): ACT[k]['folder'] = FOLD['f_prop']['_id']
 for k in ACT:
     if ACT[k]['folder'] is None: ACT[k]['folder'] = FOLD['f_npc']['_id']
@@ -443,20 +454,20 @@ T = lambda a, x, y, **k: ((a, x, y), k)
 SC = [
  # 24 x 16 squares
  scene('1 · 樊城衙署·庆功宴 The Victory Banquet (HO1)', 'banquet.webp', 128,
-       [T(A['ashu'], 11, 2.3), T(A['duan'], 13, 2.3), T(A['pc1'], 10, 13.6, name='陆青崖 Lu Bluecliff (disguised)')] + [T(A['soldier'], x, y, name=f'卫兵 Guard {i+1}') for i, (x, y) in enumerate([(4.3, 4.5), (19.2, 4.5), (4.3, 9.5), (19.2, 9.5), (8.5, 13.3), (15.3, 13.3), (2.2, 6.5), (21.5, 12.2)])], 0.15),
+       [T(A['ashu'], 11, 2.3), T(A['duan'], 13, 2.3), T(A['pc1'], 10, 13.6, name='陆青崖 Lu Bluecliff (disguised)'), T(A['ling_xuchun'], 11.5, 13.6)] + [T(A['soldier'], x, y, name=f'卫兵 Guard {i+1}') for i, (x, y) in enumerate([(4.3, 4.5), (19.2, 4.5), (4.3, 9.5), (19.2, 9.5), (8.5, 13.3), (15.3, 13.3), (2.2, 6.5), (21.5, 12.2)])], 0.15),
  # The convoy is a token of the 'wagon' prop: the intact cart on the road, its wreck hidden on the same spot; swap them at the Slash cue.
  scene('2 · 樊城·北门 The North Gate (HO2)', 'gate.webp', 128,
-       [T(A['pc2'], 15.9, 10.2), T(A['toghan'], 14.1, 6.9), T(A['duan'], 15.8, 7.3), T(A['niu'], 14.9, 3.1),
+       [T(A['pc2'], 15.9, 10.2), T(A['ling_xuchun'], 17.2, 10.2), T(A['toghan'], 14.1, 6.9), T(A['duan'], 15.8, 7.3), T(A['niu'], 14.9, 3.1),
         T(A['wagon'], 15.0 - WAGON_W / 2, 9.6 - WAGON_H / 2, name='药车 The medicine cart', w=WAGON_W, h=WAGON_H),
         T(A['wagon'], 15.0 - WAGON_WRECK_W / 2, 9.6 - WAGON_WRECK_H / 2, name='药车·残骸 The medicine cart, wrecked', hidden=True, w=WAGON_WRECK_W, h=WAGON_WRECK_H, texture=WAGON_WRECK)] + [T(A['soldier'], x, y, name=f'蒙古兵 Mongol soldier {i+1}') for i, (x, y) in enumerate([(12.5, 8.3), (16.9, 8.5), (13.1, 11.1), (16.5, 11.3), (15.1, 12.7)])] + [T(A['soldier'], x, y, name=f'宋兵 Song guard {i+1}') for i, (x, y) in enumerate([(8.5, 3.5), (12.2, 3.5), (17.6, 3.5), (21.4, 3.5)])], 0.0,
        '<p>标记操作：父亲被杀（播放“斩”音效）时显示“药车·残骸”、隐藏“药车”。右键标记→切换可见。</p><p>Token cue: when the father is killed (play the 斩 Slash sound), reveal "The medicine cart, wrecked" and hide "The medicine cart". Right-click a token → toggle visibility.</p>'),
  scene('3 · 樊城衙署 The Magistracy (HO3)', 'magistracy.webp', 128,
-       [T(A['pc3'], 2.4, 6.4)] + [T(A['rider'], x, y, name=f'骑兵 Horseman {i+1}') for i, (x, y) in enumerate([(10.5, 13.4), (13.5, 13.4), (9, 9.5), (15, 9.5), (12, 6.5), (21, 10)])], 0.45),
+       [T(A['pc3'], 2.4, 6.4), T(A['ling_xuchun'], 3.8, 6.4)] + [T(A['rider'], x, y, name=f'骑兵 Horseman {i+1}') for i, (x, y) in enumerate([(10.5, 13.4), (13.5, 13.4), (9, 9.5), (15, 9.5), (12, 6.5), (21, 10)])], 0.45),
  # 36 x 24 squares on a 2304x1536 map: open water above and to the right, the reed bank and jetty along the bottom. Foundry's fog weather drifts over it.
  # The boats are tokens of the 'boat' prop so the GM can show before/after: reveal the wreck + spine and hide the intact fishing boat when it strikes;
  # reveal "Wang's ferry, sinking" and hide the ferry when the arrows come.
  scene('4 · 汉江夜渡 Night Crossing of the Han River', 'river.webp', 64,
-       [T(A['pc1'], 1.4, 20.3), T(A['pc2'], 3.6, 20.8), T(A['pc3'], 7.6, 20.3), T(A['boatman'], 6.2, 18.9),
+       [T(A['pc1'], 1.4, 20.3), T(A['pc2'], 3.6, 20.8), T(A['pc3'], 7.6, 20.3), T(A['ling_xuchun'], 9, 20.3), T(A['boatman'], 6.2, 18.9),
         T(A['boat'], 7.4, 18.3, name='船夫王的渡船 Wang\'s ferry', w=5, h=1.6),
         T(A['boat'], 11.5, 12.2, name='渡船·沉没 Wang\'s ferry, sinking', hidden=True, w=5.5, h=2.6, texture=BOAT_WRECK),
         T(A['boat'], 17.2, 7.6, name='前方渔船 The fishing boat ahead', w=5, h=1.6),
@@ -469,7 +480,7 @@ SC = [
        w=2304, h=1536, weather='fog'),
  # 12 x 8 squares: a small shop, bigger squares
  scene('5 · 曲流的棺材铺 The Coffin Shop', 'coffinshop.webp', 256,
-       [T(A['pc1'], 5.2, 1.4), T(A['pc2'], 7.3, 1.8), T(A['pc3'], 9.4, 1.4), T(A['qu'], 2.6, 4.6), T(A['jiang_tower'], 4.6, 5.2), T(A['jiang_loft'], 7.2, 5.6), T(A['yue'], 3.4, 3.2, hidden=True), T(A['liu'], 9.2, 2.6, hidden=True)], 0.3,
+       [T(A['pc1'], 5.2, 1.4), T(A['pc2'], 7.3, 1.8), T(A['pc3'], 9.4, 1.4), T(A['ling_xuchun'], 10.8, 1.4), T(A['qu'], 2.6, 4.6), T(A['jiang_tower'], 4.6, 5.2), T(A['jiang_loft'], 7.2, 5.6), T(A['yue'], 3.4, 3.2, hidden=True), T(A['liu'], 9.2, 2.6, hidden=True)], 0.3,
        '<p>越南柯（十二日晚）与刘卿堂（十三日晨）为隐藏标记，加时用。Doctor Yue (evening of the 12th) and Captain Liu (dawn of the 13th) are hidden tokens for the extended Day One.</p>'),
 ]
 # ---------------- music (bundled Kevin MacLeod tracks and optional local S1 audio) ----------------
@@ -499,13 +510,13 @@ PL = {'_id': rid('playlist:session0'), 'name': '公若渡河 · Music', 'descrip
                   'description': CP.NIU_BATTLE_NOTE if f == CP.NIU_BATTLE_FILE else f'{t} Kevin MacLeod (incompetech.com) CC BY 4.0'} for i, (t, f, nums, use) in enumerate(TRACKS)]}
 # Extended session 0: the Street Crossing at noon on the 12th (1536x1024 map, 24x16 squares).
 STREET = scene('6 · 街口 The Street Crossing (Day One, noon)', 'street.webp', 64,
-               [T(A['pc1'], 6.4, 12.8), T(A['pc2'], 10.2, 12.4), T(A['pc3'], 14, 12.8)] +
+               [T(A['pc1'], 6.4, 12.8), T(A['pc2'], 10.2, 12.4), T(A['pc3'], 14, 12.8), T(A['ling_xuchun'], 12.1, 12.8)] +
                [T(A['soldier'], x, y, name=f'哨兵 Sentry {i+1}') for i, (x, y) in enumerate([(9.5, 6.3), (14.5, 6.3), (12, 2.3), (16.5, 11.5)])], 0.1,
                '<p>中央长枪上挑着山阳道人的遗体。The body on the spear in the centre is the Hermit of Mount Crag; crowd fills the square at noon.</p>', w=1536, h=1024)
 SC.append(STREET)
 # ---------------- Campaign scenes (Days 1–6): 1536x1024 maps, 24x16 squares ----------------
-TOWN = scene('7 · 樊城城图 Fencewall: the town (action rounds)', 'town.webp', 64, [T(A['pc1'], 20.2, 10.3), T(A['pc2'], 20.9, 10.3), T(A['pc3'], 21.6, 10.3), T(A['ling_xuchun'], 22.6, 9.2, hidden=True)], 0.0,
-             '<p>行动轮用的城图：每天早/中/晚各一轮，把调查员标记拖到要去的地方。前街在下、后街在上、街口居中、衙署一带在左上、汉江沿岸在城外。</p><p>The town map for the action rounds: drag the investigator tokens to where they go each round. Front Street below, Back Street above, the Street Crossing between, the Magistracy quarter top-left, the riverbank outside the wall.</p><p><b>GM:</b> reveal Ling Xuchun 凌序春’s token once she joins the party. Each place label can also be shown or hidden. Run the macro “城图 Town map: places” (Macro Directory; drag it to your hotbar) and tick the places the players know. Five start hidden: the Wineshop, the Lings, the burning house, the widow’s house, the reeds.</p>', w=1536, h=1024)
+TOWN = scene('7 · 樊城城图 Fencewall: the town (action rounds)', 'town.webp', 64, [T(A['pc1'], 20.2, 10.3), T(A['pc2'], 20.9, 10.3), T(A['pc3'], 21.6, 10.3), T(A['ling_xuchun'], 22.6, 9.2)], 0.0,
+             '<p>行动轮用的城图：每天早/中/晚各一轮，把调查员标记拖到要去的地方。前街在下、后街在上、街口居中、衙署一带在左上、汉江沿岸在城外。</p><p>The town map for the action rounds: drag the investigator tokens to where they go each round. Front Street below, Back Street above, the Street Crossing between, the Magistracy quarter top-left, the riverbank outside the wall.</p><p><b>GM:</b> all four investigator tokens, including Ling Xuchun 凌序春 (HO4), start visible. Each place label can also be shown or hidden. Run the macro “城图 Town map: places” (Macro Directory; drag it to your hotbar) and tick the places the players know. Five start hidden: the Wineshop, the Lings, the burning house, the widow’s house, the reeds.</p>', w=1536, h=1024)
 TOWN['grid']['alpha'] = 0
 # Place labels are tiles, not paint: the GM shows or hides each one from the "Town map: places" macro (scripts/update.mjs).
 # The map sits 3 squares right and 2 down inside the padded canvas (10% padding rounded up to whole 64 px squares).
@@ -521,64 +532,64 @@ REPRISAL = chase_overlay('town:reprisal', TR.ART, (192, 128, 192 + TOWN['width']
 REPRISAL['alpha'] = 0
 TOWN['tiles'].append(REPRISAL)
 TEAHOUSE = scene('8 · 茶楼 The Teahouse', 'teahouse.webp', 64,
-                 [T(A['pc1'], 10.2, 13.2), T(A['pc2'], 11.6, 13.2), T(A['pc3'], 13, 13.2)] +
+                 [T(A['pc1'], 10.2, 13.2), T(A['pc2'], 11.6, 13.2), T(A['pc3'], 13, 13.2), T(A['ling_xuchun'], 14.4, 13.2)] +
                  [T(A['soldier'], x, y, name=f'蒙古兵 Mongol soldier {i+1}') for i, (x, y) in enumerate([(14.2, 7.6), (16.2, 7.0), (15.6, 8.9)])] +
                  [T(A['song'], 20.6, 8.6), T(A['scholar'], 12.4, 8.4, name='周文通 Zhou Wentong'), T(A['duan'], 12, 15.2, hidden=True)] +
                  [T(A['storyteller'], 12, 4), T(A['tea_server'], 17.5, 9.5),
                   T(A['tea_patron_song'], 7, 8), T(A['tea_patron_mongol'], 7, 11)], 0.05,
                  '<p>说书台在上，茶博士宋择一在右侧屏风后。三名蒙古兵闹事；段游衍（隐藏）事后从门口经过。</p><p>Storyteller\'s dais at the top; tea master Song behind the screen on the right. Three Mongol soldiers make trouble; Duan (hidden) rides past the door afterwards.</p>', w=1536, h=1024)
 THEATRE = scene('9 · 李家瓦子 The Li Family Theatre', 'theatre.webp', 64,
-                [T(A['pc1'], 10.6, 14.4), T(A['pc2'], 12, 14.4), T(A['pc3'], 13.4, 14.4), T(A['mistress_wang'], 14.6, 11.4), T(A['autumn'], 21.6, 12.6, hidden=True), T(A['servant'], 22.5, 3.5, name='秋筠·不死 Autumn, undying form', hidden=True)], 0.1,
+                [T(A['pc1'], 10.6, 14.4), T(A['pc2'], 12, 14.4), T(A['pc3'], 13.4, 14.4), T(A['ling_xuchun'], 14.8, 14.4), T(A['mistress_wang'], 14.6, 11.4), T(A['autumn'], 21.6, 12.6, hidden=True), T(A['servant'], 22.5, 3.5, name='秋筠·不死 Autumn, undying form', hidden=True)], 0.1,
                 '<p>干涸水池里的乌篷船可借。秋筠藏在右下角的房间，被点破时上屋顶。</p><p>The boat in the dry pool can be borrowed. Autumn lodges in the room bottom-right and takes to the roof when exposed.</p>', w=1536, h=1024)
 TEMPLE = scene('10 · 寺庙 The Temple (night)', 'temple.webp', 64,
-               [T(A['pc3'], 11.2, 14.2), T(A['liu'], 12.6, 14.2), T(A['pc1'], 9.8, 15.2, hidden=True), T(A['pc2'], 14.2, 15.2, hidden=True)] +
-               [T(A['servant'], x, y, name=f'不死仆从 Undying {i+1}', hidden=True) for i, (x, y) in enumerate([(17.4, 5.6), (19.2, 5.2), (20.8, 6.4), (18.6, 7.4)])], 0.7,
-               '<p>偏殿在右，门从内锁；伏击的不死仆从（1D4+2）隐藏其中。黑暗中HO3与刘卿堂检定−20，直到后门打开。</p><p>Side hall on the right, locked from inside; the ambushers (1D4+2) are hidden tokens there. In the dark HO3 and Liu roll at −20 until the back door is opened.</p>', w=1536, h=1024)
+               [T(A['pc3'], 11.2, 14.2), T(A['liu'], 12.6, 14.2), T(A['pc1'], 9.8, 15.2, hidden=True), T(A['pc2'], 14.2, 15.2, hidden=True), T(A['ling_xuchun'], 15.6, 15.2, hidden=True)] +
+               [T(A['temple_undying'], x, y, name=f'不死仆从 Undying {i+1}', hidden=True) for i, (x, y) in enumerate([(17.4, 5.6), (19.2, 5.2), (20.8, 6.4), (18.6, 7.4), (20.8, 8.1), (17.0, 7.6)])], 0.7,
+               '<p>偏殿在右，门从内锁；六名不死仆从藏在殿内。先显示三名；下一轮，HO1、HO2与HO4从外接应时，再显示其余三名。黑暗中HO3与刘卿堂检定−20，直到后门打开。</p><p>Six Undying start hidden in the locked side hall on the right. Reveal three when the candle goes out, then three more when HO1, HO2 and HO4 arrive from outside next round. HO3 and Liu roll at −20 in the dark until the back door opens. See the Temple journal for the table stats and how fire and Acupoint Strike work.</p>', w=1536, h=1024)
 HOUSE = scene('11 · 某处民宅 The Undying family\'s house (night)', 'house.webp', 64,
-              [T(A['pc2'], 9.6, 10.6), T(A['liu'], 8.2, 4.2), T(A['pc1'], 11.4, 15.4, hidden=True), T(A['pc3'], 12.8, 15.4, hidden=True),
+              [T(A['pc2'], 9.6, 10.6), T(A['liu'], 8.2, 4.2), T(A['pc1'], 11.4, 15.4, hidden=True), T(A['pc3'], 12.8, 15.4, hidden=True), T(A['ling_xuchun'], 14.2, 15.4, hidden=True),
                T(A['servant'], 10.6, 7.2, name='少女·不死 The girl, undying', hidden=True), T(A['servant'], 12.6, 7.0, name='死囚·不死 The brother, undying', hidden=True)], 0.7,
               '<p>后院水槽泛绿光；少女与其兄在门廊现出原形。刘卿堂是他们的首要目标。</p><p>The trough in the back yard glows green; the girl and her brother change on the porch. Liu is their first target.</p>', w=1536, h=1024)
 PHARMACY = scene('8a · 药铺 The Pharmacy (HO2\'s house)', 'pharmacy.webp', 64,
                  # positions include the padding (map origin at 3, 2 squares)
                  [T(A['pc1'], 13.5, 13), T(A['pc2'], 15, 13), T(A['pc3'], 16.5, 13),
-                  T(A['pharmacy_manager'], 17, 8.6), T(A['ling_xuchun'], 12, 7.6)], 0.05,
-                 '<p>前街上HO2家的分号：初访时关着门，两个伙计在里面忙。掌柜在柜台后；凌序春在柜台前为药价争吵（「求药」，初访时）。左侧是诊脉桌，左上是库房（两张古方），右侧是药炉与晾药架。</p><p>HO2\'s family branch on Front Street: shut on the first visit, two clerks busy inside. The manager is behind the counter. Pulse-taking table on the left, storeroom top-left (the two old recipes), stove and drying racks on the right. GM convenience: the shop layout is our own; the book only names who is there.</p><p>Book staging: Ling Xuchun 凌序春 argues over prices on the first visit ("A plea for medicine"). If she has already joined the party as a PC, keep her linked token for the player and skip the argument.</p>', w=1536, h=1024)
+                  T(A['pharmacy_manager'], 17, 8.6), T(A['ling_xuchun'], 18, 13)], 0.05,
+                 '<p>前街上HO2家的分号：初访时关着门，两个伙计在里面忙。掌柜在柜台后；HO4凌序春与调查员从入口进来。左侧是诊脉桌，左上是库房（两张古方），右侧是药炉与晾药架。</p><p>HO2\'s family branch on Front Street: shut on the first visit, two clerks busy inside. The manager is behind the counter. Pulse-taking table on the left, storeroom top-left (the two old recipes), stove and drying racks on the right. GM convenience: the shop layout is our own; the book only names who is there.</p><p>HO4 Ling Xuchun 凌序春 starts with the investigators. Skip the book’s first-visit argument over medicine prices.</p>', w=1536, h=1024)
 for sc_ in (TOWN, TEAHOUSE, PHARMACY, THEATRE, TEMPLE, HOUSE): SC.append(sc_)
 MOURNING = scene('12 · 范天顺灵堂 Magistrate Fan\'s mourning hall', 'mourning.webp', 64,
-                 [T(A['pc1'], 9.2, 14.6), T(A['pc2'], 10.6, 14.6), T(A['pc3'], 12, 14.6), T(A['liu'], 13.4, 14.6), T(A['fan_yulou'], 12.0, 12.6, hidden=True)] +
+                 [T(A['pc1'], 9.2, 14.6), T(A['pc2'], 10.6, 14.6), T(A['pc3'], 12, 14.6), T(A['liu'], 13.4, 14.6), T(A['ling_xuchun'], 14.8, 14.6), T(A['fan_yulou'], 12.0, 12.6, hidden=True)] +
                  [T(A['soldier'], x, y, name=f'范家卫兵 Commander Fan\'s guard {i+1}', hidden=True) for i, (x, y) in enumerate([(2.2, 9.2), (21.6, 9.2), (7.4, 15.4), (16.2, 15.4)])], 0.55,
                  '<p>棺材空的，内侧暗格藏残页。书房在左。发现秘密后范玉楼提灯出现，卫兵（隐藏）围住宅邸。</p><p>The coffin is empty; the torn pages are in the compartment inside. The study is on the left. When the secret is found Commander Fan appears with a lantern and his guards (hidden tokens) close the house.</p>', w=1536, h=1024)
 SICKROOM = scene('13 · 牛富宅邸·阿术病榻 Ashu\'s sickroom (the assassination)', 'sickroom.webp', 64,
-                 [T(A['ashu'], 3.2, 6.2, w=2, h=2), T(A['pc2'], 6.6, 7.4), T(A['pc1'], 8.4, 9.6, name='陆青崖 Lu Bluecliff (as assistant)'), T(A['pc3'], 10.2, 9.6, name='谢云骧 Xie Cloudmane (as assistant)'), T(A['yue'], 11.8, 11.2), T(A['yuying'], 5.4, 8.0), T(A['physician'], 2.4, 9.4)] +
+                 [T(A['ashu'], 3.2, 6.2, w=2, h=2), T(A['pc2'], 6.6, 7.4), T(A['pc1'], 8.4, 9.6, name='陆青崖 Lu Bluecliff (as assistant)'), T(A['pc3'], 10.2, 9.6, name='谢云骧 Xie Cloudmane (as assistant)'), T(A['ling_xuchun'], 11.8, 9.6), T(A['yue'], 11.8, 11.2), T(A['yuying'], 5.4, 8.0), T(A['physician'], 2.4, 9.4)] +
                  [T(A['soldier'], x, y, name=f'亲卫 Guard {i+1}') for i, (x, y) in enumerate([(13.6, 6.0), (18.4, 8.4), (8.6, 14.2), (15.0, 14.2)])], 0.05,
                  '<p>床边马刀在阿术左手；门边墙上蒙古弓与三支白羽箭。屋内两名亲卫、门外两名。五回合后副将到场。</p><p>The sabre lies by Ashu\'s left hand; the bow and three white arrows hang by the door. Two guards inside, two outside; after five rounds the deputy arrives.</p>', w=1536, h=1024)
 GAOL = scene('14 · 监牢 The Gaol', 'gaol.webp', 64,
-             [T(A['pc1'], 2.6, 9.4), T(A['pc2'], 3.4, 10.6), T(A['pc3'], 2.6, 11.8), T(A['niu'], 20.8, 10.6, name='牛富（深牢）Niu, in the deep cells')] +
+             [T(A['pc1'], 2.6, 9.4), T(A['pc2'], 3.4, 10.6), T(A['pc3'], 2.6, 11.8), T(A['ling_xuchun'], 4, 11.8), T(A['niu'], 20.8, 10.6, name='牛富（深牢）Niu, in the deep cells')] +
              [T(A['soldier'], x, y, name=f'狱卒 Gaoler {i+1}') for i, (x, y) in enumerate([(3.2, 7.4), (10.4, 8.0), (16.8, 7.6)])] +
              [T(A['ashu'], 17.6, 9.6, hidden=True, w=2, h=2), T(A['fan_yulou'], 16.2, 10.8, hidden=True), T(A['fang'], 1.6, 13.2, hidden=True)], 0.5,
              '<p>右侧铁门后是深牢（牛富）。离开时阿术（隐藏）与范玉楼从深处走出。</p><p>Beyond the iron door on the right are the deep cells (Niu). Ashu (hidden) and Commander Fan come out from the depths as the party leaves.</p>', w=1536, h=1024)
 DOCK = scene('15 · 东码头·蒙古战船 The East dock and the warships (the raid)', 'dock.webp', 64,
-             [T(A['pc1'], 8.4, 12.0), T(A['pc2'], 9.6, 12.6), T(A['pc3'], 10.8, 12.0), T(A['liu'], 13.6, 11.8), T(A['jiang_tower'], 17.6, 9.0, hidden=True), T(A['jiang_loft'], 18.6, 9.6, hidden=True)] +
+             [T(A['pc1'], 8.4, 12.0), T(A['pc2'], 9.6, 12.6), T(A['pc3'], 10.8, 12.0), T(A['ling_xuchun'], 12, 12.4), T(A['liu'], 13.6, 11.8), T(A['jiang_tower'], 17.6, 9.0, hidden=True), T(A['jiang_loft'], 18.6, 9.6, hidden=True)] +
              [T(A['turncoat'], x, y, name=f'守船兵 Ship guard {i+1}') for i, (x, y) in enumerate([(7.0, 11.0), (9.4, 10.6), (11.6, 11.2), (6.6, 13.4), (12.8, 13.4), (4.8, 10.6), (15.4, 8.2), (6.4, 4.6)])], 0.7,
              '<p>十七日晚犒赏：岸上1D10+5名士兵（多为宋人降卒）围着篝火吃喝；渔民从酒肉车上溜下水凿船，游侠登船。右侧是渔民棚屋。</p><p>Feast night: 1D10+5 soldiers (mostly Song turncoats) eat round the fire; the fishermen slip off the carts into the water to hole the hulls while the wanderers board. Fishermen\'s huts on the right.</p>', w=1536, h=1024)
 for sc_ in (MOURNING, SICKROOM, GAOL, DOCK): SC.append(sc_)
 HUTS = scene('R1 · 渔民棚屋 The fishermen\'s huts (East dock)', 'huts.webp', 64,
-             [T(A['pc1'], 22.0, 9.3), T(A['pc2'], 23.3, 9.3), T(A['pc3'], 24.6, 9.3),
+             [T(A['pc1'], 22.0, 9.3), T(A['pc2'], 23.3, 9.3), T(A['pc3'], 24.6, 9.3), T(A['ling_xuchun'], 23.3, 10.7),
               T(A['jiang_tower'], 12.0, 11.0), T(A['jiang_loft'], 14.0, 11.0),
               T(A['liu'], 6.2, 4.3, hidden=True), T(A['ling_daiqiu'], 15.0, 6.3, hidden=True)] +
              [T(A['fisherman'], x, y, name=f'渔民 Fisherman {i+1}') for i, (x, y) in enumerate([(10.8, 8.7), (15.0, 11.3), (11.7, 12.1), (17.0, 7.1)])], 0.2,
              '<p>原书第36页：姜楼、姜阁在火旁，渔民以茶和咸鱼待客。调查员从码头小路进入。刘卿堂隐藏于棚屋内，供重现渔民救起并照料他的情景时显示；通常他已随HO3同行。凌代秋起初病倒在前街江边巷内，痊愈后来此才显示。渔民群像标记及数值为主持人便利用，非原书人物数值。</p><p>Book p.36: Jiang Tower and Jiang Loft by the fire; the fishermen offer tea and salt fish. PCs enter along the jetty lane. Liu is hidden inside a hut: reveal to stage his rescue and nursing by the fishermen; normally he already accompanies HO3. Ling Daiqiu starts dying in a lane off Front Street: reveal here only after he is cured and arrives. The fisherman crowd tokens and statistics are GM convenience, not book statistics.</p>', w=1536, h=1024)
 SC.append(HUTS)
 PAVILION = scene('16 · 解佩亭 The ruined Pavilion (west dock)', 'pavilion.webp', 64,
-                 [T(A['pc1'], 8.6, 14.4), T(A['pc2'], 10.0, 14.8), T(A['pc3'], 11.4, 14.4), T(A['liu'], 12.8, 14.8), T(A['spine'], 17.6, 7.0, hidden=True, w=2, h=2)], 0.75,
+                 [T(A['pc1'], 8.6, 14.4), T(A['pc2'], 10.0, 14.8), T(A['pc3'], 11.4, 14.4), T(A['liu'], 12.8, 14.8), T(A['ling_xuchun'], 14.2, 14.4), T(A['spine'], 17.6, 7.0, hidden=True, w=2, h=2)], 0.75,
                  '<p>废墟下是太湖石与刺字囚犯的尸体；底座有「七宝行」印。夜间江边任意处可触发「神女入梦来」（脊刺为隐藏标记）。</p><p>Under the rubble: the Grand Lake Stone and the tattooed prisoners\' bodies; the base bears the Seven Treasures seal. At night anywhere on the bank "The goddess comes in dreams" can fire (the spine is a hidden token).</p>', w=1536, h=1024, weather='fog')
 TOWER = scene('17 · 塔楼 The Watchtower (the last night)', 'tower.webp', 64,
               [T(A['pc3'], 11.6, 10.6, name='谢云骧 Xie Cloudmane (on the tower)'), T(A['liu'], 12.6, 10.6, name='刘卿堂 Captain Liu (on the tower)'),
-               T(A['pc2'], 11.8, 13.6, name='沈怀珠 Shen Pearl (at the foot)'), T(A['pc1'], 11.8, 6.6, name='陆青崖 Lu Bluecliff (in the boat)'), T(A['boatman'], 12.6, 6.8, name='船夫 The boatman'), T(A['duan'], 10.8, 7.0, hidden=True),
+               T(A['pc2'], 11.8, 13.6, name='沈怀珠 Shen Pearl (at the foot)'), T(A['ling_xuchun'], 10.2, 14.5), T(A['pc1'], 11.8, 6.6, name='陆青崖 Lu Bluecliff (in the boat)'), T(A['boatman'], 12.6, 6.8, name='船夫 The boatman'), T(A['duan'], 10.8, 7.0, hidden=True),
                T(A['spine'], 5.4, 3.2, w=2, h=2), T(A['spine'], 19.4, 3.4, w=2, h=2, name='格拉基脊刺 Gla\'aki\'s spine 2', hidden=True)] +
               [T(A['servant'], x, y, name=f'不死仆从 Undying {i+1}', hidden=True) for i, (x, y) in enumerate([(8.6, 14.8), (14.8, 15.0), (9.4, 12.2), (14.6, 12.0), (12.0, 15.8)])] +
               [T(A['soldier'], x, y, name=f'塔楼守兵 Tower guard {i+1}') for i, (x, y) in enumerate([(10.4, 12.6), (13.4, 12.6)])], 0.8,
-              '<p>决战：格拉基画在江心雾中。HO1乘船在江上（拖动小船标记），HO2守塔下（每轮1D3+2不死仆从，隐藏标记逐个显示），HO3与刘卿堂在塔顶。每砍断一根脊刺格拉基−8。</p><p>The finale: Gla\'aki is painted into the fog at mid-river. HO1 is in the boat (drag it), HO2 holds the foot of the tower (reveal 1D3+2 Undying a round), HO3 and Liu are on top. Each severed spine takes 8 off Gla\'aki.</p>', w=1536, h=1024, weather='fog')
+              '<p>决战：格拉基画在江心雾中。HO1乘船在江上（拖动小船标记），HO2与HO4守塔下（每轮1D3+2不死仆从，隐藏标记逐个显示），HO3与刘卿堂在塔顶。每砍断一根脊刺格拉基−8。</p><p>The finale: Gla\'aki is painted into the fog at mid-river. HO1 is in the boat (drag it), HO2 and HO4 hold the foot of the tower (reveal 1D3+2 Undying a round), HO3 and Liu are on top. Each severed spine takes 8 off Gla\'aki.</p>', w=1536, h=1024, weather='fog')
 for sc_ in (PAVILION, TOWER): SC.append(sc_)
 # ---------------- Front Street places ----------------
 IDNAME.update({'F1 · 沿街浮屋 The street stalls': 'front:stalls',
@@ -586,45 +597,45 @@ IDNAME.update({'F1 · 沿街浮屋 The street stalls': 'front:stalls',
                "F3 · 凌家 The Lings' house": 'front:lings',
                'F4 · 酒肆 The Wineshop': 'front:wineshop'})
 STALLS = scene('F1 · 沿街浮屋 The street stalls', 'stalls.webp', 64,
-               [T(A['bookseller'], 18.5, 13.8), T(A['fan_yulou'], 17, 12.4, hidden=True), T(A['pc1'], 13, 10), T(A['pc2'], 14.5, 10)],
+               [T(A['bookseller'], 18.5, 13.8), T(A['fan_yulou'], 17, 12.4, hidden=True), T(A['pc1'], 13, 10), T(A['pc2'], 14.5, 10), T(A['ling_xuchun'], 16, 10)],
                notes='<p>王见川守着下方书摊。范玉楼初始隐藏，供“因书偶遇”时显示。GM convenience：调查员起点及人物具体站位仅为主持方便。</p><p>Wang Jianchuan tends the book stall below. Reveal Commander Fan for "A chance meeting over books". GM convenience: investigator starting points and exact token positions.</p>', w=1536, h=1024)
 WANGWU = scene("F2 · 王五分茶 Wang Wu's Restaurant", 'wangwu.webp', 64,
-               [T(A['wangwu'], 13, 6), T(A['chen'], 15, 8, hidden=True), T(A['pc1'], 9, 13), T(A['pc2'], 10.5, 13), T(A['pc3'], 12, 13), T(A['liu'], 13.5, 13), T(A['toghan'], 21.8, 9, hidden=True)] +
+               [T(A['wangwu'], 13, 6), T(A['chen'], 15, 8, hidden=True), T(A['pc1'], 9, 13), T(A['pc2'], 10.5, 13), T(A['pc3'], 12, 13), T(A['liu'], 13.5, 13), T(A['ling_xuchun'], 15, 13), T(A['toghan'], 21.8, 9, hidden=True)] +
                [T(A['soldier'], x, y, name=f'亲卫 Guard {i+1}', hidden=True) for i, (x, y) in enumerate([(20.5, 8), (23.3, 8), (20, 14.5), (23, 14.5)])],
                notes='<p>左侧为一楼大厅与上方厨房；右侧是二楼第三间雅室。十二日歇业，十三日起营业。陈寻忠扮作跑堂，初始隐藏，认出刘卿堂时显示。脱欢只在每日中午来：届时显示他及四名亲卫（屋内两名、门口两名）；门卫先尝菜。</p><p>Left: ground-floor hall and kitchen above. Right: upstairs, third private room. Shut on the 12th; open from the 13th. Chen is disguised as a waiter; reveal him when he approaches Liu. Toghan visits only at noon: reveal him and four guards then (two inside, two at the door); the door guards taste the food.</p><p>GM convenience：调查员与刘卿堂起点、卫兵及其余人物的具体站位。GM convenience: starting points for the PCs and Liu, and exact guard and other token positions.</p>', w=1536, h=1024)
 LINGS = scene("F3 · 凌家 The Lings' house", 'lings.webp', 64,
-              [T(A['ling_daiqiu'], 19.5, 6.5), T(A['ling_xuchun'], 21, 7), T(A['pc1'], 12.5, 16), T(A['pc2'], 14, 16), T(A['pc3'], 15.5, 16)],
-              notes='<p>凌代秋卧病在右上床榻，凌序春在旁；调查员从下方巷门来。来访段落在药铺标题之下。杀死秋筠才会解除绿腐。</p><p>Book staging: Ling Daiqiu 凌代秋 lies on the bed top-right, Ling Xuchun 凌序春 beside him; the investigators arrive at the lane door below. The visit is under the pharmacy heading. Killing Autumn 秋筠 ends Green Rot 绿腐. If Ling is already a PC, play this as a recovery visit, not a search for a cure.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>', w=1536, h=1024)
+              [T(A['ling_daiqiu'], 19.5, 6.5), T(A['pc1'], 12.5, 16), T(A['pc2'], 14, 16), T(A['pc3'], 15.5, 16), T(A['ling_xuchun'], 17, 16)],
+              notes='<p>凌代秋在右上床榻休养；HO4凌序春与调查员从下方巷门来。来访段落在药铺标题之下。</p><p>Ling Daiqiu 凌代秋 is recovering on the bed top-right; HO4 Ling Xuchun 凌序春 arrives with the other investigators at the lane door below. The visit is under the pharmacy heading. Play it as a recovery visit, not a search for a cure.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>', w=1536, h=1024)
 WINESHOP = scene('F4 · 酒肆 The Wineshop', 'wineshop.webp', 64,
-                 [T(A['du'], 8.5, 5), T(A['monk'], 22.7, 4.6), T(A['fang'], 16, 7), T(A['pc1'], 13, 16), T(A['pc2'], 14.5, 16), T(A['pc3'], 16, 16)],
+                 [T(A['du'], 8.5, 5), T(A['monk'], 22.7, 4.6), T(A['fang'], 16, 7), T(A['pc1'], 13, 16), T(A['pc2'], 14.5, 16), T(A['pc3'], 16, 16), T(A['ling_xuchun'], 17.5, 16)],
                  notes='<p>隐藏地点，得知地址后才开放；来此不耗行动轮。杜观山在左上柜台后，怀德在右上蒲团，方未名在桌边。和尚每日斗酒：连续三次体质成功可赢金袈裟。</p><p>A hidden place: offer it only after the party learns the address; visiting costs no round. Du is behind the counter top-left, Huaide on the meditation cushion top-right, Fang at a table. The monk offers a daily drinking contest: three consecutive CON successes win the golden kasaya.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>', w=1536, h=1024)
 REEDS = scene('R2 · 芦苇荡 The reeds (forcing the crossing)', 'reeds.webp', 64,
               [T(A['boat'], 14.0, 8.6, name='渡船 The ferry', w=3.8, h=1.3),
                T(A['pc1'], 12.7, 7.0, w=0.8, h=0.8), T(A['pc2'], 17.1, 7.0, w=0.8, h=0.8),
-               T(A['pc3'], 12.7, 10.3, w=0.8, h=0.8), T(A['boatman'], 17.1, 10.3, name='船夫 The boatman', w=0.8, h=0.8),
+               T(A['pc3'], 12.7, 10.3, w=0.8, h=0.8), T(A['ling_xuchun'], 14, 10.3, w=0.8, h=0.8), T(A['boatman'], 17.1, 10.3, name='船夫 The boatman', w=0.8, h=0.8),
                T(A['glaaki'], 19.0, 3.5, name='河伯冯夷 River Lord He Bo', hidden=True, texture=f'modules/{MOD}/assets/tokens/hebo.webp', w=2, h=2),
                T(A['glaaki'], 20.0, 8.2, name='汉水女神 The Lady of the Han', hidden=True, texture=f'modules/{MOD}/assets/tokens/goddess.webp', w=2, h=2),
                T(A['glaaki'], 21.2, 11.8, name='何罗鱼 The Many-Headed Fish', hidden=True, w=3, h=3)] +
               [T(A['spine'], x, y, name=f'脊刺 Spine {i+1}', hidden=True) for i, (x, y) in enumerate([(12.5, 7.8), (18.7, 7.8), (15.6, 10.5)])], 0.6,
-              '<p>原书第38–39页：三名调查员与一名未具名船夫强渡。依次显示河伯冯夷、汉水女神、何罗鱼，一次只显示一个梦象；三者均为格拉基的梦中诱饵。河伯与女神标记仅为主持人便利用的梦象美术，并非独立人物。梦境破裂时隐藏梦象、倾覆渡船和失踪的船夫，显示环船脊刺，游泳与战斗一轮后进入下一梦。第三梦攻击何罗鱼后冲上襄阳岸。</p><p>Book pp.38–39: three PCs and one unnamed boatman force the crossing. Reveal the River Lord, the Lady of the Han, then the Many-Headed Fish, one dream image at a time; all three are Gla\'aki\'s lures. He Bo and goddess tokens are GM-convenience art for dream images, not separate people. When a temptation breaks, hide its image, the capsized ferry and missing boatman; reveal the circling spines and swim/fight for one round before the next dream. Attack the fish in the third dream to wash up on the Southbright shore.</p>', w=1536, h=1024, weather='fog')
+              '<p>原书第38–39页：三名调查员与一名未具名船夫强渡；本桌另有HO4同行。依次显示河伯冯夷、汉水女神、何罗鱼，一次只显示一个梦象；三者均为格拉基的梦中诱饵。河伯与女神标记仅为主持人便利用的梦象美术，并非独立人物。梦境破裂时隐藏梦象、倾覆渡船和失踪的船夫，显示环船脊刺，游泳与战斗一轮后进入下一梦。第三梦攻击何罗鱼后冲上襄阳岸。</p><p>Book pp.38–39: three PCs and one unnamed boatman force the crossing; HO4 joins them at this table. Reveal the River Lord, the Lady of the Han, then the Many-Headed Fish, one dream image at a time; all three are Gla\'aki\'s lures. He Bo and goddess tokens are GM-convenience art for dream images, not separate people. When a temptation breaks, hide its image, the capsized ferry and missing boatman; reveal the circling spines and swim/fight for one round before the next dream. Attack the fish in the third dream to wash up on the Southbright shore.</p>', w=1536, h=1024, weather='fog')
 SC.insert(SC.index(PAVILION) + 1, REEDS)
 GUILDHALL = scene('B1 · 会馆 The Guildhall', 'guildhall.webp', 64,
-                  [T(A['pc1'], 13, 17), T(A['pc2'], 14, 17), T(A['pc3'], 15, 17),
+                  [T(A['pc1'], 13, 17), T(A['pc2'], 14, 17), T(A['pc3'], 15, 17), T(A['ling_xuchun'], 16, 17),
                    T(A['duan'], 15, 5, hidden=True), T(A['soldier'], 13, 13, name='卫兵 Guard 1'),
                    T(A['soldier'], 16, 13, name='卫兵 Guard 2'), T(A['soldier'], 19, 10, name='副官 Adjutant')], 0.1,
                   '<p>上方是段游衍书房，门外皮毯为记；中庭在中央，大门与街道在下。段游衍为隐藏标记，是否在场由主持人决定；卫兵与副官随他驻此。</p><p>Duan\'s study is at the top, marked by the fur carpet at its door; courtyard in the middle, gate and street below. Duan is hidden: he may be away. His guards and adjutant lodge here. The desk holds the letter, note and defence map; see the Back Street journal.</p>', w=1536, h=1024)
 BURNING = scene('B2 · 失火民宅 The burning house', 'burning.webp', 64,
-                [T(A['pc1'], 13, 17), T(A['pc2'], 14, 17), T(A['pc3'], 15, 17), T(A['fire_aunt'], 17, 17)] +
+                [T(A['pc1'], 13, 17), T(A['pc2'], 14, 17), T(A['pc3'], 15, 17), T(A['ling_xuchun'], 16, 17), T(A['fire_aunt'], 17, 17)] +
                 [T(A['servant'], x, y, hidden=True, name=f'火中亲属 Trapped kin {i+1}') for i, (x, y) in enumerate([(5, 6), (5, 7), (7, 4), (7, 5), (14, 5)])], 0.4,
                 '<p>老妇在下方街道求救。五名亲属（两个孩子不到十岁）是不死仆从，隐藏在床下与柜中；标记位置为主持人便利安排。右侧起火。</p><p>The old woman begs on the street below. Five trapped kin (two children under ten) are hidden Undying Servant tokens in wardrobes and under beds; exact placements are GM convenience. Fire is on the right. DEX to enter or 1D3 damage; STR to drag one out. In firelight it melts and collapses: SAN 1/1D10. The fire drives everyone out; neighbours give the Front Street address.</p>', w=1536, h=1024)
 TREASURES = scene('B3 · 七宝行 Seven Treasures jeweller', 'treasures.webp', 64,
-                  [T(A['pc1'], 13, 17), T(A['pc2'], 14, 17), T(A['pc3'], 15, 17),
+                  [T(A['pc1'], 13, 17), T(A['pc2'], 14, 17), T(A['pc3'], 15, 17), T(A['ling_xuchun'], 16, 17),
                    T(A['jeweller'], 21, 12), T(A['jeweller_hand'], 20, 11)], 0.05,
                   '<p>掌柜在右下柜台后，伙计在旁；中央为赌石桌，上方为库房与庭院。以幸运检定赌石，换取传闻和太湖石消息。</p><p>The manager stands behind the lower-right counter, with the shop\'s one assistant nearby. Stone-gambling table in the centre; storeroom and courtyard above. Trade a stone-gambling Luck roll for gossip and the Grand Lake Stone story; consult Back Street for the result table.</p>', w=1536, h=1024)
 # Magistracy visits: the school and its library are two views of the same sandbox stop.
 SC.extend([
     scene("M1 · 许德显的宅邸 Prefect Xu's mansion", 'xu_residence.webp', 64,
-          [T(A['xu'], 14.5, 6.2),
+          [T(A['ling_xuchun'], 14.5, 16), T(A['xu'], 14.5, 6.2),
            T(A['xu_maid'], 11.3, 6.1, name='许宅侍女一 Xu household maid 1'),
            T(A['xu_maid'], 18.0, 6.1, name='许宅侍女二 Xu household maid 2'),
            T(A['xu_sweeper'], 10.8, 11.9, name='许宅仆役一 Xu household sweeper 1'),
@@ -635,7 +646,7 @@ SC.extend([
                 '<p>主持人便利用：布局与人数为示意。GM convenience: the layout and exact token counts are illustrative.</p>',
           w=1536, h=1024),
     scene('M2 · 官学 The Academy', 'academy.webp', 64,
-          [T(A['scholar'], 9.4, 7.3, name='官学儒生一 Academy scholar 1'),
+          [T(A['ling_xuchun'], 14.5, 16), T(A['scholar'], 9.4, 7.3, name='官学儒生一 Academy scholar 1'),
            T(A['scholar'], 19.7, 10.0, name='官学儒生二 Academy scholar 2')],
           notes='<p>官学无人值守，几名儒生正在整理物品。书阁就在官学内部。</p>'
                 '<p>The Academy is unguarded; a few scholars are packing up. The Library is inside the Academy.</p>'
@@ -643,7 +654,7 @@ SC.extend([
                 'GM convenience: the layout and token counts are illustrative. Switch to the Library as part of the same visit.</p>',
           w=1536, h=1024),
     scene('M3 · 藏书阁 The Library', 'library.webp', 64,
-          [T(A['scholar'], 11.8, 13.9, name='孔礼岳 Kong Liyue', texture=f'modules/{MOD}/assets/tokens/kong_liyue.webp'),
+          [T(A['ling_xuchun'], 14.5, 16), T(A['scholar'], 11.8, 13.9, name='孔礼岳 Kong Liyue', texture=f'modules/{MOD}/assets/tokens/kong_liyue.webp'),
            T(A['scholar'], 17.4, 13.9, name='周文通 Zhou Wentong'),
            T(A['scholar'], 8.8, 8.0, name='藏书阁儒生一 Library scholar 1'),
            T(A['scholar'], 19.8, 9.2, name='藏书阁儒生二 Library scholar 2'),
@@ -718,7 +729,7 @@ RESCUE = scene(NIU_RESCUE, NC.ART, 64,
     [niu_token('pc1', 448, 420), niu_token('pc2', 668, 280), niu_token('pc3', 600, 752),
      niu_token('fang', 746, 280, hidden=True), niu_token('du', 826, 278, hidden=True),
      niu_token('qu', 114, 579, hidden=True), niu_token('jiang_tower', 400, 753, hidden=True),
-     niu_token('jiang_loft', 487, 752, hidden=True), niu_token('ling_xuchun', 708, 750, hidden=True),
+     niu_token('jiang_loft', 487, 752, hidden=True), niu_token('ling_xuchun', 708, 750),
      niu_token('song', 911, 231, hidden=True),
      niu_token('god_arm_bow', 752, 349, hidden=True, w=0.75, h=0.75),
      niu_token('gate_tower', 310, 220, hidden=True, w=5, h=2.25)] +
@@ -742,8 +753,8 @@ RESCUE = scene(NIU_RESCUE, NC.ART, 64,
     [niu_token('soldier', 443, 111, name='蒙古援军 Mongol reinforcements (group marker)', hidden=True)] +
     [niu_token('niu_rider', min(x + NIU_RIDER_START, NC.SIZE[0] + 128), y,
                name=name, hidden=True, w=0.625, h=0.625) for name, (x, y) in NIU_RIDER_BLOCK.items()],
-    notes='<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。只显示调查员已经结识的援手；只有方未名认得牛富。</p>'
-          '<p>15 January · book p.28. Show the players the rescue rules card. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; by the GM’s table ruling, all six horsemen and eight foot soldiers are visible at the start. Reveal Fang when he scouts and signals; only he knows Niu’s face. Reveal only the other allies the party has met.</p>'
+    notes='<p>一月十五日 · 原书第28页。三辆囚车各载三名戴镣囚犯，每辆由一匹马牵引。HO4与调查员一同显示；只显示调查员已经结识的援手；只有方未名认得牛富。</p>'
+          '<p>15 January · book p.28. Show the players the rescue rules card. The book rolls 1D4+2 horsemen and 1D4+4 foot soldiers; by the GM’s table ruling, all six horsemen and eight foot soldiers are visible at the start. Reveal Fang when he scouts and signals; only he knows Niu’s face. HO4 starts visible with the party. Reveal only the allies they have met.</p>'
           f'<p>{CP.NIU_BATTLE_NOTE}</p>'
           f'<p>{CP.NIU_MARCH_NOTE}</p>'
           f'<p>{CP.NIU_REINFORCEMENT_NOTE}</p>'
@@ -784,7 +795,7 @@ AUTUMN_CHASE = 'F5 · The Autumn Chase 秋筠'
 IDNAME[AUTUMN_CHASE] = 'front:autumn-chase'
 CHASE = scene(AUTUMN_CHASE, 'autumn_chase.webp', AC.TOKEN_SIZE,
               [T(A[key], x / AC.TOKEN_SIZE, y / AC.TOKEN_SIZE) for key, x, y in AC.starting_tokens()],
-              notes='<p>Foot chase from the Li Family Theatre 李家瓦子. Bluecliff, Captain Liu, Shen and Xie begin at 1; Autumn begins at 3. Open the linked GM notes to run the chase.</p>',
+              notes='<p>Foot chase from the Li Family Theatre 李家瓦子. Bluecliff, Captain Liu, Shen, Xie and Ling begin at 1; Autumn begins at 3. Open the linked GM notes to run the chase.</p>',
               w=AC.WIDTH, h=AC.HEIGHT)
 CHASE['padding'] = 0
 CHASE['grid']['type'] = 0
@@ -798,24 +809,24 @@ CHASE['tiles'] = [chase_overlay(f'front:autumn-chase:{key}', art, bounds, order,
 SC.append(CHASE)
 NIU_PLAN = 'S2 · General Niu’s rescue: Planning map 救援牛富'
 IDNAME[NIU_PLAN] = 'crossing:niu-planning'
-PLAN = scene(NIU_PLAN, NP.ART, 64, [],
+PLAN = scene(NIU_PLAN, NP.ART, 64, [T(A['ling_xuchun'], 5, 20, hidden=True)],
              notes='<p>The party’s plan: ambush the carts around the corner and drop the painted gate-tower behind them to cut off reinforcements. See Scene Notes for sources and switch to S1 for the encounter.</p>',
              w=NP.WIDTH, h=NP.HEIGHT)
 PLAN['padding'] = 0
 PLAN['grid']['type'] = 0
 SC.append(PLAN)
 # Title page for the table TV: the scenario's cover re-lettered in English.
-TITLE = scene('0 · 公若渡河 Crossing the Han (title screen)', '../cover.webp', 128, [], w=1536, h=1024,
+TITLE = scene('0 · 公若渡河 Crossing the Han (title screen)', '../cover.webp', 128, [T(A['ling_xuchun'], 1, 6, hidden=True)], w=1536, h=1024,
               notes='<p>开场画面 / Title page. Activate while players sit down; the title track (Eastern Thought) plays.</p>')
 TITLE['background']['src'] = TITLE['levels'][0]['background']['src'] = f'modules/{MOD}/assets/cover.webp'; TITLE['grid']['alpha'] = 0; TITLE['padding'] = 0
 SC.insert(0, TITLE)
 # Idle screen: looping ink-wash pagoda video (assets/intro.webm, our own render) for breaks and waiting.
-IDLE = scene('0a · 云中塔 Pagoda in the Clouds (idle screen)', '../cover.webp', 128, [], w=1536, h=1024,
+IDLE = scene('0a · 云中塔 Pagoda in the Clouds (idle screen)', '../cover.webp', 128, [T(A['ling_xuchun'], 1, 6, hidden=True)], w=1536, h=1024,
              notes='<p>待机画面 / Idle screen: looping video, no text. Use for breaks or while waiting; the title track (Eastern Thought) plays.</p>')
 IDLE['background']['src'] = IDLE['levels'][0]['background']['src'] = f'modules/{MOD}/assets/intro.webm'; IDLE['grid']['alpha'] = 0; IDLE['padding'] = 0
 SC.insert(1, IDLE)
 # Regional map: the Han River with Fencewall (north bank, Mongol-held) and Southbright (south bank, Song), bilingual labels (assets/map_twin_cities.webp).
-TWIN = scene('0c · 汉江两岸 The Han and the twin cities (map)', '../cover.webp', 128, [], w=1536, h=1024,
+TWIN = scene('0c · 汉江两岸 The Han and the twin cities (map)', '../cover.webp', 128, [T(A['ling_xuchun'], 1, 6, hidden=True)], w=1536, h=1024,
              notes='<p>地图 / Regional map: Fencewall 樊城 on the north bank, Southbright 襄阳 on the south, the cut pontoon bridge, Ashu\'s camps, the jetty. Show it while reading the Primer or whenever players ask where they are; the title track (Eastern Thought) plays.</p>')
 TWIN['background']['src'] = TWIN['levels'][0]['background']['src'] = f'modules/{MOD}/assets/map_twin_cities.webp'; TWIN['grid']['alpha'] = 0; TWIN['padding'] = 0
 SC.insert(2, TWIN)
@@ -1091,7 +1102,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.54', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.55', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

@@ -77,7 +77,20 @@ assert 'You defeated Autumn 秋筠 and saved my brother, Ling Daiqiu 凌代秋, 
 assert '绣花针</span> I gave you' in text
 town = next(s for s in new['scenes'] if s['name'].startswith('7 · '))
 town_ling, = [t for t in town['tokens'] if t['actorId'] == ling['_id']]
-assert town_ling['hidden'] and town_ling['actorLink']
+assert not town_ling['hidden'] and town_ling['actorLink']
+for scene in new['scenes']:
+    token, = [t for t in scene['tokens'] if t['actorId'] == ling['_id']]
+    assert token['actorLink'] and token['texture'] == ling['prototypeToken']['texture']
+    assert token['hidden'] == (scene['name'].split(' · ')[0] in {'0', '0a', '0c', '10', '11', 'S2'})
+    grid = scene['grid']['size']
+    assert all(
+        token['x'] + token['width'] * grid <= other['x']
+        or other['x'] + other['width'] * grid <= token['x']
+        or token['y'] + token['height'] * grid <= other['y']
+        or other['y'] + other['height'] * grid <= token['y']
+        for other in scene['tokens'] if other is not token
+    ), scene['name']
+print(f"PASS: {len(new['scenes'])} scenes each have one linked, unobstructed HO4 token with the staged visibility.")
 print('PASS: Ling is the fourth investigator with preserved book stats, rogue training, and a post-Autumn public letter.')
 on_scene = {t['actorId'] for t in ph['tokens']}
 assert {manager['_id'], ling['_id']} <= on_scene
@@ -86,3 +99,25 @@ tea = next(s for s in new['scenes'] if s['name'] == '8 · 茶楼 The Teahouse')
 assert tea['sort'] < ph['sort'] and tea['navOrder'] < ph['navOrder']
 print(f"NEW scene {ph['_id']}: {ph['name']} ({len(ph['tokens'])} tokens)")
 print(f"NEW actor {manager['_id']}: {manager['name']}; Ling Xuchun keeps {ling['_id']}")
+
+temple, = [s for s in new['scenes'] if s['name'].startswith('10 · ')]
+undying, = [a for a in new['actors'] if a['name'] == '寺庙伏兵 Temple Undying']
+ambushers = [t for t in temple['tokens'] if t['actorId'] == undying['_id']]
+assert len(ambushers) == 6 and all(t['hidden'] and not t['actorLink'] for t in ambushers)
+assert all(t['actorId'] != undying['_id'] for s in new['scenes'] if s is not temple for t in s['tokens'])
+assert 'Six Undying start hidden' in temple['description']
+assert undying['system']['attribs']['hp']['max'] == 19
+assert undying['system']['attribs']['armor']['value'] == 1
+assert undying['system']['characteristics']['dex']['value'] == 25
+ch = {k: v['value'] for k, v in undying['system']['characteristics'].items()}
+brawl, = [i for i in undying['items'] if i['name'] == 'Fighting (Brawl)']
+dodge, = [i for i in undying['items'] if i['name'] == 'Dodge']
+strike, = [i for i in undying['items'] if i['type'] == 'weapon']
+assert skill_value(brawl, ch) == 50 and skill_value(dodge, ch) == 15
+assert strike['system']['skill']['main']['id'] == brawl['_id']
+assert strike['system']['range']['normal']['damage'] == '1D6+1'
+page, = [p for j in new['journal'] for p in j['pages'] if p['_id'] == temple['journalEntryPage']]
+assert 'Use the six hidden Temple Undying' in page['text']['content']
+assert 'House adjustment for four investigators' in page['text']['content']
+assert 'HO1, HO2 and HO4 arrive from outside' in page['text']['content']
+print('PASS: six hidden, unlinked Temple-only Undying have the four-investigator stats and reveal notes.')

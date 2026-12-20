@@ -153,13 +153,14 @@ def primer_html():
     s += bi("就在此时，汉江起了反常的浓雾。百姓说梦见了汉江神女；关于雨师赤松子的旧传说又流传开来。",
             "And now an unnatural fog has settled on the river. Townsfolk dream of the Lady of the Han; old tales of Red Pine the Rain Master are told again.")
     s += h("你们是谁", "Who you are")
-    s += bi("原书有三个预设角色，另有本桌改编的第四位。", "The book has three pre-built investigators. This kit also offers a fourth, a table adaptation who joins during the campaign.")
+    s += bi("原书有三个预设角色，另有本桌改编的第四位。", "The book has three pre-built investigators. This table adds a fourth.")
     s += h("HO1 游侠", "HO1 The Wanderer", 3) + pc_public_html(1)
     s += h("HO2 商贾", "HO2 The Merchant Heir", 3) + pc_public_html(2)
     s += h("HO3 命官", "HO3 The Commissioner", 3) + pc_public_html(3)
     s += bi("三人各有不得不离开樊城的理由，也各有不能告人的秘密。你们必须在元军眼皮下渡过汉江。",
             "Each of the three original investigators has a reason to leave Fencewall and a secret to keep. They must cross the Han River under the Mongols' noses.")
-    s += '<p>The fourth investigator can join during the campaign; see the separate Ling Xuchun 凌序春 handout when she enters play.</p>'
+    s += h("HO4 游侠", "HO4 The Rogue", 3)
+    s += bi("凌序春是队伍的第四位调查员。", "Ling Xuchun 凌序春 is the fourth member of the party. See her separate letter.")
     s += h("什么是江湖", "What the jianghu is")
     s += bi("江湖是官府管不到的世界：门派、游侠、镖师、盗匪、郎中、说书人。游侠讲“义”：路见不平，拔刀相助；恩要报，仇也要报。轻功让人翻墙上房；内功与点穴是传说中的高深武学。",
             "The jianghu is the world the government cannot reach: sects, wanderers, caravan guards, bandits, quack doctors, storytellers. A wanderer lives by yi, righteousness: help the wronged, repay kindness, repay insult. Lightness skill lets you leap walls; inner power and acupoint strikes are the stuff of legend. Think Crouching Tiger, Hidden Dragon; Hero; Kung Fu Hustle.")

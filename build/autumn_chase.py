@@ -76,7 +76,8 @@ def move_cost(rolls):
 
 def starting_tokens():
     party = tuple((key, x, y) for key, (x, y) in zip(('pc1', 'liu', 'pc2', 'pc3'), slots(1)))
-    return (*party, ('autumn', *slots(3)[0]))
+    x, y = slots(1)[2]
+    return (*party, ('ling_xuchun', x - 76, y), ('autumn', *slots(3)[0]))
 
 
 SPEED_CHECK = (
@@ -114,7 +115,7 @@ def keeper_notes():
 
     return (
         '<p>When Autumn bolts from the Li Family Theatre 李家瓦子, switch to this chase map. '
-        '<strong>Start:</strong> Bluecliff, Captain Liu, Shen and Xie at <strong>1</strong>; Autumn 秋筠 at <strong>3</strong>. '
+        '<strong>Start:</strong> Bluecliff, Captain Liu, Shen, Xie and Ling at <strong>1</strong>; Autumn 秋筠 at <strong>3</strong>. '
         'Use these fixed positions; Autumn is already on the gallery roof and does not roll for starting there.</p>'
         '<p><strong>Reveal the route:</strong> Stops 6–9 and the routes to them start hidden. '
         'Use a player account on the table TV; the Keeper’s own view can show hidden tiles. '
