@@ -3,12 +3,12 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
 from paint_town_reprisal import STAGES
-from town_labels import GREEN, PLACES, label
+from town_labels import FIXED, GREEN, PLACES, fixed_labels, label
 
 expected = {'wangwu', 'coffin', 'wineshop'}
 mod = 'gongruo-session0'
@@ -53,10 +53,24 @@ assert len(STAGES) == 3
 assert overlay['texture']['src'] == f'modules/{mod}/assets/maps/town_{next(iter(STAGES))}.webp'
 images = set()
 for stage in STAGES:
-    with Image.open(root / f'assets/maps/town_{stage}.webp') as art:
-        assert art.size == (town['width'], town['height'])
-        images.add(art.convert('RGB').tobytes())
+    with Image.open(root / f'assets/maps/town_{stage}_base.webp') as plate, Image.open(root / f'assets/maps/town_{stage}.webp') as art:
+        assert plate.size == art.size == (town['width'], town['height'])
+        unlabelled = plate.convert('RGB')
+        rendered = art.convert('RGB')
+        expected = fixed_labels(plate)
+        difference = ImageChops.difference(rendered, expected)
+        unlabelled_difference = ImageChops.difference(rendered, unlabelled)
+        assert max(ImageStat.Stat(difference).mean) < 5, stage
+        for zh, en, cx, cy, size, red in FIXED:
+            im = label(zh, en, size, red)
+            x, y = int(cx - im.width / 2), int(cy - im.height / 2)
+            box = (x, y, x + im.width, y + im.height)
+            labelled_error = sum(ImageStat.Stat(difference.crop(box)).mean)
+            unlabelled_error = sum(ImageStat.Stat(unlabelled_difference.crop(box)).mean)
+            assert labelled_error < unlabelled_error / 4, (stage, en)
+        images.add(rendered.tobytes())
 with Image.open(root / 'assets/maps/town.webp') as art:
     images.add(art.convert('RGB').tobytes())
 assert len(images) == len(STAGES) + 1
 print('PASS: Three distinct reprisal images align with Scene 7 below its place labels; the overlay starts invisible.')
+print('PASS: All three ink paintings use the same seven fixed map labels as the original.')

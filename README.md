@@ -71,6 +71,6 @@ Requires Python 3 with Pillow. This regenerates `adventure.json` and `module.jso
 
 To repaint the rooftop race map and its reveal tiles with the Autumn Chase painter, run `python3 build/paint_wineshop_race.py` (DejaVu Serif, Liberation Sans and Noto Serif CJK). Add `--previews <directory>` to export the starting, all-stops, and side-by-side comparison PNGs.
 
-To repaint the reprisal views from the original town art and fixed labels, run `python3 build/paint_town_reprisal.py` (Pillow and Noto Serif CJK).
+To regenerate the labelled reprisal views from their unlettered `assets/maps/town_the-*_base.webp` paintings, run `python3 build/paint_town_reprisal.py` (Pillow and Noto Serif CJK).
 
 Printables: `python3 build/print_sheets.py` and `python3 build/print_gm.py` (need Chrome/Chromium and the Noto CJK fonts) regenerate `print/character-sheets.pdf` and `print/gm-pack.pdf`.
