@@ -62,11 +62,16 @@ def label(zh, en, size=20, red=False, caption=None):
     glow = Image.new('RGBA', (w, h), (250, 244, 228, 0)); glow.putalpha(a.point(lambda v: int(v * 0.88)))
     return Image.alpha_composite(glow, text)
 
-if __name__ == '__main__':
-    base = Image.open(f'{ROOT}/assets/maps/town_base.webp').convert('RGBA')
+def fixed_labels(base):
+    base = base.convert('RGBA')
     for zh, en, cx, cy, size, red in FIXED:
         im = label(zh, en, size, red); base.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
-    base.convert('RGB').save(f'{ROOT}/assets/maps/town.webp', quality=88)
+    return base.convert('RGB')
+
+
+if __name__ == '__main__':
+    with Image.open(f'{ROOT}/assets/maps/town_base.webp') as source:
+        fixed_labels(source).save(f'{ROOT}/assets/maps/town.webp', quality=88)
     os.makedirs(f'{ROOT}/assets/maps/town_labels', exist_ok=True)
     for key, zh, en, cx, cy, red, shown, group, when in PLACES:
         im = label(zh, en, 24 if key == 'crossing' else 20, red, 'Free' if key in FREE_PLACES else None)

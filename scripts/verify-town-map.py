@@ -3,19 +3,21 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
-from town_labels import GREEN, PLACES, label
+from paint_town_reprisal import ART, PLATE, TITLE, letter
+from town_labels import FIXED, GREEN, PLACES, label
 
 expected = {'wangwu', 'coffin', 'wineshop'}
 mod = 'gongruo-session0'
 adventure = json.loads((root / 'adventure.json').read_text())
 town = next(scene for scene in adventure['scenes'] if scene['name'].startswith('7 · '))
 grid_size = town['grid']['size']
-tiles = {tile['flags'][mod]['place']: tile for tile in town['tiles']}
-assert len(tiles) == len(town['tiles']) == len(PLACES)
+tiles = {tile['flags'][mod]['place']: tile for tile in town['tiles'] if 'place' in tile['flags'][mod]}
+assert len(tiles) == len(PLACES) == 24
+assert len(town['tiles']) == len(tiles) + 1
 for key, zh, en, cx, cy, red, shown, group, when in PLACES:
     tile = tiles[key]
     assert tile['hidden'] == (not shown) and tile['flags'][mod]['start'] == bool(shown), key
@@ -39,3 +41,32 @@ for token in town['tokens']:
         ), (token['name'], tile['flags'][mod]['place'])
 print('PASS: Scene 7 has exactly three Free labels; all place tiles retain their reveal settings.')
 print('PASS: Starting tokens do not cover any Town map label tiles.')
+
+[overlay] = [tile for tile in town['tiles'] if tile['flags'][mod].get('townReprisal')]
+assert overlay['hidden'] and overlay['alpha'] == 0 and overlay['locked']
+assert overlay['sort'] < min(tile['sort'] for tile in tiles.values())
+assert (overlay['x'], overlay['y']) == (192, 128)
+assert (overlay['texture']['anchorX'], overlay['texture']['anchorY']) == (0, 0)
+assert overlay['level'] == town['initialLevel']
+assert (overlay['width'], overlay['height']) == (town['width'], town['height'])
+assert town['weather'] == ''
+assert overlay['texture']['src'] == f'modules/{mod}/assets/maps/{ART}'
+with Image.open(root / 'assets/maps' / PLATE) as plate, Image.open(root / 'assets/maps' / ART) as art:
+    assert plate.size == art.size == (town['width'], town['height'])
+    unlabelled = plate.convert('RGB')
+    rendered = art.convert('RGB')
+    expected = letter(plate)
+    difference = ImageChops.difference(rendered, expected)
+    unlabelled_difference = ImageChops.difference(rendered, unlabelled)
+    assert max(ImageStat.Stat(difference).mean) < 5
+    for zh, en, cx, cy, size, red in [*FIXED, TITLE]:
+        im = label(zh, en, size, red)
+        x, y = int(cx - im.width / 2), int(cy - im.height / 2)
+        box = (x, y, x + im.width, y + im.height)
+        labelled_error = sum(ImageStat.Stat(difference.crop(box)).mean)
+        unlabelled_error = sum(ImageStat.Stat(unlabelled_difference.crop(box)).mean)
+        assert labelled_error < unlabelled_error / 4, en
+with Image.open(root / 'assets/maps/town.webp') as art:
+    assert rendered.tobytes() != art.convert('RGB').tobytes()
+print('PASS: The reprisal painting aligns with Scene 7 below all 24 place labels; the overlay and fog start off.')
+print('PASS: The reprisal painting uses the seven fixed map labels and the bilingual town title.')

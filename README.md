@@ -46,6 +46,7 @@ Ling uses the book's characteristics, Luck 65, and three of its five skill ratin
 - Scene journals: every scene is linked to the GM journal page that runs it (`SCENE_PAGE` in `build/build.py`). The macro "本场景笔记 Open this scene's journal" (`game.gongruo.sceneJournal()`) opens that page at the right heading for the scene on screen; Foundry's own right-click → Scene Notes on a scene opens the same page at its top.
 - Magistracy visits (M1–M3): Prefect Xu's mansion, the Academy, and its Library have separate table scenes with NPCs and links to the Magistracy quarter notes. The Academy and Library are still one stop on the town map.
 - Town map places (scene 7): `assets/maps/town.webp` carries only the fixed labels (districts, gate, river). Each of the 24 visitable places is a label tile (`assets/maps/town_labels/`, positions and reveal notes in `build/town_labels.py`; run `python3 build/town_labels.py` after editing it, then `build/build.py`). The macro "城图 Town map: places" (`game.gongruo.places()`) lists them with tick boxes; an unticked place is hidden from players and faded for the GM. Five start hidden. A re-import keeps the GM's ticks.
+- Town map reprisal (scene 7): after re-importing, activate Scene 7 for the table TV and run **城图 Town map: reprisal** from the Macro Directory (or drag it to the hotbar). **The reprisal** shows the painting with clear weather. When the families' prayers strengthen the Lady of the Han, choose **The fog rises** to add Foundry's fog to the same painting. **Normal map** restores the original map and clears the fog. None of the choices move investigator tokens or change place labels.
 - `python3 build/print_campaign.py` → `print/campaign-gm-pack.pdf` (A4): the Days 1–6 GM journal, the two rules cards, every handout boxed for cutting out, and the GM who's who with portraits.
 - Scenes (80 px grid = 1 inch on a 55" 4K table): the Victory Banquet, the North Gate, the Magistracy, Night Crossing of the Han River, the Coffin Shop, and the Street Crossing for the optional Day One extension (GM Runbook → 加时 Extended: Day One).
 - Journals: Player Primer + Cheat Sheet + Glossary (players); HO1/HO2/HO3 handouts (private); Ling's public letter; GM Runbook with the three book intros and the Night Crossing, NPC quick reference, timeline and truth.
@@ -69,5 +70,7 @@ python3 build/build.py
 Requires Python 3 with Pillow. This regenerates `adventure.json` and `module.json`.
 
 To repaint the rooftop race map and its reveal tiles with the Autumn Chase painter, run `python3 build/paint_wineshop_race.py` (DejaVu Serif, Liberation Sans and Noto Serif CJK). Add `--previews <directory>` to export the starting, all-stops, and side-by-side comparison PNGs.
+
+To regenerate the labelled reprisal map from `assets/maps/town_the-reprisal_base.webp`, run `python3 build/paint_town_reprisal.py` (Pillow and Noto Serif CJK).
 
 Printables: `python3 build/print_sheets.py` and `python3 build/print_gm.py` (need Chrome/Chromium and the Noto CJK fonts) regenerate `print/character-sheets.pdf` and `print/gm-pack.pdf`.
