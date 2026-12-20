@@ -26,7 +26,7 @@ const playlist = {
   async playSound(sound) { playback.push(['play', sound._id]); sound.playing = true; },
   async stopSound(sound) { playback.push(['stop', sound._id]); sound.playing = false; },
 };
-const scene = {id: sceneData._id, tiles, tokens, weather: sceneData.weather, playlistSound: sceneData.playlistSound};
+const scene = {id: sceneData._id, tiles, tokens, weather: sceneData.weather, playlist: sceneData.playlist, playlistSound: sceneData.playlistSound};
 const game = {user: {isGM: true}, scenes: {active: scene}, playlists: new Map([[playlistData._id, playlist]])};
 const canvas = {scene};
 const ui = {notifications: {warn: message => messages.push(message)}};
@@ -37,7 +37,7 @@ overlay.update = async ({hidden, alpha, 'texture.src': src}) => {
   if (src) overlay.texture.src = src;
 };
 scene.update = async (changes) => {
-  assert.deepEqual(Object.keys(changes), ['weather', 'playlistSound']);
+  assert.deepEqual(Object.keys(changes), ['weather', 'playlist', 'playlistSound']);
   weatherUpdates++;
   Object.assign(scene, changes);
 };
@@ -99,9 +99,14 @@ await run();
 assert.deepEqual([tileUpdates, weatherUpdates], [5, 5], 'Wrong scene, missing tile, scene changes, and non-GMs cannot switch views');
 game.user.isGM = true;
 game.scenes.active = {id: 'other-active-scene'};
+game.playlists.set('keeper-playlist', {sounds: new Map([['keeper-cue', {}]])});
+Object.assign(scene, {playlist: 'keeper-playlist', playlistSound: 'keeper-cue'});
 await run();
+assert.equal(scene.playlist, playlistData._id);
 assert.equal(scene.playlistSound, reprisalSound._id);
+assert.equal(game.playlists.get(scene.playlist).sounds.get(scene.playlistSound)._id, reprisalSound._id);
 assert.equal(playback.length, 4, 'Preparing an inactive town scene does not start music');
 console.log('PASS: Keeper can show the reprisal painting with or without native fog and restore the normal map without changing place labels or tokens.');
 console.log('PASS: Closing the picker, switching scenes, missing artwork tile, and non-GM users leave the view unchanged.');
 console.log('PASS: Reprisal and fog share the bundled cue without restarting it; normal restores Overheat, and inactive scenes do not start playback.');
+console.log('PASS: Preparing a town with a custom playlist saves the bundled playlist and sound together for scene activation.');
