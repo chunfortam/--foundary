@@ -483,8 +483,9 @@ SC = [
        [T(A['pc1'], 5.2, 1.4), T(A['pc2'], 7.3, 1.8), T(A['pc3'], 9.4, 1.4), T(A['ling_xuchun'], 10.8, 1.4), T(A['qu'], 2.6, 4.6), T(A['jiang_tower'], 4.6, 5.2), T(A['jiang_loft'], 7.2, 5.6), T(A['yue'], 3.4, 3.2, hidden=True), T(A['liu'], 9.2, 2.6, hidden=True)], 0.3,
        '<p>越南柯（十二日晚）与刘卿堂（十三日晨）为隐藏标记，加时用。Doctor Yue (evening of the 12th) and Captain Liu (dawn of the 13th) are hidden tokens for the extended Day One.</p>'),
 ]
-# ---------------- music (bundled Kevin MacLeod tracks and optional local S1 audio) ----------------
-# One track per scene: (title, file, scene number, what it is for). Lightless Dawn is a spare for any Gla'aki moment.
+# ---------------- music ----------------
+# Default track per scene: (title, file, scene numbers, what it is for).
+REPRISAL_MUSIC_FILE = 'The_Han_Fog_Rises_Stifled_Breath.ogg'
 TRACKS = [('Eastern Thought', 'Eastern_Thought.ogg', ('0', '0a', '1'), '标题·庆功宴 Title, idle screen, Banquet'),
           ('River Flute', 'River_Flute.ogg', ('0c', 'R1'), '汉江两岸·渔民棚屋 Regional map, fishermen\'s huts'),
           ('Teller of the Tales', 'Teller_of_the_Tales.ogg', ('2',), '北门 North Gate'),
@@ -504,10 +505,12 @@ TRACKS = [('Eastern Thought', 'Eastern_Thought.ogg', ('0', '0a', '1'), '标题·
           ('Ripples', 'Ripples.ogg', ('16',), '解佩亭 Ruined Pavilion'),
           ('Clash Defiant', 'Clash_Defiant.ogg', ('17',), '塔楼 Watchtower, the last night'),
           ('Lightless Dawn', 'Lightless_Dawn.ogg', ('R2',), '芦苇荡 · 格拉基 The reeds, Gla\'aki dread'),
-          (CP.NIU_BATTLE_MUSIC, CP.NIU_BATTLE_FILE, (), '救援牛富 Rescue of Niu (local audio)')]
-PL = {'_id': rid('playlist:session0'), 'name': '公若渡河 · Music', 'description': 'Bundled tracks: Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0. S1 uses optional local audio, not included.', 'mode': 0, 'playing': False, 'fade': 2000, 'channel': 'music', 'sort': 0, 'seed': 0, 'flags': {}, 'folder': None,
+          (CP.NIU_BATTLE_MUSIC, CP.NIU_BATTLE_FILE, (), '救援牛富 Rescue of Niu (local audio)'),
+          ('The Han Fog Rises: Stifled Breath', REPRISAL_MUSIC_FILE, (), '樊城劫后 Fencewall after the reprisal')]
+TRACK_NOTES = {CP.NIU_BATTLE_FILE: CP.NIU_BATTLE_NOTE, REPRISAL_MUSIC_FILE: 'Original synthesized music for Fencewall after the reprisal.'}
+PL = {'_id': rid('playlist:session0'), 'name': '公若渡河 · Music', 'description': 'Bundled music includes tracks by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, and original music for the Fencewall reprisal. S1 uses optional local audio, not included.', 'mode': 0, 'playing': False, 'fade': 2000, 'channel': 'music', 'sort': 0, 'seed': 0, 'flags': {}, 'folder': None,
       'sounds': [{'_id': rid('sound:' + f), 'name': f'{t} — {use}', 'path': f'modules/{MOD}/assets/music/{f}', 'channel': 'music', 'playing': False, 'repeat': True, 'volume': 0.5, 'fade': 2000, 'sort': i, 'flags': {},
-                  'description': CP.NIU_BATTLE_NOTE if f == CP.NIU_BATTLE_FILE else f'{t} Kevin MacLeod (incompetech.com) CC BY 4.0'} for i, (t, f, nums, use) in enumerate(TRACKS)]}
+                  'description': TRACK_NOTES.get(f, f'{t} Kevin MacLeod (incompetech.com) CC BY 4.0')} for i, (t, f, nums, use) in enumerate(TRACKS)]}
 # Extended session 0: the Street Crossing at noon on the 12th (1536x1024 map, 24x16 squares).
 STREET = scene('6 · 街口 The Street Crossing (Day One, noon)', 'street.webp', 64,
                [T(A['pc1'], 6.4, 12.8), T(A['pc2'], 10.2, 12.4), T(A['pc3'], 14, 12.8), T(A['ling_xuchun'], 12.1, 12.8)] +
@@ -866,9 +869,18 @@ REPRISAL_MACRO = {
         'const buttons = Object.entries(views).map(([action, label]) => ({action, label, callback: async () => {\n'
         '  if (canvas.scene?.id !== scene.id) return;\n'
         '  const normal = action === "normal";\n'
+        f'  const normalSound = "{SOUND["7"]}", reprisalSound = "{rid("sound:" + REPRISAL_MUSIC_FILE)}";\n'
+        '  const playlistSound = normal ? normalSound : reprisalSound;\n'
         '  await tile.update(normal ? {hidden: true, alpha: 0} :\n'
         f'    {{hidden: false, alpha: 1, "texture.src": "modules/{MOD}/assets/maps/{TR.ART}"}});\n'
-        '  return scene.update({weather: action === "fog" ? "fog" : ""});\n'
+        '  await scene.update({weather: action === "fog" ? "fog" : "", playlistSound});\n'
+        '  if (game.scenes.active?.id !== scene.id) return;\n'
+        f'  const playlist = game.playlists.get("{PL["_id"]}");\n'
+        '  const previous = playlist?.sounds.get(normal ? reprisalSound : normalSound);\n'
+        '  const sound = playlist?.sounds.get(playlistSound);\n'
+        '  if (!sound) return;\n'
+        '  if (previous?.playing) await playlist.stopSound(previous);\n'
+        '  if (!sound.playing) await playlist.playSound(sound);\n'
         '}}));\n'
         'const title = "城图 Town map: reprisal";\n'
         'const content = "<p>Choose what the players see on the town map. Tokens and place labels stay where they are.</p>";\n'
@@ -1102,7 +1114,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.55', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.56', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
