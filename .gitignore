@@ -4,3 +4,4 @@ __pycache__/
 *.zip
 /assets/music/local/*
 !/assets/music/local/README.md
+assets/music/wu_wang_yi.ogg
