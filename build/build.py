@@ -516,7 +516,7 @@ for key_, zh_, en_, cx_, cy_, red_, shown_, group_, when_ in TL.PLACES:
     TOWN['tiles'].append({'_id': rid('tile:town:' + key_), 'texture': {'src': f'modules/{MOD}/assets/maps/town_labels/{key_}.webp'}, 'x': 192 + int(cx_ - tw_ / 2), 'y': 128 + int(cy_ - th_ / 2),
                           'width': tw_, 'height': th_, 'hidden': not shown_, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': 0, 'rotation': 0, 'alpha': 1,
                           'flags': {MOD: {'place': key_, 'name': f'{en_} {zh_}', 'group': group_, 'when': when_, 'start': bool(shown_)}}})
-REPRISAL = chase_overlay('town:reprisal', f'town_{next(iter(TR.STAGES))}.webp', (192, 128, 192 + TOWN['width'], 128 + TOWN['height']),
+REPRISAL = chase_overlay('town:reprisal', TR.ART, (192, 128, 192 + TOWN['width'], 128 + TOWN['height']),
                          -1, {'townReprisal': True})
 REPRISAL['alpha'] = 0
 TOWN['tiles'].append(REPRISAL)
@@ -851,11 +851,13 @@ REPRISAL_MACRO = {
     'command': chase_guard(TOWN, 'Open Scene 7: Fencewall first.') + (
         f'const tile = scene.tiles.find(tile => tile.flags["{MOD}"]?.townReprisal);\n'
         'if (!tile) return ui.notifications.warn("Re-import the adventure to add the reprisal artwork.");\n'
-        f'const stages = {json.dumps({"normal": "Original map", **TR.STAGES})};\n'
-        'const buttons = Object.entries(stages).map(([action, label]) => ({action, label, callback: () => {\n'
+        'const views = {reprisal: "The reprisal", fog: "The fog rises", normal: "Normal map"};\n'
+        'const buttons = Object.entries(views).map(([action, label]) => ({action, label, callback: async () => {\n'
         '  if (canvas.scene?.id !== scene.id) return;\n'
-        '  if (action === "normal") return tile.update({hidden: true, alpha: 0});\n'
-        f'  return tile.update({{hidden: false, alpha: 1, "texture.src": `modules/{MOD}/assets/maps/town_${{action}}.webp`}});\n'
+        '  const normal = action === "normal";\n'
+        '  await tile.update(normal ? {hidden: true, alpha: 0} :\n'
+        f'    {{hidden: false, alpha: 1, "texture.src": "modules/{MOD}/assets/maps/{TR.ART}"}});\n'
+        '  return scene.update({weather: action === "fog" ? "fog" : ""});\n'
         '}}));\n'
         'const title = "城图 Town map: reprisal";\n'
         'const content = "<p>Choose what the players see on the town map. Tokens and place labels stay where they are.</p>";\n'

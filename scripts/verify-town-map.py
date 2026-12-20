@@ -7,8 +7,8 @@ from PIL import Image, ImageChops, ImageStat
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
-from paint_town_reprisal import STAGES
-from town_labels import FIXED, GREEN, PLACES, fixed_labels, label
+from paint_town_reprisal import ART, PLATE, TITLE, letter
+from town_labels import FIXED, GREEN, PLACES, label
 
 expected = {'wangwu', 'coffin', 'wineshop'}
 mod = 'gongruo-session0'
@@ -16,7 +16,7 @@ adventure = json.loads((root / 'adventure.json').read_text())
 town = next(scene for scene in adventure['scenes'] if scene['name'].startswith('7 · '))
 grid_size = town['grid']['size']
 tiles = {tile['flags'][mod]['place']: tile for tile in town['tiles'] if 'place' in tile['flags'][mod]}
-assert len(tiles) == len(PLACES)
+assert len(tiles) == len(PLACES) == 24
 assert len(town['tiles']) == len(tiles) + 1
 for key, zh, en, cx, cy, red, shown, group, when in PLACES:
     tile = tiles[key]
@@ -49,28 +49,24 @@ assert (overlay['x'], overlay['y']) == (192, 128)
 assert (overlay['texture']['anchorX'], overlay['texture']['anchorY']) == (0, 0)
 assert overlay['level'] == town['initialLevel']
 assert (overlay['width'], overlay['height']) == (town['width'], town['height'])
-assert len(STAGES) == 3
-assert overlay['texture']['src'] == f'modules/{mod}/assets/maps/town_{next(iter(STAGES))}.webp'
-images = set()
-for stage in STAGES:
-    with Image.open(root / f'assets/maps/town_{stage}_base.webp') as plate, Image.open(root / f'assets/maps/town_{stage}.webp') as art:
-        assert plate.size == art.size == (town['width'], town['height'])
-        unlabelled = plate.convert('RGB')
-        rendered = art.convert('RGB')
-        expected = fixed_labels(plate)
-        difference = ImageChops.difference(rendered, expected)
-        unlabelled_difference = ImageChops.difference(rendered, unlabelled)
-        assert max(ImageStat.Stat(difference).mean) < 5, stage
-        for zh, en, cx, cy, size, red in FIXED:
-            im = label(zh, en, size, red)
-            x, y = int(cx - im.width / 2), int(cy - im.height / 2)
-            box = (x, y, x + im.width, y + im.height)
-            labelled_error = sum(ImageStat.Stat(difference.crop(box)).mean)
-            unlabelled_error = sum(ImageStat.Stat(unlabelled_difference.crop(box)).mean)
-            assert labelled_error < unlabelled_error / 4, (stage, en)
-        images.add(rendered.tobytes())
+assert town['weather'] == ''
+assert overlay['texture']['src'] == f'modules/{mod}/assets/maps/{ART}'
+with Image.open(root / 'assets/maps' / PLATE) as plate, Image.open(root / 'assets/maps' / ART) as art:
+    assert plate.size == art.size == (town['width'], town['height'])
+    unlabelled = plate.convert('RGB')
+    rendered = art.convert('RGB')
+    expected = letter(plate)
+    difference = ImageChops.difference(rendered, expected)
+    unlabelled_difference = ImageChops.difference(rendered, unlabelled)
+    assert max(ImageStat.Stat(difference).mean) < 5
+    for zh, en, cx, cy, size, red in [*FIXED, TITLE]:
+        im = label(zh, en, size, red)
+        x, y = int(cx - im.width / 2), int(cy - im.height / 2)
+        box = (x, y, x + im.width, y + im.height)
+        labelled_error = sum(ImageStat.Stat(difference.crop(box)).mean)
+        unlabelled_error = sum(ImageStat.Stat(unlabelled_difference.crop(box)).mean)
+        assert labelled_error < unlabelled_error / 4, en
 with Image.open(root / 'assets/maps/town.webp') as art:
-    images.add(art.convert('RGB').tobytes())
-assert len(images) == len(STAGES) + 1
-print('PASS: Three distinct reprisal images align with Scene 7 below its place labels; the overlay starts invisible.')
-print('PASS: All three ink paintings use the same seven fixed map labels as the original.')
+    assert rendered.tobytes() != art.convert('RGB').tobytes()
+print('PASS: The reprisal painting aligns with Scene 7 below all 24 place labels; the overlay and fog start off.')
+print('PASS: The reprisal painting uses the seven fixed map labels and the bilingual town title.')
