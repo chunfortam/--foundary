@@ -7,6 +7,7 @@ from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
+from paint_town_reprisal import STAGES
 from town_labels import GREEN, PLACES, label
 
 expected = {'wangwu', 'coffin', 'wineshop'}
@@ -14,8 +15,9 @@ mod = 'gongruo-session0'
 adventure = json.loads((root / 'adventure.json').read_text())
 town = next(scene for scene in adventure['scenes'] if scene['name'].startswith('7 · '))
 grid_size = town['grid']['size']
-tiles = {tile['flags'][mod]['place']: tile for tile in town['tiles']}
-assert len(tiles) == len(town['tiles']) == len(PLACES)
+tiles = {tile['flags'][mod]['place']: tile for tile in town['tiles'] if 'place' in tile['flags'][mod]}
+assert len(tiles) == len(PLACES)
+assert len(town['tiles']) == len(tiles) + 1
 for key, zh, en, cx, cy, red, shown, group, when in PLACES:
     tile = tiles[key]
     assert tile['hidden'] == (not shown) and tile['flags'][mod]['start'] == bool(shown), key
@@ -39,3 +41,22 @@ for token in town['tokens']:
         ), (token['name'], tile['flags'][mod]['place'])
 print('PASS: Scene 7 has exactly three Free labels; all place tiles retain their reveal settings.')
 print('PASS: Starting tokens do not cover any Town map label tiles.')
+
+[overlay] = [tile for tile in town['tiles'] if tile['flags'][mod].get('townReprisal')]
+assert overlay['hidden'] and overlay['alpha'] == 0 and overlay['locked']
+assert overlay['sort'] < min(tile['sort'] for tile in tiles.values())
+assert (overlay['x'], overlay['y']) == (192, 128)
+assert (overlay['texture']['anchorX'], overlay['texture']['anchorY']) == (0, 0)
+assert overlay['level'] == town['initialLevel']
+assert (overlay['width'], overlay['height']) == (town['width'], town['height'])
+assert len(STAGES) == 3
+assert overlay['texture']['src'] == f'modules/{mod}/assets/maps/town_{next(iter(STAGES))}.webp'
+images = set()
+for stage in STAGES:
+    with Image.open(root / f'assets/maps/town_{stage}.webp') as art:
+        assert art.size == (town['width'], town['height'])
+        images.add(art.convert('RGB').tobytes())
+with Image.open(root / 'assets/maps/town.webp') as art:
+    images.add(art.convert('RGB').tobytes())
+assert len(images) == len(STAGES) + 1
+print('PASS: Three distinct reprisal images align with Scene 7 below its place labels; the overlay starts invisible.')

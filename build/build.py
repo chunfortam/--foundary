@@ -6,6 +6,7 @@ import campaign as CP
 import autumn_chase as AC
 import niu_planning as NP
 import paint_niu_crossing as NC
+import paint_town_reprisal as TR
 import wineshop_race as WR
 random.seed(20260111)
 MOD = C.MOD
@@ -515,6 +516,10 @@ for key_, zh_, en_, cx_, cy_, red_, shown_, group_, when_ in TL.PLACES:
     TOWN['tiles'].append({'_id': rid('tile:town:' + key_), 'texture': {'src': f'modules/{MOD}/assets/maps/town_labels/{key_}.webp'}, 'x': 192 + int(cx_ - tw_ / 2), 'y': 128 + int(cy_ - th_ / 2),
                           'width': tw_, 'height': th_, 'hidden': not shown_, 'locked': True, 'level': LEVEL, 'elevation': 0, 'sort': 0, 'rotation': 0, 'alpha': 1,
                           'flags': {MOD: {'place': key_, 'name': f'{en_} {zh_}', 'group': group_, 'when': when_, 'start': bool(shown_)}}})
+REPRISAL = chase_overlay('town:reprisal', 'town_first-smoke.webp', (192, 128, 192 + TOWN['width'], 128 + TOWN['height']),
+                         -1, {'townReprisal': True})
+REPRISAL['alpha'] = 0
+TOWN['tiles'].append(REPRISAL)
 TEAHOUSE = scene('8 · 茶楼 The Teahouse', 'teahouse.webp', 64,
                  [T(A['pc1'], 10.2, 13.2), T(A['pc2'], 11.6, 13.2), T(A['pc3'], 13, 13.2)] +
                  [T(A['soldier'], x, y, name=f'蒙古兵 Mongol soldier {i+1}') for i, (x, y) in enumerate([(14.2, 7.6), (16.2, 7.0), (15.6, 8.9)])] +
@@ -841,6 +846,26 @@ def chase_guard(scene, warning):
             f'if (scene?.id !== "{scene["_id"]}") return ui.notifications.warn("{warning}");\n')
 
 
+REPRISAL_MACRO = {
+    **PLACES_MACRO, '_id': rid('macro:town-reprisal'), 'name': '城图 Town map: reprisal',
+    'command': chase_guard(TOWN, 'Open Scene 7: Fencewall first.') + (
+        f'const tile = scene.tiles.find(tile => tile.flags["{MOD}"]?.townReprisal);\n'
+        'if (!tile) return ui.notifications.warn("Re-import the adventure to add the reprisal artwork.");\n'
+        f'const stages = {json.dumps({"normal": "Original map", **TR.STAGES})};\n'
+        'const buttons = Object.entries(stages).map(([action, label]) => ({action, label, callback: () => {\n'
+        '  if (canvas.scene?.id !== scene.id) return;\n'
+        '  if (action === "normal") return tile.update({hidden: true, alpha: 0});\n'
+        f'  return tile.update({{hidden: false, alpha: 1, "texture.src": `modules/{MOD}/assets/maps/town_${{action}}.webp`}});\n'
+        '}}));\n'
+        'const title = "城图 Town map: reprisal";\n'
+        'const content = "<p>Choose what the players see on the town map. Tokens and place labels stay where they are.</p>";\n'
+        'const V2 = foundry.applications?.api?.DialogV2;\n'
+        'if (V2) await V2.wait({window: {title}, content, rejectClose: false, buttons});\n'
+        'else new Dialog({title, content, buttons: Object.fromEntries(buttons.map(b => [b.action, b]))}).render(true);'
+    ),
+}
+
+
 def chase_next(manage, kind):
     return (f'const stop = tile => tile.flags["{MOD}"]?.chaseStop;\n'
             'const stops = scene.tiles.filter(tile => Number.isInteger(stop(tile))).sort((a, b) => stop(a) - stop(b));\n'
@@ -1059,12 +1084,12 @@ for key, a in ACT.items():
     link_weapon_skills(a, add_missing=key != 'pc1')
 adv = {'_id': rid('adventure:session0'), 'name': '公若渡河 · 第零次聚会 / Session 0: Crossing the Han', 'img': f'modules/{MOD}/assets/cover.webp',
        'caption': '南宋末年武侠 CoC7 · bilingual session-0 kit', 'description': '<p>Four pre-built investigators (three from the book and one table adaptation), the five session-0 scenes, a GM runbook, bilingual handouts and a cheat sheet. After importing, give the three original players Observer permission on their own HO journal only.</p><p>Scenario by 江涔 (Dicecho / 魔都). Conversion for private table use only.</p>',
-       'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, NOTES_MACRO, CHASE_MACRO, WHOLE_CHASE_MACRO, MANAGE_CHASE_MACRO, HIDE_CHASE_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
+       'actors': list(ACT.values()), 'journal': JR, 'scenes': SC, 'folders': list(FOLD.values()), 'items': [], 'tables': [], 'macros': MACROS + [PLACES_MACRO, REPRISAL_MACRO, NOTES_MACRO, CHASE_MACRO, WHOLE_CHASE_MACRO, MANAGE_CHASE_MACRO, HIDE_CHASE_MACRO], 'playlists': [PL, SFX], 'cards': [], 'combats': [], 'sort': 0, 'flags': {}}
 adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.53', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.54', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)
