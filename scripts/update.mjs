@@ -6,6 +6,7 @@ import {registerMarchSettings, startConvoy, stopConvoy, startReinforcements, res
 import {registerNpcCombatSettings, npcRound, onCombatTurn} from "./niu-npc-round.mjs";
 
 const MOD = "gongruo-session0";
+const HO4_ACTOR_ID = "eSQXsGFRLRPvcwGB";
 
 export function preservePlacedTokens(importData, scenes, prevKitTokenIds = new Set()) {
   const prevIds = prevKitTokenIds instanceof Set ? prevKitTokenIds : new Set(prevKitTokenIds ?? []);
@@ -36,7 +37,11 @@ export function preservePlacedTokens(importData, scenes, prevKitTokenIds = new S
       if (levelIds && data.level && !levelIds.has(data.level) && defaultLevel) data.level = defaultLevel;
       kept.push(data);
     }
-    if (kept.length) sceneData.tokens = [...kitTokens, ...kept];
+    if (kept.length) {
+      const keeperPlacedHo4 = kept.some(t => t.actorLink && t.actorId === HO4_ACTOR_ID);
+      const incoming = keeperPlacedHo4 ? kitTokens.filter(t => !t.actorLink || t.actorId !== HO4_ACTOR_ID) : kitTokens;
+      sceneData.tokens = [...incoming, ...kept];
+    }
   }
   return nextKitTokenIds;
 }

@@ -106,7 +106,7 @@ REVIEWED_HO4_PAIRS = {
     'bWHI2dkvPP4CdxrF': 'b1e8094c663b2ea54938f109edbb5c90edf8f0a9a49f1310214946536469d25b',  # F5
     'fDbsTL1HTl1BpLXA': 'cb1d89b2ddbe5aafcc0280626941365086b115a23cfc1e74d900004acd0af126',  # S2
     'HYDq12WAiPjYzwwW': 'd0c10eba159b715216ed3b14a55f5da1cd48900dc0fd3e094892103269a11a0d',  # 玩家入门 · Player Primer
-    'n6hVi1oDQh4No8h9': 'fb071efc4bef8588eaaa8fdc13040de69a089e886b2dfcc0979387c1ad7d6a37',  # 主持人 · GM: Campaign (Days 1–6)
+    'n6hVi1oDQh4No8h9': 'e7713c7fb261240524f08b60cef43d7a93163944179368f41587fc5e3b61e858',  # 主持人 · GM: Campaign (Days 1–6)
     'i2XSA1ZyGaGENqeb': '4b6b0315b66bcf9200481aa047eaf229fcabd6a42f101a1927dfe55c2b75c2bd',  # GM: The Autumn Chase 秋筠
 }
 

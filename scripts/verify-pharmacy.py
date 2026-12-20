@@ -118,5 +118,6 @@ assert strike['system']['skill']['main']['id'] == brawl['_id']
 assert strike['system']['range']['normal']['damage'] == '1D6+1'
 page, = [p for j in new['journal'] for p in j['pages'] if p['_id'] == temple['journalEntryPage']]
 assert 'Use the six hidden Temple Undying' in page['text']['content']
+assert 'House adjustment for four investigators' in page['text']['content']
 assert 'HO1, HO2 and HO4 arrive from outside' in page['text']['content']
 print('PASS: six hidden, unlinked Temple-only Undying have the four-investigator stats and reveal notes.')
