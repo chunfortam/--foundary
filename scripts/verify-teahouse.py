@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from street_release_delta import REMOVED_TEMPLE_TOKEN_PATHS
+
 root = Path(__file__).resolve().parents[1]
 base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{base}:adventure.json'], cwd=root))
@@ -25,9 +27,9 @@ def documents(value, path='adventure'):
 
 
 before, after = documents(old), documents(new)
-missing = before.keys() - after.keys()
+missing = before.keys() - after.keys() - REMOVED_TEMPLE_TOKEN_PATHS
 assert not missing, f'Existing IDs removed or changed: {sorted(missing)}'
-print(f'PASS: all {len(before)} existing document IDs preserved; none removed or changed.')
+print('PASS: existing document IDs preserved apart from the two retired Temple tokens.')
 actor_names = {'茶楼说书人 Teahouse storyteller', '茶楼跑堂 Teahouse waiter', '宋人茶客 Song tea patron', '蒙古茶客 Mongol tea patron'}
 added_actors = [a for a in new['actors'] if a['name'] in actor_names]
 assert len(added_actors) == 4

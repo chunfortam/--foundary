@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
 from print_sheets import mov, skill_value
-from street_release_delta import with_numeric_skill_bases
+from street_release_delta import REMOVED_TEMPLE_TOKEN_PATHS, with_numeric_skill_bases
 
 base = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{base}:adventure.json'], cwd=root))
@@ -29,9 +29,9 @@ def documents(value, path='adventure'):
 
 
 before, after = documents(old), documents(new)
-missing = before.keys() - after.keys()
+missing = before.keys() - after.keys() - REMOVED_TEMPLE_TOKEN_PATHS
 assert not missing, f'Existing IDs removed or changed: {sorted(missing)}'
-print(f'PASS: all {len(before)} existing document IDs preserved.')
+print('PASS: existing document IDs preserved apart from the two retired Temple tokens.')
 old_actors = {a['_id'] for a in old['actors']}
 added = [a for a in new['actors'] if a['name'] == '药铺掌柜 Pharmacy manager']
 assert [a['name'] for a in added] == ['药铺掌柜 Pharmacy manager'], [a['name'] for a in added]
@@ -103,12 +103,15 @@ print(f"NEW actor {manager['_id']}: {manager['name']}; Ling Xuchun keeps {ling['
 temple, = [s for s in new['scenes'] if s['name'].startswith('10 · ')]
 undying, = [a for a in new['actors'] if a['name'] == '寺庙伏兵 Temple Undying']
 ambushers = [t for t in temple['tokens'] if t['actorId'] == undying['_id']]
-assert len(ambushers) == 6 and all(t['hidden'] and not t['actorLink'] for t in ambushers)
+assert [t['name'] for t in ambushers] == [f'不死仆从 Undying {i}' for i in range(1, 5)]
+assert all(t['hidden'] and not t['actorLink'] for t in ambushers)
 assert all(t['actorId'] != undying['_id'] for s in new['scenes'] if s is not temple for t in s['tokens'])
-assert 'Six Undying start hidden' in temple['description']
+assert 'Four Undying start hidden' in temple['description']
+assert 'Reveal two when the candle goes out, then two more' in temple['description']
 assert undying['system']['attribs']['hp']['max'] == 19
 assert undying['system']['attribs']['armor']['value'] == 1
 assert undying['system']['characteristics']['dex']['value'] == 25
+assert undying['system']['characteristics']['con']['value'] == 125
 ch = {k: v['value'] for k, v in undying['system']['characteristics'].items()}
 brawl, = [i for i in undying['items'] if i['name'] == 'Fighting (Brawl)']
 dodge, = [i for i in undying['items'] if i['name'] == 'Dodge']
@@ -117,7 +120,9 @@ assert skill_value(brawl, ch) == 50 and skill_value(dodge, ch) == 15
 assert strike['system']['skill']['main']['id'] == brawl['_id']
 assert strike['system']['range']['normal']['damage'] == '1D6+1'
 page, = [p for j in new['journal'] for p in j['pages'] if p['_id'] == temple['journalEntryPage']]
-assert 'Use the six hidden Temple Undying' in page['text']['content']
+assert 'Use the four hidden Temple Undying' in page['text']['content']
 assert 'House adjustment for four investigators' in page['text']['content']
-assert 'HO1, HO2 and HO4 arrive from outside' in page['text']['content']
-print('PASS: six hidden, unlinked Temple-only Undying have the four-investigator stats and reveal notes.')
+assert 'Reveal the other two next round as HO1, HO2 and HO4 arrive from outside' in page['text']['content']
+assert 'Invented house rule (Temple only)' in page['text']['content']
+assert 'Hard CON roll (62 or less). If it fails, it dies immediately; otherwise apply normal damage.' in page['text']['content']
+print('PASS: four hidden, unlinked Temple Undying, tougher stats, 2+2 reveal, and Temple-only Hard CON house rule.')

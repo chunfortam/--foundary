@@ -288,8 +288,8 @@ _temple_dodge = skill('i.skill.dodge', CP.TEMPLE_DODGE, _temple_ch, idkey='templ
 random.seed('temple-undying:weapon')
 ACT['temple_undying'] = actor('寺庙伏兵 Temple Undying', 'creature', _temple_ch, [_temple_brawl, _temple_dodge],
     [weapon('擒拿 Grappling strike', CP.TEMPLE_DAMAGE, skill_id=_temple_brawl['_id'], img='systems/CoC7/assets/icons/skills/fighting_brawl.svg')], [],
-    ACT['servant']['prototypeToken']['texture']['src'], '<p>寺庙中伏击刘卿堂的旧部，脊背注入点仍是死穴。</p>',
-    '<p>Liu’s old soldiers, waiting in the dark at the Temple. A hit to the injection scar with Acupoint Strike still kills outright.</p>',
+    ACT['servant']['prototypeToken']['texture']['src'], '<p>寺庙中伏击刘卿堂的旧部。自订房规：点穴命中脊背注入点后，若困难体质检定失败则立即死亡，否则照常结算伤害。</p>',
+    '<p>Liu’s old soldiers, waiting in the dark at the Temple. Invented house rule: after an Acupoint Strike hits the injection scar, the Undying dies only if it fails a Hard CON roll; otherwise apply normal damage.</p>',
     disposition=-1, armor=CP.TEMPLE_ARMOR, sanloss=('1', '1D8'), link=False)
 random.setstate(_state)
 # Civilian roles from the Teahouse scene; invented details are labelled in each biography.
@@ -546,8 +546,8 @@ THEATRE = scene('9 · 李家瓦子 The Li Family Theatre', 'theatre.webp', 64,
                 '<p>干涸水池里的乌篷船可借。秋筠藏在右下角的房间，被点破时上屋顶。</p><p>The boat in the dry pool can be borrowed. Autumn lodges in the room bottom-right and takes to the roof when exposed.</p>', w=1536, h=1024)
 TEMPLE = scene('10 · 寺庙 The Temple (night)', 'temple.webp', 64,
                [T(A['pc3'], 11.2, 14.2), T(A['liu'], 12.6, 14.2), T(A['pc1'], 9.8, 15.2, hidden=True), T(A['pc2'], 14.2, 15.2, hidden=True), T(A['ling_xuchun'], 15.6, 15.2, hidden=True)] +
-               [T(A['temple_undying'], x, y, name=f'不死仆从 Undying {i+1}', hidden=True) for i, (x, y) in enumerate([(17.4, 5.6), (19.2, 5.2), (20.8, 6.4), (18.6, 7.4), (20.8, 8.1), (17.0, 7.6)])], 0.7,
-               '<p>偏殿在右，门从内锁；六名不死仆从藏在殿内。先显示三名；下一轮，HO1、HO2与HO4从外接应时，再显示其余三名。黑暗中HO3与刘卿堂检定−20，直到后门打开。</p><p>Six Undying start hidden in the locked side hall on the right. Reveal three when the candle goes out, then three more when HO1, HO2 and HO4 arrive from outside next round. HO3 and Liu roll at −20 in the dark until the back door opens. See the Temple journal for the table stats and how fire and Acupoint Strike work.</p>', w=1536, h=1024)
+               [T(A['temple_undying'], x, y, name=f'不死仆从 Undying {i+1}', hidden=True) for i, (x, y) in enumerate([(17.4, 5.6), (19.2, 5.2), (20.8, 6.4), (18.6, 7.4)])], 0.7,
+               '<p>偏殿在右，门从内锁；四名不死仆从藏在殿内。先显示两名；下一轮，HO1、HO2与HO4从外接应时，再显示其余两名。黑暗中HO3与刘卿堂检定−20，直到后门打开。</p><p>Four Undying start hidden in the locked side hall on the right. Reveal two when the candle goes out, then two more when HO1, HO2 and HO4 arrive from outside next round. HO3 and Liu roll at −20 in the dark until the back door opens. See the Temple journal for the table stats and how fire and Acupoint Strike work.</p>', w=1536, h=1024)
 HOUSE = scene('11 · 某处民宅 The Undying family\'s house (night)', 'house.webp', 64,
               [T(A['pc2'], 9.6, 10.6), T(A['liu'], 8.2, 4.2), T(A['pc1'], 11.4, 15.4, hidden=True), T(A['pc3'], 12.8, 15.4, hidden=True), T(A['ling_xuchun'], 14.2, 15.4, hidden=True),
                T(A['servant'], 10.6, 7.2, name='少女·不死 The girl, undying', hidden=True), T(A['servant'], 12.6, 7.0, name='死囚·不死 The brother, undying', hidden=True)], 0.7,
@@ -1115,7 +1115,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.56', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.57', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

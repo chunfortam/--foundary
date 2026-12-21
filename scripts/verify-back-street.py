@@ -3,7 +3,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from street_release_delta import migrate_friendly_npc_bars, unchanged_or_reviewed
+from street_release_delta import REMOVED_TEMPLE_TOKEN_PATHS, migrate_friendly_npc_bars, unchanged_or_reviewed
 
 root = Path(__file__).resolve().parents[1]
 old = json.loads(subprocess.check_output(['git', 'show', 'origin/main:adventure.json'], cwd=root, text=True)
@@ -27,8 +27,8 @@ def documents(value, path='adventure'):
 
 
 before, after = documents(old), documents(new)
-assert not before.keys() - after.keys(), 'Existing IDs removed or changed'
-print(f'PASS: all {len(before)} existing document IDs preserved; none removed or changed.')
+assert not before.keys() - after.keys() - REMOVED_TEMPLE_TOKEN_PATHS, 'Unexpected IDs removed or changed'
+print('PASS: existing document IDs preserved apart from the two retired Temple tokens.')
 for key, values in old.items():
     if isinstance(values, list):
         existing = {v['_id']: v for v in new[key] if isinstance(v, dict) and '_id' in v}

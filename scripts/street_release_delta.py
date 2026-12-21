@@ -38,6 +38,16 @@ REVIEWED_HUAIDE_DODGE_PAIRS = {
     'n6hVi1oDQh4No8h9': 'a1ba8bd46973f3e2bf3e2226caa1f8bf7002e2accbabe850fc3bec7010bb5122',
     'xc7QcTurfhRYV5zh': '85c625748acd5834a0482d27d601251f430aa530c45393de8a58e938d6cfa86c',
 }
+REVIEWED_TEMPLE_PAIRS = {
+    '4NDNnhnUTcyt2Acj': 'cc97dbed77fd618ebfb136db431a84627e13f45cbde68ad7f871cd5ce3dd160e',
+    'HYDq12WAiPjYzwwW': '60e0e1e63e4ffd9ff377a880cc83f5669ffeb4979fba5d7de32259a4df01ba57',
+    'n6hVi1oDQh4No8h9': '506e5a5b44148bec78e517cda1d0933351eae671114860d9d722428d6e6a9a10',
+    'DTZqtwTQ7pzBk69h': '091987372797b7dd4e10391b42f27ac082578ba191dc6ad87018c9da30ed82f9',
+}
+REMOVED_TEMPLE_TOKEN_PATHS = {
+    f'adventure/j3PDAbZmhwquadWd/scenes/DTZqtwTQ7pzBk69h/tokens/{token_id}'
+    for token_id in ('3a9ulzsN4gAH9aBf', '9BhzqDhbbvxe1iux')
+}
 
 
 def with_numeric_skill_bases(actor):
@@ -119,10 +129,18 @@ def reviewed_ho4_change(before, after):
     return hashlib.sha256(pair.encode()).hexdigest() == digest
 
 
+def reviewed_temple_change(before, after):
+    digest = REVIEWED_TEMPLE_PAIRS.get(before['_id'])
+    if not digest or after is None:
+        return False
+    pair = json.dumps([before, after], sort_keys=True, separators=(',', ':'))
+    return hashlib.sha256(pair.encode()).hexdigest() == digest
+
+
 def unchanged_or_reviewed(before, after):
     if before == after:
         return True
-    if reviewed_ho4_change(before, after):
+    if reviewed_ho4_change(before, after) or reviewed_temple_change(before, after):
         return True
     if 'items' in before and 'characteristics' in before.get('system', {}) and with_numeric_skill_bases(before) == after:
         return True
