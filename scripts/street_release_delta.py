@@ -49,6 +49,12 @@ REMOVED_TEMPLE_TOKEN_PATHS = {
     for token_id in ('3a9ulzsN4gAH9aBf', '9BhzqDhbbvxe1iux')
 }
 
+def wineshop_cast_change(before, after):
+    if before['_id'] != 'v9FdWlgx7o4kv2Eh' or after is None:
+        return False
+    pair = json.dumps([before, after], sort_keys=True, separators=(',', ':'))
+    return hashlib.sha256(pair.encode()).hexdigest() == 'e201324767db0830980b545226a3461d21e6ee9b41812c12f36cd7aea0982bc8'
+
 
 def with_numeric_skill_bases(actor):
     actor = deepcopy(actor)
@@ -140,7 +146,8 @@ def reviewed_temple_change(before, after):
 def unchanged_or_reviewed(before, after):
     if before == after:
         return True
-    if reviewed_ho4_change(before, after) or reviewed_temple_change(before, after):
+    if (reviewed_ho4_change(before, after) or reviewed_temple_change(before, after)
+            or wineshop_cast_change(before, after)):
         return True
     if 'items' in before and 'characteristics' in before.get('system', {}) and with_numeric_skill_bases(before) == after:
         return True

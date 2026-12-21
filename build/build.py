@@ -610,8 +610,12 @@ LINGS = scene("F3 · 凌家 The Lings' house", 'lings.webp', 64,
               [T(A['ling_daiqiu'], 19.5, 6.5), T(A['pc1'], 12.5, 16), T(A['pc2'], 14, 16), T(A['pc3'], 15.5, 16), T(A['ling_xuchun'], 17, 16)],
               notes='<p>凌代秋在右上床榻休养；HO4凌序春与调查员从下方巷门来。来访段落在药铺标题之下。</p><p>Ling Daiqiu 凌代秋 is recovering on the bed top-right; HO4 Ling Xuchun 凌序春 arrives with the other investigators at the lane door below. The visit is under the pharmacy heading. Play it as a recovery visit, not a search for a cure.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>', w=1536, h=1024)
 WINESHOP = scene('F4 · 酒肆 The Wineshop', 'wineshop.webp', 64,
-                 [T(A['du'], 8.5, 5), T(A['monk'], 22.7, 4.6), T(A['fang'], 16, 7), T(A['pc1'], 13, 16), T(A['pc2'], 14.5, 16), T(A['pc3'], 16, 16), T(A['ling_xuchun'], 17.5, 16)],
-                 notes='<p>隐藏地点，得知地址后才开放；来此不耗行动轮。杜观山在左上柜台后，怀德在右上蒲团，方未名在桌边。和尚每日斗酒：连续三次体质成功可赢金袈裟。</p><p>A hidden place: offer it only after the party learns the address; visiting costs no round. Du is behind the counter top-left, Huaide on the meditation cushion top-right, Fang at a table. The monk offers a daily drinking contest: three consecutive CON successes win the golden kasaya.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>', w=1536, h=1024)
+                 [T(A['du'], 8.5, 5), T(A['monk'], 22.7, 4.6), T(A['fang'], 16, 7),
+                  T(A['pc1'], 13, 16), T(A['pc2'], 14.5, 16), T(A['pc3'], 16, 16),
+                  T(A['ling_xuchun'], 17, 12.25), T(A['ling_daiqiu'], 17, 10.875),
+                  T(A['jiang_tower'], 20, 10.875), T(A['jiang_loft'], 20, 12.25),
+                  T(A['song'], 8, 11), T(A['qu'], 11, 11), T(A['niu'], 18.5, 7)],
+                 notes='<p>隐藏地点，得知地址后才开放；来此不耗行动轮。杜观山在左上柜台后，怀德在右上蒲团，方未名在桌边。和尚每日斗酒：连续三次体质成功可赢金袈裟。</p><p>A hidden place: offer it only after the party learns the address; visiting costs no round. Du is behind the counter top-left, Huaide on the meditation cushion top-right, Fang at a table. The monk offers a daily drinking contest: three consecutive CON successes win the golden kasaya.</p><p>GM convenience: The seating and assembled cast are for the kung fu showcase 武艺展示, not the book’s default lineup. Seat General Niu 牛富 with Fang after the rescue. 调查员起点、席位与武艺展示的到场人物为主持人安排；救出牛富之后，让他与方未名同桌。</p>', w=1536, h=1024)
 REEDS = scene('R2 · 芦苇荡 The reeds (forcing the crossing)', 'reeds.webp', 64,
               [T(A['boat'], 14.0, 8.6, name='渡船 The ferry', w=3.8, h=1.3),
                T(A['pc1'], 12.7, 7.0, w=0.8, h=0.8), T(A['pc2'], 17.1, 7.0, w=0.8, h=0.8),
@@ -1115,7 +1119,7 @@ adv['_key'] = f"!adventures!{adv['_id']}"
 # Shipped as plain JSON (no LevelDB pack): scripts/update.mjs imports it directly, so `git pull` always delivers the content.
 json.dump(adv, open(f'{ROOT}/adventure.json', 'w'), ensure_ascii=False, indent=1)
 modj = {'id': MOD, 'title': '公若渡河 Session 0 (CoC7, bilingual)', 'description': 'Session-0 kit for the wuxia Call of Cthulhu scenario 公若渡河 by 江涔: pre-built investigators, scenes, GM runbook and bilingual Chinese/English handouts. For private use at your own table.',
-        'version': '0.6.57', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
+        'version': '0.6.58', 'esmodules': ['scripts/update.mjs'], 'url': 'https://github.com/chunfortam/--foundary', 'compatibility': {'minimum': '12', 'verified': '14'}, 'authors': [{'name': 'Devin for chunfortam'}],
         'relationships': {'systems': [{'id': 'CoC7', 'type': 'system', 'compatibility': {'minimum': '8'}}]},
         'styles': ['styles/gongruo.css']}
 json.dump(modj, open(f'{ROOT}/module.json', 'w'), ensure_ascii=False, indent=2)

@@ -30526,8 +30526,8 @@
      "texture": {
       "src": "modules/gongruo-session0/assets/tokens/ling_xuchun.webp"
      },
-     "x": 1120,
-     "y": 1024,
+     "x": 1088,
+     "y": 784,
      "width": 1,
      "height": 1,
      "disposition": 1,
@@ -30540,6 +30540,174 @@
      },
      "sight": {
       "enabled": true
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "DXJWq5wuoZWfUCxH",
+     "name": "凌代秋 Ling Daiqiu",
+     "actorId": "oe1JpqfEP9yQfPxe",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/ling_daiqiu.webp"
+     },
+     "x": 1088,
+     "y": 696,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "6fi1R9zcAVQ0tyqE",
+     "name": "姜楼 Tower Jiang",
+     "actorId": "TXjrjBcnzeKJ1zb6",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/jiang_tower.webp"
+     },
+     "x": 1280,
+     "y": 696,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "Upys2UWIQChIyyFp",
+     "name": "姜阁 Loft Jiang",
+     "actorId": "KhKQL7eZEmUZbKGu",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/jiang_loft.webp"
+     },
+     "x": 1280,
+     "y": 784,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "aFjCaf3HgwUNqfeu",
+     "name": "宋择一 Song Zeyi",
+     "actorId": "0oyTFlX7pny75NHi",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/song.webp"
+     },
+     "x": 512,
+     "y": 704,
+     "width": 1,
+     "height": 1,
+     "disposition": 0,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 40,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "xuoMWxK3trqklPFE",
+     "name": "曲流 Winding Stream",
+     "actorId": "cz33T31uYlNeFKCN",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/qu.webp"
+     },
+     "x": 704,
+     "y": 704,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
+     },
+     "elevation": 0,
+     "rotation": 0,
+     "alpha": 1,
+     "flags": {}
+    },
+    {
+     "_id": "j7mztim4YNUQhlKw",
+     "name": "牛富 General Niu",
+     "actorId": "3IbyPoTCGAi5gArl",
+     "actorLink": true,
+     "texture": {
+      "src": "modules/gongruo-session0/assets/tokens/niu.webp"
+     },
+     "x": 1184,
+     "y": 448,
+     "width": 1,
+     "height": 1,
+     "disposition": 1,
+     "hidden": false,
+     "level": "defaultLevel0000",
+     "displayName": 50,
+     "displayBars": 50,
+     "bar1": {
+      "attribute": "attribs.hp"
+     },
+     "sight": {
+      "enabled": false
      },
      "elevation": 0,
      "rotation": 0,
@@ -30564,7 +30732,7 @@
    },
    "sort": 3300000,
    "initial": null,
-   "description": "<p>隐藏地点，得知地址后才开放；来此不耗行动轮。杜观山在左上柜台后，怀德在右上蒲团，方未名在桌边。和尚每日斗酒：连续三次体质成功可赢金袈裟。</p><p>A hidden place: offer it only after the party learns the address; visiting costs no round. Du is behind the counter top-left, Huaide on the meditation cushion top-right, Fang at a table. The monk offers a daily drinking contest: three consecutive CON successes win the golden kasaya.</p><p>GM convenience：调查员起点与具体站位。GM convenience: investigator starting points and exact token positions.</p>",
+   "description": "<p>隐藏地点，得知地址后才开放；来此不耗行动轮。杜观山在左上柜台后，怀德在右上蒲团，方未名在桌边。和尚每日斗酒：连续三次体质成功可赢金袈裟。</p><p>A hidden place: offer it only after the party learns the address; visiting costs no round. Du is behind the counter top-left, Huaide on the meditation cushion top-right, Fang at a table. The monk offers a daily drinking contest: three consecutive CON successes win the golden kasaya.</p><p>GM convenience: The seating and assembled cast are for the kung fu showcase 武艺展示, not the book’s default lineup. Seat General Niu 牛富 with Fang after the rescue. 调查员起点、席位与武艺展示的到场人物为主持人安排；救出牛富之后，让他与方未名同桌。</p>",
    "playlist": "YpCxBKaF2V5yJedP",
    "playlistSound": "Xo5ASuaOfkFZVpyC",
    "navOrder": 3300000,
