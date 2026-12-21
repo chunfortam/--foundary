@@ -339,8 +339,8 @@ def cheat_html():
     s += h("本模组的武侠规则", "This scenario's wuxia rules")
     s += ul([
       ("<b>轻功</b> = 攀爬与跳跃。翻城墙、上屋顶、飞身过河沟都用这两项。", "<b>Lightness</b> = Climb and Jump. Scaling walls, roofs and leaps use these two skills."),
-      ("<b>点穴</b>：任何人都可以使用的自定义技能（HO2基础50，其他人基础10）。模组原附件缺失，在拿到作者附件前使用以下临时规则：对目标进行点穴对抗体质；成功则目标麻痹1D3轮或本次攻击无视护甲。对不死仆从：命中其脊背的注入点即直接杀死（决战中如此）。凌家绣花针＋10%。",
-             "<b>Acupoint Strike</b>: a custom skill anyone may use (HO2 base 50, others base 10). The author's rules attachment is missing; until we have it, use this house rule: Acupoint Strike opposed by the target's CON; success paralyses the target for 1D3 rounds or lets this attack ignore armour. Against the Undying Servants a hit on the injection scar on the spine kills outright (as in the finale). The Ling family needles give +10%."),
+      ("<b>点穴</b>：任何人都可以使用的自定义技能（HO2基础50，其他人基础10）。模组原附件缺失，在拿到作者附件前使用以下临时规则：对目标进行点穴对抗体质；成功则目标麻痹1D3轮或本次攻击无视护甲。对不死仆从：命中其脊背的注入点即直接杀死（决战中如此；寺庙伏兵例外，见寺庙主持人笔记）。凌家绣花针＋10%。",
+             "<b>Acupoint Strike</b>: a custom skill anyone may use (HO2 base 50, others base 10). The author's rules attachment is missing; until we have it, use this house rule: Acupoint Strike opposed by the target's CON; success paralyses the target for 1D3 rounds or lets this attack ignore armour. Against the Undying Servants a hit on the injection scar on the spine kills outright (as in the finale; for the Temple ambushers, see the Temple Keeper note for the exception). The Ling family needles give +10%."),
       ("<b>属性与技能上限（作者参考值）</b>：属性80/30，技能75/55。HO加值可以超过上限。", "<b>Caps (author's reference)</b>: attributes 80 max / 30 min; skills 75 max / 55 for the second tier. HO bonuses may exceed them."),
       ("<b>不建议低意志</b>：江中之物每晚会尝试“梦引”，用意志对抗。", "<b>Don't go low on POW</b>: the thing in the river tries its Dream-Call every night, an opposed POW roll."),
       ("<b>行动轮</b>：正式开始后每天早、中、晚各一轮自由行动；吃饭、去酒肆、找秋筠帮忙不消耗行动轮。", "<b>Action rounds</b>: once the sandbox starts, three free-action rounds a day (morning, noon, evening). Meals, the Wineshop and Autumn's help do not cost a round."),
