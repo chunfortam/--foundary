@@ -39,6 +39,12 @@ REVIEWED_HUAIDE_DODGE_PAIRS = {
     'xc7QcTurfhRYV5zh': '85c625748acd5834a0482d27d601251f430aa530c45393de8a58e938d6cfa86c',
 }
 
+def wineshop_cast_change(before, after):
+    if before['_id'] != 'v9FdWlgx7o4kv2Eh' or after is None:
+        return False
+    pair = json.dumps([before, after], sort_keys=True, separators=(',', ':'))
+    return hashlib.sha256(pair.encode()).hexdigest() == 'e201324767db0830980b545226a3461d21e6ee9b41812c12f36cd7aea0982bc8'
+
 
 def with_numeric_skill_bases(actor):
     actor = deepcopy(actor)
@@ -122,7 +128,7 @@ def reviewed_ho4_change(before, after):
 def unchanged_or_reviewed(before, after):
     if before == after:
         return True
-    if reviewed_ho4_change(before, after):
+    if reviewed_ho4_change(before, after) or wineshop_cast_change(before, after):
         return True
     if 'items' in before and 'characteristics' in before.get('system', {}) and with_numeric_skill_bases(before) == after:
         return True

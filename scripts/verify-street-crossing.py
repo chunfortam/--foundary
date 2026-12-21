@@ -13,7 +13,7 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'build'))
 from print_sheets import db_build, skill_value
-from street_release_delta import migrate_friendly_npc_bars, reviewed_ho4_change, with_numeric_skill_bases
+from street_release_delta import migrate_friendly_npc_bars, reviewed_ho4_change, wineshop_cast_change, with_numeric_skill_bases
 
 ref = sys.argv[1] if len(sys.argv) > 1 else 'origin/main'
 old = json.loads(subprocess.check_output(['git', 'show', f'{ref}:adventure.json'], cwd=root, text=True)
@@ -118,7 +118,7 @@ for key, before in old.items():
         assert len(by_id) == len(new[key]), key
         for doc in before:
             current = by_id.get(doc['_id'])
-            assert current == doc or reviewed_ho4_change(doc, current), (key, doc['name'])
+            assert current == doc or reviewed_ho4_change(doc, current) or wineshop_cast_change(doc, current), (key, doc['name'])
     else:
         assert new[key] == before, key
 
